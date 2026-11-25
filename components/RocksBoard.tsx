@@ -70,7 +70,7 @@ export default function RocksBoard({ data }: { data: RocksData }) {
       });
       const json = await res.json();
       if (!json.ok) throw new Error(json.message);
-      setMsg({ ok: true, text: json.data.created ? "Rock baru tersimpan." : "Perubahan tersimpan." });
+      setMsg({ ok: true, text: json.data.created ? "Fokus baru tersimpan." : "Perubahan tersimpan." });
       setForm(null);
       router.refresh();
     } catch (err: any) {
@@ -90,12 +90,12 @@ export default function RocksBoard({ data }: { data: RocksData }) {
           </select>
         </label>
         <button type="button" className="btn" onClick={() => { setMsg(null); setForm(kosong(kuartal === SEMUA ? kuartalSaatIni() : kuartal)); }}>
-          + Tambah Rock
+          + Tambah Fokus
         </button>
       </div>
 
       <div className="grid tiles">
-        <div className="card tile"><div className="n">{tampil.length}</div><div className="l">Total Rocks</div></div>
+        <div className="card tile"><div className="n">{tampil.length}</div><div className="l">Total Fokus 90 Hari</div></div>
         <div className="card tile"><div className="n">{selesai}</div><div className="l">Selesai</div></div>
         <div className="card tile"><div className="n">{tampil.length - selesai}</div><div className="l">Berjalan</div></div>
         <div className="card tile"><div className="n">{rata}%</div><div className="l">Rata-rata progres</div></div>
@@ -105,9 +105,9 @@ export default function RocksBoard({ data }: { data: RocksData }) {
 
       {form && (
         <form className="card block" onSubmit={(e) => { e.preventDefault(); kirim(form); }}>
-          <h2>{form.id ? "Ubah Rock" : "Rock baru"}</h2>
+          <h2>{form.id ? "Ubah Fokus" : "Fokus baru"}</h2>
           <div className="formgrid" style={{ marginTop: 12 }}>
-            <label className="f">Nama Rock
+            <label className="f">Nama Fokus
               <input type="text" required maxLength={200} value={form.name} onChange={(e) => ubah("name", e.target.value)} placeholder="Contoh: Balasan chat di bawah 5 menit" />
             </label>
             <label className="f">Kuartal
@@ -129,7 +129,7 @@ export default function RocksBoard({ data }: { data: RocksData }) {
             <label className="f">Tenggat
               <input type="date" required value={form.due} onChange={(e) => ubah("due", e.target.value)} />
             </label>
-            <label className="f">Progres (%){autoForm ? " (otomatis dari Issues)" : ""}
+            <label className="f">Progres (%){autoForm ? " (otomatis dari Masalah)" : ""}
               <input type="number" min={0} max={100} step={1} value={form.progress} disabled={autoForm} onChange={(e) => ubah("progress", e.target.value)} />
             </label>
           </div>
@@ -137,13 +137,13 @@ export default function RocksBoard({ data }: { data: RocksData }) {
             <textarea required rows={3} maxLength={500} value={form.target} onChange={(e) => ubah("target", e.target.value)} placeholder="Contoh: 90% chat dibalas dalam 5 menit selama jam kerja" />
           </label>
           <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
-            <button className="btn" disabled={busy}>{busy ? "Menyimpan..." : "Simpan Rock"}</button>
+            <button className="btn" disabled={busy}>{busy ? "Menyimpan..." : "Simpan Fokus"}</button>
             <button type="button" className="btn ghost" onClick={() => setForm(null)}>Batal</button>
           </div>
         </form>
       )}
 
-      {tampil.length === 0 && !form && <div className="empty">Belum ada Rock untuk pilihan ini. Klik &quot;Tambah Rock&quot; untuk mulai.</div>}
+      {tampil.length === 0 && !form && <div className="empty">Belum ada Fokus untuk pilihan ini. Klik &quot;Tambah Fokus&quot; untuk mulai.</div>}
 
       {tampil.map((r) => {
         const telat = lewat(r);

@@ -3,6 +3,7 @@ import Topbar from "@/components/Topbar";
 import WeeklyForm from "@/components/WeeklyForm";
 import { currentUser } from "@/lib/auth";
 import { callApi } from "@/lib/api";
+import { pesanGalat } from "@/lib/galat";
 import { L } from "@/lib/labels";
 import type { WeeklyList } from "@/lib/types";
 
@@ -18,7 +19,7 @@ export default async function InputPage({ searchParams }: { searchParams: { week
   try {
     data = await callApi<WeeklyList>("scorecard.weekly", user.email, { week });
   } catch (e: any) {
-    error = e.message;
+    error = pesanGalat(e);
   }
   return (
     <>

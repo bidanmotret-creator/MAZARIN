@@ -44,7 +44,7 @@ export async function POST(req: Request) {
       if ((payload.title as string).length < 3 || !payload.owner || !payload.due || !PRIORITAS.includes(payload.priority as string)) {
         return gagal("Lengkapi judul, prioritas, penanggung jawab, dan tenggat.");
       }
-      if (!payload.rockId) return gagal("Pilih Rock terkait.");
+      if (!payload.rockId) return gagal("Pilih Fokus terkait.");
       break;
     }
     case "todo.add": {
@@ -54,7 +54,7 @@ export async function POST(req: Request) {
         owner: str(b.owner, 120), due: tanggal(b.due), meetingId: str(b.meetingId, 40),
       };
       if ((payload.task as string).length < 3 || !payload.owner || !payload.due) return gagal("Lengkapi tugas, penanggung jawab, dan tenggat.");
-      if (!payload.issueId) return gagal("Pilih Issue terkait.");
+      if (!payload.issueId) return gagal("Pilih Masalah terkait.");
       break;
     }
     default:

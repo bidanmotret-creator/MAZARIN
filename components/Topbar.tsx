@@ -9,7 +9,7 @@ export default function Topbar({ user, active }: { user: SessionUser; active?: s
   return (
     <header className="topbar">
       <div className="in">
-        <Link href="/" className="brand"><Logo ukuran={30} /><span>{L.app}</span></Link>
+        <Link href="/" className="brand"><Logo ukuran={30} /><span>{L.app}{L.client ? ` · ${L.client}` : ""}</span></Link>
         <nav aria-label="Menu utama">
           {MENU.map((i) => {
             const cls = [active === i.key ? "on" : "", i.soon ? "soon" : ""].filter(Boolean).join(" ");

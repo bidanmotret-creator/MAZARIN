@@ -53,11 +53,11 @@ export default function TodoBoard({ data, awalIssue }: { data: WorkData; awalIss
           </select>
         </label>
         <button type="button" className="btn" disabled={issueBuka.length === 0} onClick={() => { setMsg(null); setForm(kosong(issueBuka[0]?.id ?? "")); }}>
-          + Tambah To-Do
+          + Tambah Tugas
         </button>
       </div>
 
-      {issueBuka.length === 0 && <div className="banner rule">Belum ada Issue yang berjalan. Buat dulu di halaman Issues, karena tiap To-Do terhubung ke satu Issue.</div>}
+      {issueBuka.length === 0 && <div className="banner rule">Belum ada Masalah yang berjalan. Buat dulu di halaman Masalah, karena tiap Tugas terhubung ke satu Masalah.</div>}
 
       <div className="grid tiles">
         <div className="card tile"><div className="n">{buka.length}</div><div className="l">Belum selesai</div></div>
@@ -67,10 +67,10 @@ export default function TodoBoard({ data, awalIssue }: { data: WorkData; awalIss
       </div>
 
       {form && (
-        <form className="card block" onSubmit={(e) => { e.preventDefault(); kirim({ action: "todo.save", ...form }, form.id ? "Perubahan tersimpan." : "To-Do baru tersimpan."); }}>
-          <h2>{form.id ? "Ubah To-Do" : "To-Do baru"}</h2>
+        <form className="card block" onSubmit={(e) => { e.preventDefault(); kirim({ action: "todo.save", ...form }, form.id ? "Perubahan tersimpan." : "Tugas baru tersimpan."); }}>
+          <h2>{form.id ? "Ubah Tugas" : "Tugas baru"}</h2>
           <div className="formgrid" style={{ marginTop: 12 }}>
-            <label className="f">Issue terkait
+            <label className="f">Masalah terkait
               <select required disabled={!!form.id} value={form.issueId} onChange={(e) => ubah("issueId", e.target.value)}>
                 {pilihanIssue.map((i) => <option key={i.id} value={i.id}>{i.title}</option>)}
               </select>
@@ -92,13 +92,13 @@ export default function TodoBoard({ data, awalIssue }: { data: WorkData; awalIss
             <textarea rows={2} maxLength={1000} value={form.description} onChange={(e) => ubah("description", e.target.value)} />
           </label>
           <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
-            <button className="btn" disabled={busy}>{busy ? "Menyimpan..." : "Simpan To-Do"}</button>
+            <button className="btn" disabled={busy}>{busy ? "Menyimpan..." : "Simpan Tugas"}</button>
             <button type="button" className="btn ghost" onClick={() => setForm(null)}>Batal</button>
           </div>
         </form>
       )}
 
-      {tampil.length === 0 && !form && <div className="empty">Tidak ada To-Do untuk pilihan ini.</div>}
+      {tampil.length === 0 && !form && <div className="empty">Tidak ada Tugas untuk pilihan ini.</div>}
 
       {tampil.map((t) => {
         const selesai = t.status === "Done";
@@ -120,7 +120,7 @@ export default function TodoBoard({ data, awalIssue }: { data: WorkData; awalIss
             {!selesai && (
               <div className="aksi">
                 <button type="button" className="btn ghost" onClick={() => { setMsg(null); setForm(dari(t)); }}>Ubah</button>
-                <button type="button" className="btn" disabled={busy} onClick={() => kirim({ action: "todo.finish", id: t.id }, "To-Do ditandai selesai.")}>Tandai selesai</button>
+                <button type="button" className="btn" disabled={busy} onClick={() => kirim({ action: "todo.finish", id: t.id }, "Tugas ditandai selesai.")}>Tandai selesai</button>
               </div>
             )}
           </article>

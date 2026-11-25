@@ -4,6 +4,7 @@ import Istilah from "@/components/Istilah";
 import RocksBoard from "@/components/RocksBoard";
 import { currentUser } from "@/lib/auth";
 import { callApi } from "@/lib/api";
+import { pesanGalat } from "@/lib/galat";
 import type { RocksData } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +18,7 @@ export default async function RocksPage() {
   try {
     data = await callApi<RocksData>("rocks.list", user.email, {});
   } catch (e: any) {
-    error = e.message;
+    error = pesanGalat(e);
   }
   return (
     <>

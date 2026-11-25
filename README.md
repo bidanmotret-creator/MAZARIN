@@ -1,4 +1,4 @@
-# Irama Kerja MAZARIN (tampilan Vercel)
+# Mazarin Operational System (MOS), tampilan web (folder `mos-web`, Vercel)
 
 Next.js 14 (App Router) + login email/kata sandi (NextAuth Credentials). Data tetap di Google Sheets lewat API Apps Script.
 Tahap ini: kerangka, login terbatas, istilah baru, **Kartu Skor** + **Isi Kartu Skor Mingguan**.
@@ -28,7 +28,7 @@ Ikuti `apps-script/README-APPS-SCRIPT.md`.
 ```bash
 git init && git add . && git commit -m "Kerangka Irama Kerja MAZARIN"
 git branch -M main
-git remote add origin https://github.com/USERNAME/irama-kerja-mazarin.git   # buat repo PRIVATE dulu
+git remote add origin https://github.com/USERNAME/mos-web-mazarin.git   # buat repo PRIVATE dulu
 git push -u origin main
 ```
 `.env*` sudah di `.gitignore`. Jangan pernah meng-commit `.env.local` atau `.clasprc.json`.
@@ -38,14 +38,28 @@ git push -u origin main
 2. Environment Variables: semua isi `.env.example` (kecuali `DEV_MOCK`). `NEXTAUTH_URL` = alamat Vercel Anda.
 3. Deploy. Setiap `git push` ke `main` otomatis deploy ulang.
 
-## Satu bisnis = satu salinan lengkap
-Tiap bisnis/klien punya salinannya sendiri, jadi data dan rahasia tidak pernah tercampur:
-1. Spreadsheet: File > Make a copy (skrip Apps Script ikut tersalin). Isi `MASTER_USER`.
-2. Folder kode Apps Script: `.clasp.json` baru dengan Script ID salinan itu, `clasp push`.
-3. Script Property `API_SECRET` BARU (jangan pakai ulang), deployment web app baru.
-4. Folder proyek ini disalin ke folder baru; `.env.local` baru (URL, secret, `NEXTAUTH_SECRET` baru).
-5. Atur kata sandi pengguna dengan `tools/set-password.ps1`.
-6. Repo GitHub + proyek Vercel sendiri, dengan environment variable bisnis itu.
+## Satu Kode Induk (`mos-web`), Pisah Data & Proyek Vercel per Bisnis
+Kode `mos-web` tidak memuat data klien apa pun di dalam berkas sumbernya. Jangan menggandakan folder kode ini menjadi banyak repo; gunakan **1 repo GitHub private `mos-web` (`bidanmotret-creator/MAZARIN`)** untuk semua klien, sementara **data, rahasia, dan deployment Vercel wajib terpisah per bisnis** (UU PDP & pagar aturan Mazarin):
+1. **Siapkan Environment Variables & Rahasia Baru per Klien (1 perintah):**
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\tools\provision-instance.ps1 -ClientCode BFK
+   ```
+   Perintah ini otomatis membaca nama brand dan konfigurasi nomor WA dari `client_config_<kode>.json`, menghasilkan `APPS_SCRIPT_SECRET` (`API_SECRET`) dan `NEXTAUTH_SECRET` acak 32-byte baru, lalu menyimpannya ke `.env.vercel.<kode>.local` (di-ignore oleh git, tanpa mencetak rahasia ke layar).
+2. **Spreadsheet sendiri per bisnis:** File > Make a copy dari master MOS. Hapus data contoh di `DB_SCORECARD`, isi `MASTER_USER`.
+3. **Project Apps Script sendiri per bisnis:** `.clasp.json` menunjuk Script ID bisnis tersebut, `clasp push` dari `clasp-uji`.
+4. **Rahasia sendiri per bisnis:** Isi Script Property `API_SECRET` dengan nilai `APPS_SCRIPT_SECRET` dari `.env.vercel.<kode>.local` (jangan pernah dipakai ulang antar-klien), lalu buat deployment Web App baru.
+5. **Atur kata sandi pengguna:** jalankan `tools/set-password.ps1` terhadap spreadsheet bisnis tersebut.
+6. **Proyek Vercel terpisah per bisnis (dari 1 repo GitHub `mos-web` yang sama):**
+   - Buat proyek Vercel baru (mis. `mos-bento`, `mos-asiyah`, `mos-mazarin`) yang terhubung ke repo GitHub `mos-web`.
+   - Salin-tempel isi `.env.vercel.<kode>.local` ke Environment Variables proyek Vercel tersebut (`APPS_SCRIPT_URL`, `APPS_SCRIPT_SECRET`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `NEXT_PUBLIC_CLIENT_NAME`, serta opsional `NEXT_PUBLIC_OWNER_WA` dan `NEXT_PUBLIC_MAZARIN_WA`).
+   - Setiap ada perbaikan kode di `mos-web`, sekali `git push` akan memperbarui tampilan semua proyek Vercel tanpa pernah mencampur data antar-klien.
+7. **Setel 1 Nomor WA Resmi Pendamping Mazarin lintas seluruh klien:**
+   ```powershell
+   # Pratinjau (Dry-Run):
+   powershell -ExecutionPolicy Bypass -File .\tools\set-mazarin-wa.ps1 -MazarinWa "628xxxxxxxxxx"
+   # Simpan ke seluruh 8 client_config_*.json:
+   powershell -ExecutionPolicy Bypass -File .\tools\set-mazarin-wa.ps1 -MazarinWa "628xxxxxxxxxx" -Apply
+   ```
 
 ## Istilah
 Semua istilah tampilan ada di `lib/labels.ts`. Teks dari backend lama yang masih memuat istilah asli

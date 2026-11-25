@@ -1,5 +1,5 @@
 import type { ScorecardData, WeeklyList } from "./types";
-import { mockScorecard, mockWeekly } from "./mock";
+import { mockMeeting, mockRocks, mockRoles, mockScorecard, mockVto, mockWeekly, mockWork } from "./mock";
 
 const devMock = process.env.DEV_MOCK === "1" && process.env.NODE_ENV !== "production";
 
@@ -49,6 +49,30 @@ function mockHandler(action: string, payload: any): unknown {
       return { ...mockWeekly, weekDateStr: payload?.week || mockWeekly.weekDateStr };
     case "scorecard.submit":
       return { updated: Object.keys(payload?.scores || {}).length, added: 0 };
+    case "rocks.list":
+      return mockRocks;
+    case "rocks.save":
+      return { created: !payload?.id };
+    case "work.list":
+      return mockWork;
+    case "issues.save":
+    case "issues.solve":
+    case "todos.save":
+    case "todos.finish":
+    case "meeting.save":
+    case "meeting.finish":
+      return {};
+    case "meeting.workspace":
+      return mockMeeting;
+    case "vto.get":
+      return mockVto;
+    case "vto.save":
+      return { ...mockVto.vto, ...(payload || {}) };
+    case "roles.get":
+      return mockRoles;
+    case "roles.save":
+    case "roles.seed":
+      return { success: true };
     default:
       throw new Error("Aksi tidak dikenal: " + action);
   }

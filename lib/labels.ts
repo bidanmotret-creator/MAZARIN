@@ -1,14 +1,22 @@
-﻿// Satu-satunya tempat istilah tampilan. Ubah di sini, seluruh layar ikut berubah.
+// Satu-satunya tempat istilah tampilan. Ubah di sini, seluruh layar ikut berubah.
+const clientName = (process.env.NEXT_PUBLIC_CLIENT_NAME || "").trim();
+const ownerWa = (process.env.NEXT_PUBLIC_OWNER_WA || "").trim();
+const mazarinWa = (process.env.NEXT_PUBLIC_MAZARIN_WA || "").trim();
+
 export const L = {
   app: "Mazarin Operational System",
-  direction: "Vision/Traction Organizer (V/TO)",
-  focus: "Rocks",
-  scorecard: "Scorecard",
-  scorecardInput: "Isi Scorecard Mingguan",
-  meeting: "Level 10 Meeting",
-  issues: "Issues",
-  todos: "To-Do (Tugas 7 Hari)",
-  roles: "Accountability Chart",
+  client: clientName,
+  ownerWa,
+  mazarinWa,
+  appWithClient: clientName ? `Mazarin Operational System · ${clientName}` : "Mazarin Operational System",
+  direction: "Lembar Arah",
+  focus: "Fokus 90 Hari",
+  scorecard: "Kartu Skor",
+  scorecardInput: "Isi Kartu Skor Mingguan",
+  meeting: "Rapat Mingguan 90 Menit",
+  issues: "Daftar Masalah",
+  todos: "Tugas 7 Hari",
+  roles: "Peta Peran",
   daily: "Laporan Harian",
   status: {
     "ON TRACK": "Sesuai jalur",

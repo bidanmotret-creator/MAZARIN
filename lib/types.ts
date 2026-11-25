@@ -87,3 +87,83 @@ export type MeetingData = {
   history: MeetingHist[];
   work: WorkData;
 };
+
+export type VtoForm = {
+  orgName: string;
+  coreValues: string[];
+  purpose: string;
+  niche: string;
+  tenYear: string[];
+  targetMarket: string;
+  threeUniques: string[];
+  provenProcess: string;
+  guarantee: string;
+  ty_date: string;
+  ty_revenue: string;
+  ty_profit: string;
+  ty_measurables: string;
+  ty_look: string[];
+  oy_date: string;
+  oy_revenue: string;
+  oy_profit: string;
+  oy_measurables: string;
+  oy_goals: string[];
+};
+
+export type VtoData = {
+  vto: VtoForm;
+  rocks: {
+    total: number;
+    onTrack: number;
+    offTrack: number;
+    avgProgress: number;
+    items: { id: string; name: string; owner: string; quarter: string; progress: number; dueDisplay: string; overdue: boolean }[];
+  };
+  issues: {
+    total: number;
+    open: number;
+    solved: number;
+    overdue: number;
+    items: { id: string; title: string; owner: string; priority: string; rockLabel: string; dueDisplay: string; overdue: boolean }[];
+  };
+};
+
+export type SeatNode = {
+  id: string;
+  name: string;
+  owner: string;
+  isVacant: boolean;
+  department: string;
+  roles: string[];
+  gwc: { get: boolean; want: boolean; capacity: boolean; getSet: boolean; wantSet: boolean; capacitySet: boolean };
+  hasIssue: boolean;
+  notes: string;
+  raw: {
+    Owner: string;
+    Department: string;
+    Role_1: string;
+    Role_2: string;
+    Role_3: string;
+    Role_4: string;
+    Role_5: string;
+    GWC_Get: string;
+    GWC_Want: string;
+    GWC_Capacity: string;
+    Notes: string;
+  };
+  children: SeatNode[];
+};
+
+export type RolesData = {
+  chart: {
+    error: boolean;
+    empty?: boolean;
+    message?: string;
+    tree: SeatNode[];
+    stats: { total: number; gwcIssue: number; vacant: number };
+  };
+  options: {
+    users: { value: string; label: string }[];
+    departments: string[];
+  };
+};

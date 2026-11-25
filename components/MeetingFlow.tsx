@@ -8,13 +8,13 @@ import { analitikMeeting } from "@/lib/analitik";
 import { Evaluasi } from "./Visual";
 
 const LANGKAH = [
-  { nama: "Segue", menit: 5, tujuan: "Buka dengan kabar baik pribadi dan bisnis supaya semua hadir sepenuhnya." },
-  { nama: "Scorecard", menit: 5, tujuan: "Lihat angka mingguan. Yang sesuai jalur dilewati, yang melenceng masuk ke IDS." },
-  { nama: "Rocks", menit: 5, tujuan: "Cek tiap Rock: sesuai jalur atau tidak. Ini bukan tempat membahas solusi." },
-  { nama: "Headlines", menit: 5, tujuan: "Kabar singkat dari pelanggan dan tim. Kalau perlu dibahas, pindahkan ke IDS." },
-  { nama: "To-Do", menit: 5, tujuan: "Tinjau tugas minggu lalu: selesai atau belum, tanpa diskusi panjang." },
-  { nama: "IDS", menit: 60, tujuan: "Identify, Discuss, Solve. Selesaikan satu per satu mulai dari yang terpenting, lalu ubah jadi To-Do." },
-  { nama: "Tutup", menit: 5, tujuan: "Rekap, pesan untuk tim, dan beri rating meeting 1 sampai 10." },
+  { nama: "Kabar Baik", menit: 5, tujuan: "Buka dengan kabar baik pribadi dan bisnis supaya semua hadir sepenuhnya." },
+  { nama: "Kartu Skor", menit: 5, tujuan: "Lihat angka mingguan. Yang sesuai jalur dilewati, yang melenceng masuk ke Angkat, Bahas, Selesaikan." },
+  { nama: "Fokus 90 Hari", menit: 5, tujuan: "Cek tiap Fokus: sesuai jalur atau tidak. Ini bukan tempat membahas solusi." },
+  { nama: "Kabar Singkat", menit: 5, tujuan: "Kabar singkat dari pelanggan dan tim. Kalau perlu dibahas, pindahkan ke Angkat, Bahas, Selesaikan." },
+  { nama: "Tugas 7 Hari", menit: 5, tujuan: "Tinjau tugas minggu lalu: selesai atau belum, tanpa diskusi panjang." },
+  { nama: "Angkat, Bahas, Selesaikan", menit: 60, tujuan: "Angkat masalahnya, bahas singkat, lalu selesaikan satu per satu dari yang terpenting sampai jadi Tugas." },
+  { nama: "Penutup", menit: 5, tujuan: "Rekap, pesan untuk tim, dan beri skor rapat 1 sampai 10." },
 ];
 const PRIORITAS = ["Low", "Medium", "High", "Critical"];
 const NAMA: Record<string, string> = { Low: "Rendah", Medium: "Sedang", High: "Tinggi", Critical: "Kritis" };
@@ -99,7 +99,7 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
     try {
       await panggil("/api/meeting", { action: tutup ? "finish" : "save", id: m.id, ...isi });
       setKotor(false);
-      if (!diam) setMsg({ ok: true, text: tutup ? "Meeting selesai disimpan." : "Draf tersimpan." });
+      if (!diam) setMsg({ ok: true, text: tutup ? "Rapat selesai disimpan." : "Draf tersimpan." });
       if (tutup) router.refresh();
     } catch (err: any) {
       if (!diam) setMsg({ ok: false, text: err.message || "Gagal menyimpan." });
@@ -116,20 +116,20 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
 
   return (
     <>
-      <section className="analitik" aria-label="Ringkasan meeting">
+      <section className="analitik" aria-label="Ringkasan rapat">
         <div className="card">
-          <div className="judul-kartu">Meeting minggu ini</div>
+          <div className="judul-kartu">Rapat minggu ini</div>
           <div className="cincin-l">Minggu {m.week}, {m.year}</div>
           <div className="muted meta">{m.quarter} · {m.facilitator || "Tanpa fasilitator"} · {tgl(m.date)}</div>
           <div style={{ marginTop: 12 }}>
-            <span className={`chip ${kunci ? "ok" : "warn"}`}>{kunci ? `Selesai, rating ${m.rating || "-"}` : "Sedang berjalan"}</span>
+            <span className={`chip ${kunci ? "ok" : "warn"}`}>{kunci ? `Selesai, skor ${m.rating || "-"}` : "Sedang berjalan"}</span>
           </div>
           <div className="muted meta" style={{ marginTop: 10 }}>Agenda 90 menit, tujuh langkah.</div>
         </div>
         <div className="card">
-          <div className="judul-kartu">Rating meeting terakhir</div>
+          <div className="judul-kartu">Skor rapat terakhir</div>
           {rw.seri.length === 0 ? (
-            <div className="muted meta">Belum ada meeting yang diberi rating.</div>
+            <div className="muted meta">Belum ada rapat yang diberi skor.</div>
           ) : (
             <div className="seri" role="img" aria-label={rw.seri.map((s) => `${s.label}: ${s.rating}`).join(", ")}>
               {rw.seri.map((s) => (
@@ -148,7 +148,7 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
         </div>
       </section>
 
-      <nav className="langkah" aria-label="Agenda Level 10">
+      <nav className="langkah" aria-label="Agenda Rapat Mingguan">
         {LANGKAH.map((l, i) => (
           <button key={l.nama} type="button" className={[i === langkah ? "on" : "", i < langkah ? "lewat" : ""].join(" ").trim()}
             aria-current={i === langkah ? "step" : undefined} onClick={() => pindah(i)}>
@@ -162,7 +162,7 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
       <section className="panel">
         <h2>{langkah + 1}. {L.nama}</h2>
         <p className="tujuan">{L.tujuan}</p>
-        {kunci && <div className="banner rule">Meeting minggu ini sudah ditutup, jadi isinya hanya bisa dibaca.</div>}
+        {kunci && <div className="banner rule">Rapat minggu ini sudah ditutup, jadi isinya hanya bisa dibaca.</div>}
 
         {langkah === 0 && (
           <label className="f">Kabar baik minggu ini (pribadi dan bisnis)
@@ -179,17 +179,17 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
             </div>
             <p className="muted">
               {sc.offTrack > 0
-                ? `${sc.offTrack} angka melenceng. Catat tiap angka itu sebagai Issue di langkah IDS.`
+                ? `${sc.offTrack} angka melenceng. Catat tiap angka itu sebagai Masalah di langkah Angkat, Bahas, Selesaikan.`
                 : "Tidak ada angka yang melenceng."}{" "}
-              <Link href="/kartu-skor" target="_blank">Buka Scorecard</Link>
+              <Link href="/kartu-skor" target="_blank">Buka Kartu Skor</Link>
             </p>
           </>
         )}
 
         {langkah === 2 && (
-          rocksAktif.length === 0 ? <div className="empty">Belum ada Rock yang berjalan.</div> : (
+          rocksAktif.length === 0 ? <div className="empty">Belum ada Fokus yang berjalan.</div> : (
             <>
-              <div className="muted meta">Rata-rata progres {rata}% · {rocksAktif.length} Rock berjalan</div>
+              <div className="muted meta">Rata-rata progres {rata}% · {rocksAktif.length} Fokus berjalan</div>
               <div className="meter" role="progressbar" aria-valuenow={rata} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${rata}%` }} /></div>
               <div style={{ marginTop: 8 }}>
                 {rocksAktif.map((r) => {
@@ -206,17 +206,17 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
                   );
                 })}
               </div>
-              <p className="muted meta"><Link href="/rocks" target="_blank">Buka halaman Rocks</Link> untuk mengubah progres.</p>
+              <p className="muted meta"><Link href="/rocks" target="_blank">Buka halaman Fokus 90 Hari</Link> untuk mengubah progres.</p>
             </>
           )
         )}
 
         {langkah === 3 && (
           <div className="formgrid">
-            <label className="f">Customer Headlines
+            <label className="f">Kabar dari Pelanggan
               <textarea rows={5} maxLength={2000} disabled={kunci} value={isi.customerHeadlines} onChange={(e) => set("customerHeadlines", e.target.value)} placeholder="Kabar dari pelanggan minggu ini..." />
             </label>
-            <label className="f">Employee Headlines
+            <label className="f">Kabar dari Tim
               <textarea rows={5} maxLength={2000} disabled={kunci} value={isi.employeeHeadlines} onChange={(e) => set("employeeHeadlines", e.target.value)} placeholder="Kabar dari tim minggu ini..." />
             </label>
           </div>
@@ -229,7 +229,7 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
               <div className="card tile"><div className="n">{hariIni}</div><div className="l">Jatuh tempo hari ini</div></div>
               <div className="card tile"><div className="n">{telat}</div><div className="l">Lewat tenggat</div></div>
             </div>
-            {todoBuka.length === 0 && <div className="empty">Semua To-Do sudah selesai.</div>}
+            {todoBuka.length === 0 && <div className="empty">Semua Tugas sudah selesai.</div>}
             {todoBuka.map((t) => {
               const lewat = lewatTenggat(t.due, false);
               const hari = jatuhHariIni(t.due, false);
@@ -243,7 +243,7 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
                     <span className={`chip ${lewat ? "bad" : hari ? "warn" : "na"}`}>{lewat ? "Lewat tenggat" : hari ? "Hari ini" : "Belum selesai"}</span>
                     {!kunci && (
                       <button type="button" className="btn ghost" disabled={busy}
-                        onClick={() => aksi("/api/kerja", { action: "todo.finish", id: t.id }, "To-Do ditandai selesai.", () => setBaru((b) => ({ ...b, todoSelesai: b.todoSelesai + 1 })))}>
+                        onClick={() => aksi("/api/kerja", { action: "todo.finish", id: t.id }, "Tugas ditandai selesai.", () => setBaru((b) => ({ ...b, todoSelesai: b.todoSelesai + 1 })))}>
                         Tandai selesai
                       </button>
                     )}
@@ -256,7 +256,7 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
 
         {langkah === 5 && (
           <>
-            {issueBuka.length === 0 && <div className="empty">Belum ada Issue yang berjalan. Tambahkan di bawah.</div>}
+            {issueBuka.length === 0 && <div className="empty">Belum ada Masalah yang berjalan. Tambahkan di bawah.</div>}
             {issueBuka.map((i) => {
               const n = work.todos.filter((t) => t.issueId === i.id && t.status === "Open").length;
               const lewat = lewatTenggat(i.due, false);
@@ -267,21 +267,21 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
                       <div className="judul">{i.title}</div>
                       <div className="muted meta">{i.owner} · Tenggat {tgl(i.due)}{lewat ? " (lewat)" : ""} · {i.rockLabel}</div>
                       {i.rootCause && <div className="muted meta">Akar masalah: {i.rootCause}</div>}
-                      <div className="muted meta">To-Do berjalan: {n}</div>
+                      <div className="muted meta">Tugas berjalan: {n}</div>
                     </div>
                     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                       <span className={`chip ${CHIP[i.priority] ?? "na"}`}>{NAMA[i.priority] ?? i.priority}</span>
-                      {!kunci && <button type="button" className="btn ghost" onClick={() => { setMsg(null); setFTodo({ issueId: i.id, task: "", owner: i.owner, due: "" }); }}>+ To-Do</button>}
+                      {!kunci && <button type="button" className="btn ghost" onClick={() => { setMsg(null); setFTodo({ issueId: i.id, task: "", owner: i.owner, due: "" }); }}>+ Tugas</button>}
                       {!kunci && (
                         <button type="button" className="btn ghost" disabled={busy}
-                          onClick={() => { if (window.confirm("Tandai Issue ini selesai?")) aksi("/api/kerja", { action: "issue.solve", id: i.id }, "Issue ditandai selesai.", () => setBaru((b) => ({ ...b, issueSelesai: b.issueSelesai + 1 }))); }}>
+                          onClick={() => { if (window.confirm("Tandai Masalah ini selesai?")) aksi("/api/kerja", { action: "issue.solve", id: i.id }, "Masalah ditandai selesai.", () => setBaru((b) => ({ ...b, issueSelesai: b.issueSelesai + 1 }))); }}>
                           Selesai
                         </button>
                       )}
                     </div>
                   </div>
                   {fTodo && fTodo.issueId === i.id && (
-                    <form className="subform" onSubmit={(e) => { e.preventDefault(); aksi("/api/meeting", { action: "todo.add", meetingId: m.id, ...fTodo }, "To-Do baru tersimpan.", () => { setFTodo(null); setBaru((b) => ({ ...b, todo: b.todo + 1 })); }); }}>
+                    <form className="subform" onSubmit={(e) => { e.preventDefault(); aksi("/api/meeting", { action: "todo.add", meetingId: m.id, ...fTodo }, "Tugas baru tersimpan.", () => { setFTodo(null); setBaru((b) => ({ ...b, todo: b.todo + 1 })); }); }}>
                       <div className="formgrid">
                         <label className="f">Tugas
                           <input type="text" required maxLength={300} value={fTodo.task} onChange={(e) => ubahT("task", e.target.value)} placeholder="Contoh: Susun jadwal jaga chat malam" />
@@ -297,7 +297,7 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
                         </label>
                       </div>
                       <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
-                        <button className="btn" disabled={busy}>{busy ? "Menyimpan..." : "Simpan To-Do"}</button>
+                        <button className="btn" disabled={busy}>{busy ? "Menyimpan..." : "Simpan Tugas"}</button>
                         <button type="button" className="btn ghost" onClick={() => setFTodo(null)}>Batal</button>
                       </div>
                     </form>
@@ -309,15 +309,15 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
             {!kunci && !fIssue && (
               <div style={{ marginTop: 14 }}>
                 <button type="button" className="btn" disabled={rocksAktif.length === 0} onClick={() => { setMsg(null); setFIssue({ rockId: rocksAktif[0]?.id ?? "", title: "", priority: "Medium", owner: "", due: "" }); }}>
-                  + Issue baru
+                  + Masalah baru
                 </button>
-                {rocksAktif.length === 0 && <span className="muted meta"> Buat Rock dulu, karena tiap Issue terhubung ke satu Rock.</span>}
+                {rocksAktif.length === 0 && <span className="muted meta"> Buat Fokus dulu, karena tiap Masalah terhubung ke satu Fokus.</span>}
               </div>
             )}
             {!kunci && fIssue && (
-              <form className="subform" onSubmit={(e) => { e.preventDefault(); aksi("/api/meeting", { action: "issue.add", meetingId: m.id, ...fIssue }, "Issue baru tersimpan.", () => { setFIssue(null); setBaru((b) => ({ ...b, issue: b.issue + 1 })); }); }}>
+              <form className="subform" onSubmit={(e) => { e.preventDefault(); aksi("/api/meeting", { action: "issue.add", meetingId: m.id, ...fIssue }, "Masalah baru tersimpan.", () => { setFIssue(null); setBaru((b) => ({ ...b, issue: b.issue + 1 })); }); }}>
                 <div className="formgrid">
-                  <label className="f">Rock terkait
+                  <label className="f">Fokus terkait
                     <select required value={fIssue.rockId} onChange={(e) => ubahI("rockId", e.target.value)}>
                       {rocksAktif.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
                     </select>
@@ -341,7 +341,7 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
                   </label>
                 </div>
                 <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
-                  <button className="btn" disabled={busy}>{busy ? "Menyimpan..." : "Simpan Issue"}</button>
+                  <button className="btn" disabled={busy}>{busy ? "Menyimpan..." : "Simpan Masalah"}</button>
                   <button type="button" className="btn ghost" onClick={() => setFIssue(null)}>Batal</button>
                 </div>
               </form>
@@ -352,10 +352,10 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
         {langkah === 6 && (
           <>
             <div className="grid tiles">
-              <div className="card tile"><div className="n">{baru.todo}</div><div className="l">To-Do baru</div></div>
-              <div className="card tile"><div className="n">{baru.issue}</div><div className="l">Issue baru</div></div>
-              <div className="card tile"><div className="n">{baru.issueSelesai}</div><div className="l">Issue selesai (sesi ini)</div></div>
-              <div className="card tile"><div className="n">{baru.todoSelesai}</div><div className="l">To-Do selesai (sesi ini)</div></div>
+              <div className="card tile"><div className="n">{baru.todo}</div><div className="l">Tugas baru</div></div>
+              <div className="card tile"><div className="n">{baru.issue}</div><div className="l">Masalah baru</div></div>
+              <div className="card tile"><div className="n">{baru.issueSelesai}</div><div className="l">Masalah selesai (sesi ini)</div></div>
+              <div className="card tile"><div className="n">{baru.todoSelesai}</div><div className="l">Tugas selesai (sesi ini)</div></div>
             </div>
             <label className="f" style={{ marginTop: 6 }}>Catatan tambahan
               <textarea rows={3} maxLength={2000} disabled={kunci} value={isi.notes} onChange={(e) => set("notes", e.target.value)} placeholder="Poin-poin diskusi lain..." />
@@ -363,12 +363,12 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
             <label className="f" style={{ marginTop: 12 }}>Keputusan penting
               <textarea rows={3} maxLength={2000} disabled={kunci} value={isi.decision} onChange={(e) => set("decision", e.target.value)} placeholder="Keputusan besar yang diambil hari ini..." />
             </label>
-            <label className="f" style={{ marginTop: 12 }}>Cascading message (pesan untuk tim yang tidak hadir)
+            <label className="f" style={{ marginTop: 12 }}>Pesan untuk tim yang tidak hadir
               <textarea rows={3} maxLength={2000} disabled={kunci} value={isi.cascading} onChange={(e) => set("cascading", e.target.value)} placeholder="Apa yang perlu disampaikan ke tim lain..." />
             </label>
             <div className="f" style={{ marginTop: 12 }}>
-              <span>Rating meeting ini (1 sampai 10)</span>
-              <div className="rating" role="group" aria-label="Rating meeting">
+              <span>Skor rapat ini (1 sampai 10)</span>
+              <div className="rating" role="group" aria-label="Skor rapat">
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                   <button key={n} type="button" disabled={kunci} className={isi.rating === n ? "on" : ""} aria-pressed={isi.rating === n} onClick={() => set("rating", n)}>{n}</button>
                 ))}
@@ -385,8 +385,8 @@ export default function MeetingFlow({ data }: { data: MeetingData }) {
           {!kunci && <button type="button" className="btn ghost" disabled={busy || !kotor} onClick={() => simpan(false)}>Simpan draf</button>}
           {!kunci && langkah === LANGKAH.length - 1 && (
             <button type="button" className="btn" disabled={busy || isi.rating < 1}
-              onClick={() => { if (window.confirm("Tutup meeting minggu ini? Setelah ditutup isinya tidak bisa diubah.")) void simpan(true); }}>
-              {busy ? "Menyimpan..." : "Selesai meeting"}
+              onClick={() => { if (window.confirm("Tutup rapat minggu ini? Setelah ditutup isinya tidak bisa diubah.")) void simpan(true); }}>
+              {busy ? "Menyimpan..." : "Selesai rapat"}
             </button>
           )}
         </div>

@@ -4,6 +4,7 @@ import Topbar from "@/components/Topbar";
 import KpiBlock from "@/components/KpiBlock";
 import { currentUser } from "@/lib/auth";
 import { callApi } from "@/lib/api";
+import { pesanGalat } from "@/lib/galat";
 import { L } from "@/lib/labels";
 import type { ScorecardData } from "@/lib/types";
 import Istilah from "@/components/Istilah";
@@ -19,7 +20,7 @@ export default async function ScorecardPage() {
   try {
     data = await callApi<ScorecardData>("scorecard.get", user.email);
   } catch (e: any) {
-    error = e.message;
+    error = pesanGalat(e);
   }
 
   return (

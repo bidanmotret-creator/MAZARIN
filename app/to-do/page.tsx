@@ -6,6 +6,7 @@ import PanelAnalitik from "@/components/PanelAnalitik";
 import { Hero } from "@/components/Visual";
 import { currentUser } from "@/lib/auth";
 import { callApi } from "@/lib/api";
+import { pesanGalat } from "@/lib/galat";
 import type { WorkData } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +20,7 @@ export default async function TodoPage({ searchParams }: { searchParams: { issue
   try {
     data = await callApi<WorkData>("work.list", user.email, {});
   } catch (e: any) {
-    error = e.message;
+    error = pesanGalat(e);
   }
   const awalIssue = String(searchParams.issue ?? "").slice(0, 40);
   return (

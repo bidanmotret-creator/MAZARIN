@@ -57,24 +57,24 @@ export default function IssuesBoard({ data }: { data: WorkData }) {
           </select>
         </label>
         <button type="button" className="btn" disabled={rockAktif.length === 0} onClick={() => { setMsg(null); setForm(kosong(rockAktif[0]?.id ?? "")); }}>
-          + Tambah Issue
+          + Tambah Masalah
         </button>
       </div>
 
-      {rockAktif.length === 0 && <div className="banner rule">Belum ada Rock yang berjalan. Buat dulu di halaman Rocks, karena tiap Issue terhubung ke satu Rock.</div>}
+      {rockAktif.length === 0 && <div className="banner rule">Belum ada Fokus yang berjalan. Buat dulu di halaman Fokus 90 Hari, karena tiap Masalah terhubung ke satu Fokus.</div>}
 
       <div className="grid tiles">
-        <div className="card tile"><div className="n">{data.issues.length}</div><div className="l">Total Issues</div></div>
+        <div className="card tile"><div className="n">{data.issues.length}</div><div className="l">Total Masalah</div></div>
         <div className="card tile"><div className="n">{buka.length}</div><div className="l">Masih berjalan</div></div>
         <div className="card tile"><div className="n">{data.issues.length - buka.length}</div><div className="l">Selesai</div></div>
         <div className="card tile"><div className="n">{penting}</div><div className="l">Prioritas tinggi</div></div>
       </div>
 
       {form && (
-        <form className="card block" onSubmit={(e) => { e.preventDefault(); kirim({ action: "issue.save", ...form }, form.id ? "Perubahan tersimpan." : "Issue baru tersimpan."); }}>
-          <h2>{form.id ? "Ubah Issue" : "Issue baru"}</h2>
+        <form className="card block" onSubmit={(e) => { e.preventDefault(); kirim({ action: "issue.save", ...form }, form.id ? "Perubahan tersimpan." : "Masalah baru tersimpan."); }}>
+          <h2>{form.id ? "Ubah Masalah" : "Masalah baru"}</h2>
           <div className="formgrid" style={{ marginTop: 12 }}>
-            <label className="f">Rock terkait
+            <label className="f">Fokus terkait
               <select required disabled={!!form.id} value={form.rockId} onChange={(e) => ubah("rockId", e.target.value)}>
                 {pilihanRock.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
               </select>
@@ -104,13 +104,13 @@ export default function IssuesBoard({ data }: { data: WorkData }) {
             <textarea rows={2} maxLength={1000} value={form.rootCause} onChange={(e) => ubah("rootCause", e.target.value)} />
           </label>
           <div style={{ display: "flex", gap: 10, marginTop: 16 }}>
-            <button className="btn" disabled={busy}>{busy ? "Menyimpan..." : "Simpan Issue"}</button>
+            <button className="btn" disabled={busy}>{busy ? "Menyimpan..." : "Simpan Masalah"}</button>
             <button type="button" className="btn ghost" onClick={() => setForm(null)}>Batal</button>
           </div>
         </form>
       )}
 
-      {tampil.length === 0 && !form && <div className="empty">Tidak ada Issue untuk pilihan ini.</div>}
+      {tampil.length === 0 && !form && <div className="empty">Tidak ada Masalah untuk pilihan ini.</div>}
 
       {tampil.map((i) => {
         const tugas = data.todos.filter((t) => t.issueId === i.id);
@@ -131,11 +131,11 @@ export default function IssuesBoard({ data }: { data: WorkData }) {
             {i.rootCause && <p className="muted">Akar masalah: {i.rootCause}</p>}
             <div className="meter" role="progressbar" aria-valuenow={i.progress} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${i.progress}%` }} /></div>
             <div className="aksi">
-              <span className="muted">{i.progress}% · To-Do {beres}/{tugas.length}</span>
+              <span className="muted">{i.progress}% · Tugas {beres}/{tugas.length}</span>
               <button type="button" className="btn ghost" onClick={() => { setMsg(null); setForm(dari(i)); }}>Ubah</button>
-              {i.status !== "Done" && <Link href={`/to-do?issue=${i.id}`} className="btn ghost">+ To-Do</Link>}
+              {i.status !== "Done" && <Link href={`/to-do?issue=${i.id}`} className="btn ghost">+ Tugas</Link>}
               {i.status !== "Done" && (
-                <button type="button" className="btn ghost" disabled={busy} onClick={() => { if (window.confirm("Tandai Issue ini selesai?")) kirim({ action: "issue.solve", id: i.id }, "Issue ditandai selesai."); }}>
+                <button type="button" className="btn ghost" disabled={busy} onClick={() => { if (window.confirm("Tandai Masalah ini selesai?")) kirim({ action: "issue.solve", id: i.id }, "Masalah ditandai selesai."); }}>
                   Selesai
                 </button>
               )}

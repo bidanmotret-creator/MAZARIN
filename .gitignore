@@ -12,3 +12,7 @@ next-env.d.ts
 .clasp.json
 .vercel
 .env*
+
+# cadangan kerja lokal
+*.sblm-*
+*.bak

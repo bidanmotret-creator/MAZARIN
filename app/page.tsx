@@ -4,6 +4,7 @@ import Topbar from "@/components/Topbar";
 import Istilah from "@/components/Istilah";
 import { Hero } from "@/components/Visual";
 import { currentUser } from "@/lib/auth";
+import { L } from "@/lib/labels";
 import { MENU } from "@/lib/menu";
 
 export default async function Home() {
@@ -14,7 +15,7 @@ export default async function Home() {
     <>
       <Topbar user={user} active="home" />
       <main className="wrap">
-        <Hero kicker="Mazarin Operational System" teks="Mau mulai dari mana hari ini?">
+        <Hero kicker={L.appWithClient} teks="Mau mulai dari mana hari ini?">
           Halo, {user.name.split(" ")[0]}
         </Hero>
         <div className="grid menu">

@@ -61,6 +61,21 @@ var ROUTES_ = {
   'todos.finish': function (p, user) { return todosFinish_(p, user); },
   'rocks.list': function () { return rocksList_(); },
   'rocks.save': function (p, user) { return rocksSave_(p, user); },
+  'vto.get': function () {
+    return _toPlain({ vto: VTO.get(), rocks: VTO.rocksSummary(), issues: VTO.issuesSummary() });
+  },
+  'vto.save': function (p) {
+    return _toPlain(VTO.save(p || {}));
+  },
+  'roles.get': function () {
+    return neutralizeRoles_(_toPlain({ chart: getAccChartWebData(), options: getAccChartFormOptions() }));
+  },
+  'roles.save': function (p) {
+    return _toPlain(webUpdateSeat(String((p && p.id) || ''), (p && p.data) || {}));
+  },
+  'roles.seed': function () {
+    return _toPlain(webSeedAccChartDefault());
+  },
   'auth.setPassword': function (p, user) {
     var hash = String(p.hash || '');
     if (!/^\$2[aby]\$\d{2}\$[.\/A-Za-z0-9]{53}$/.test(hash)) throw new Error('Format hash tidak valid.');
@@ -124,6 +139,30 @@ function neutralize_(data) {
     data[k] = s.trim();
   });
   return data;
+}
+
+/** Bersihkan istilah lama pada pohon Peta Peran sebelum dikirim ke tampilan klien. */
+function neutralizeRoles_(res) {
+  function fixText(s) {
+    return String(s || '')
+      .replace(/\bVisionary\b/g, 'Pemimpin Arah')
+      .replace(/\bIntegrator\b/g, 'Pelaksana Harian')
+      .replace(/Weekly Meeting\s*\(L10\)|Level 10 Meeting|Level 10/gi, 'Rapat Mingguan 90 Menit')
+      .replace(/\bEOS\b/g, 'MOS');
+  }
+  function walk(node) {
+    if (!node) return;
+    node.name = fixText(node.name);
+    if (Array.isArray(node.roles)) node.roles = node.roles.map(fixText);
+    if (node.raw) {
+      ['Role_1', 'Role_2', 'Role_3', 'Role_4', 'Role_5', 'Notes'].forEach(function (k) {
+        if (node.raw[k]) node.raw[k] = fixText(node.raw[k]);
+      });
+    }
+    if (Array.isArray(node.children)) node.children.forEach(walk);
+  }
+  if (res && res.chart && Array.isArray(res.chart.tree)) res.chart.tree.forEach(walk);
+  return res;
 }
 
 
