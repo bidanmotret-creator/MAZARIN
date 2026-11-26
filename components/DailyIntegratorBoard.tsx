@@ -11,16 +11,23 @@ const fmt = (n: number) => new Intl.NumberFormat("id-ID", { maximumFractionDigit
 export default function DailyIntegratorBoard({
   scorecard,
   work,
+  clientName,
+  defaultOwnerWa,
+  mazarinWa,
 }: {
   scorecard: ScorecardData;
   work: WorkData;
+  clientName?: string;
+  defaultOwnerWa?: string;
+  mazarinWa?: string;
 }) {
   const [mode, setMode] = useState<ModePesan>("kondisi");
-  const [waOwner, setWaOwner] = useState(L.ownerWa || "");
+  const [waOwner, setWaOwner] = useState(defaultOwnerWa ?? L.ownerWa ?? "");
   const [catatanAnalisis, setCatatanAnalisis] = useState("");
   const [disalin, setDisalin] = useState(false);
 
-  const namaBisnis = L.client || "Bisnis Klien";
+  const namaBisnis = clientName || L.client || "Bisnis Klien";
+  const nomorMazarin = mazarinWa ?? L.mazarinWa ?? "";
   const semuaKpi = [...scorecard.company, ...Object.values(scorecard.departments).flat()];
   const kpiMelenceng = semuaKpi.filter((k) => k.status?.text === "OFF TRACK");
   const kpiPerhatian = semuaKpi.filter((k) => k.status?.text === "WARNING");
@@ -160,7 +167,7 @@ export default function DailyIntegratorBoard({
             <div className="isi">
               <div className="judul">
                 2. Nomor WA Pendamping Mazarin (1 Nomor Resmi Agensi)
-                {L.mazarinWa ? ` · ${L.mazarinWa}` : ""}
+                {nomorMazarin ? ` · ${nomorMazarin}` : ""}
               </div>
               <div className="muted meta">
                 Khusus menghubungi Owner Klien untuk melaporkan kondisi &amp; analisis marketing terkini, berkoordinasi progres Fokus 90 Hari, dan meminta keputusan strategis owner (anggaran, promo, HPP, target).

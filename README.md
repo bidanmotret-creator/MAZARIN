@@ -38,28 +38,29 @@ git push -u origin main
 2. Environment Variables: semua isi `.env.example` (kecuali `DEV_MOCK`). `NEXTAUTH_URL` = alamat Vercel Anda.
 3. Deploy. Setiap `git push` ke `main` otomatis deploy ulang.
 
-## Satu Kode Induk (`mos-web`), Pisah Data & Proyek Vercel per Bisnis
-Kode `mos-web` tidak memuat data klien apa pun di dalam berkas sumbernya. Jangan menggandakan folder kode ini menjadi banyak repo; gunakan **1 repo GitHub private `mos-web` (`bidanmotret-creator/MAZARIN`)** untuk semua klien, sementara **data, rahasia, dan deployment Vercel wajib terpisah per bisnis** (UU PDP & pagar aturan Mazarin):
-1. **Siapkan Environment Variables & Rahasia Baru per Klien (1 perintah):**
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\tools\provision-instance.ps1 -ClientCode BFK
-   ```
-   Perintah ini otomatis membaca nama brand dan konfigurasi nomor WA dari `client_config_<kode>.json`, menghasilkan `APPS_SCRIPT_SECRET` (`API_SECRET`) dan `NEXTAUTH_SECRET` acak 32-byte baru, lalu menyimpannya ke `.env.vercel.<kode>.local` (di-ignore oleh git, tanpa mencetak rahasia ke layar).
-2. **Spreadsheet sendiri per bisnis:** File > Make a copy dari master MOS. Hapus data contoh di `DB_SCORECARD`, isi `MASTER_USER`.
-3. **Project Apps Script sendiri per bisnis:** `.clasp.json` menunjuk Script ID bisnis tersebut, `clasp push` dari `clasp-uji`.
-4. **Rahasia sendiri per bisnis:** Isi Script Property `API_SECRET` dengan nilai `APPS_SCRIPT_SECRET` dari `.env.vercel.<kode>.local` (jangan pernah dipakai ulang antar-klien), lalu buat deployment Web App baru.
-5. **Atur kata sandi pengguna:** jalankan `tools/set-password.ps1` terhadap spreadsheet bisnis tersebut.
-6. **Proyek Vercel terpisah per bisnis (dari 1 repo GitHub `mos-web` yang sama):**
-   - Buat proyek Vercel baru (mis. `mos-bento`, `mos-asiyah`, `mos-mazarin`) yang terhubung ke repo GitHub `mos-web`.
-   - Salin-tempel isi `.env.vercel.<kode>.local` ke Environment Variables proyek Vercel tersebut (`APPS_SCRIPT_URL`, `APPS_SCRIPT_SECRET`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `NEXT_PUBLIC_CLIENT_NAME`, serta opsional `NEXT_PUBLIC_OWNER_WA` dan `NEXT_PUBLIC_MAZARIN_WA`).
-   - Setiap ada perbaikan kode di `mos-web`, sekali `git push` akan memperbarui tampilan semua proyek Vercel tanpa pernah mencampur data antar-klien.
-7. **Setel 1 Nomor WA Resmi Pendamping Mazarin lintas seluruh klien:**
-   ```powershell
-   # Pratinjau (Dry-Run):
-   powershell -ExecutionPolicy Bypass -File .\tools\set-mazarin-wa.ps1 -MazarinWa "628xxxxxxxxxx"
-   # Simpan ke seluruh 8 client_config_*.json:
-   powershell -ExecutionPolicy Bypass -File .\tools\set-mazarin-wa.ps1 -MazarinWa "628xxxxxxxxxx" -Apply
-   ```
+## Arsitektur Utama: 1 Web Tunggal (`mazarin-mos`), Data Sheet Tetap Terpisah per Klien
+
+Seluruh Tim Mazarin dan seluruh klien masuk lewat **1 alamat web yang sama**, sementara **Google Spreadsheet, Apps Script, dan `API_SECRET` tiap bisnis tetap terpisah 100%** (sesuai UU PDP & Pagar Aturan Mazarin):
+
+1. **Cara Kerja Login & Isolasi Hak Akses:**
+   - **Owner / Admin Mazarin:** Terdaftar aktif di tab `MASTER_USER` pada **Sheet Pusat Mazarin (`MAZ`)** dengan `Role = Owner` / `Admin` (atau `Allowed_Clients = *`). Setelah login, bisa berpindah ke semua klien lewat pemilih ruang kerja di Topbar.
+   - **PIC Tertentu di Tim Mazarin:** Terdaftar di `MASTER_USER` pada Sheet Pusat `MAZ`. Isi kolom `Allowed_Clients` di ujung kanan `MASTER_USER` (misal `BFK,ASY`) **atau** isi `MOS_PIC_ACCESS_JSON` di Vercel. PIC tersebut **hanya** melihat dan hanya bisa membuka klien yang ditugaskan kepadanya. Bila staf baru belum diisi `Allowed_Clients`-nya, sistem otomatis membatasinya hanya ke ruang kerja internal `MAZ` (*fail-safe*).
+   - **Akun Klien A (Owner / Staf Klien):** Terdaftar di `MASTER_USER` pada **Spreadsheet Klien A** saja. Saat login di pintu `/login` yang sama, sesi JWT-nya dikunci mutlak ke Klien A dan menu pemilih klien tidak ditampilkan sama sekali.
+   - **Mode Rapat (`Kunci Layar`):** Saat Tim Mazarin melakukan *share screen* rapat mingguan bersama Klien A, klik tombol **Kunci Layar** di Topbar untuk menyembunyikan daftar klien lain dari layar.
+
+2. **Menyiapkan Klien Baru di Dalam 1 Web Tunggal:**
+   - Buat salinan Master Spreadsheet MOS untuk klien baru, bersihkan contoh di `DB_SCORECARD`, lalu tambahkan:
+     - Akun Owner/Tim Klien di tab `MASTER_USER` (`Status = Active`), lalu atur sandinya dengan `.\tools\set-password.ps1 -Email owner@klien.com -ClientCode <KODE>`.
+     - Satu baris akun jembatan Mazarin di tab `MASTER_USER` klien: `Email = pendamping@mazarin.internal`, `Nama = Pendamping Mazarin`, `Role = Pendamping`, `Status = Active`, dan **biarkan `Password_Hash` kosong** (agar tidak pernah bisa dipakai login langsung dari luar, hanya dipakai server ketika PIC Mazarin yang sah membuka ruang kerja tersebut).
+   - Jalankan `.\tools\provision-instance.ps1 -ClientCode <KODE> -AppsScriptUrl "https://script.google.com/macros/s/.../exec"` untuk membuat rahasia `API_SECRET` baru klien tersebut.
+   - Gabungkan seluruh konfigurasi klien ke variabel `MOS_TENANTS_JSON` untuk proyek Vercel tunggal `mazarin-mos`:
+     ```powershell
+     powershell -ExecutionPolicy Bypass -File .\tools\build-tenants-env.ps1
+     ```
+   - Salin nilai `MOS_TENANTS_JSON` (dan bila perlu `MOS_PIC_ACCESS_JSON`) dari `.env.multitenant.local` ke Environment Variables proyek Vercel `mazarin-mos`.
+
+3. **Mode Terpisah per Klien (Khusus Klien Enterprise / White-Label):**
+   Bila ada klien korporasi yang meminta domain khusus sendiri, kode `mos-web` tetap mendukung mode 1 bisnis tunggal secara otomatis cukup dengan mengosongkan `MOS_TENANTS_JSON` dan mengisi `APPS_SCRIPT_URL` + `APPS_SCRIPT_SECRET` klien tersebut.
 
 ## Istilah
 Semua istilah tampilan ada di `lib/labels.ts`. Teks dari backend lama yang masih memuat istilah asli

@@ -46,7 +46,22 @@ export type WeeklyList = {
   weekDateStr: string;
   kpis: WeeklyKpi[];
 };
-export type SessionUser = { email: string; name: string; role: string };
+export type TenantOption = {
+  code: string;
+  name: string;
+  ownerWa?: string;
+  mazarinWa?: string;
+};
+export type SessionUser = {
+  email: string;
+  name: string;
+  role: string;
+  userType?: "MAZARIN" | "CLIENT";
+  homeTenant?: string;
+  activeTenant?: TenantOption;
+  allowedTenants?: TenantOption[];
+  presentationLock?: boolean;
+};
 
 export type RockRow = {
   id: string;

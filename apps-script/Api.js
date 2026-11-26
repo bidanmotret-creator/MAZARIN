@@ -36,7 +36,15 @@ function doPost(e) {
     var user = findActiveUser_(email);
 
     if (req.action === 'whoami') {
-      return json_({ ok: true, data: { allowed: !!user, name: user ? user.name : '', role: user ? user.role : '' } });
+      return json_({
+        ok: true,
+        data: {
+          allowed: !!user,
+          name: user ? user.name : '',
+          role: user ? user.role : '',
+          allowedClients: user ? user.allowedClients : ''
+        }
+      });
     }
     if (!user) return json_({ ok: false, code: 'FORBIDDEN', message: 'Pengguna tidak terdaftar atau nonaktif.' });
 
@@ -115,7 +123,13 @@ function findActiveUser_(email) {
   for (var i = 0; i < rows.length; i++) {
     var r = rows[i];
     if (String(r.Email || '').trim().toLowerCase() === email && String(r.Status || '').toLowerCase() === 'active') {
-      return { id: r.User_ID, name: r.Nama, email: email, role: r.Role };
+      return {
+        id: r.User_ID,
+        name: r.Nama,
+        email: email,
+        role: r.Role,
+        allowedClients: String(r.Allowed_Clients || '')
+      };
     }
   }
   return null;
@@ -175,7 +189,7 @@ function failKey_(email) { return 'authfail:' + email; }
 
 /** Info untuk server Vercel. Hash hanya dikirim ke server (diamankan API_SECRET), tidak pernah ke browser. */
 function authGet_(email) {
-  var out = { allowed: false, name: '', role: '', hash: '', locked: false };
+  var out = { allowed: false, name: '', role: '', hash: '', locked: false, allowedClients: '' };
   if (!email) return out;
   var count = Number(CacheService.getScriptCache().get(failKey_(email)) || 0);
   out.locked = count >= MAX_FAILS_;
@@ -187,6 +201,7 @@ function authGet_(email) {
     out.name = String(r.Nama || '');
     out.role = String(r.Role || '');
     out.hash = String(r.Password_Hash || '');
+    out.allowedClients = String(r.Allowed_Clients || '');
     break;
   }
   return out;

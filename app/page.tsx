@@ -11,11 +11,13 @@ export default async function Home() {
   const user = await currentUser();
   if (!user) redirect("/login");
   const kartu = MENU.filter((m) => m.kartu);
+  const namaKlien = user.activeTenant?.name || L.client;
+  const judulAtas = namaKlien ? `${L.app} \u00B7 ${namaKlien}` : L.app;
   return (
     <>
       <Topbar user={user} active="home" />
       <main className="wrap">
-        <Hero kicker={L.appWithClient} teks="Mau mulai dari mana hari ini?">
+        <Hero kicker={judulAtas} teks="Mau mulai dari mana hari ini?">
           Halo, {user.name.split(" ")[0]}
         </Hero>
         <div className="grid menu">

@@ -241,3 +241,20 @@ main h1 { font-weight: 800; }
 .item { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
 .item .isi { min-width: 0; }
 .subform { background: var(--bg); border-radius: 8px; padding: 12px; margin: 4px 0 8px; }
+
+/* Pemilih Ruang Kerja Klien & Mode Presentasi di Topbar */
+.tenant-bar { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tenant-select {
+  background: rgba(255,255,255,.12);
+  color: #F1EFE8;
+  border: 1px solid rgba(241,239,232,.35);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: .84rem;
+  font-weight: 600;
+  max-width: 220px;
+  cursor: pointer;
+}
+.tenant-select option { background: var(--navy); color: #F1EFE8; }
+.topbar .who .btn-lock { padding: 5px 10px; font-size: .8rem; }
+.topbar .who .btn-lock.locked { background: rgba(29,158,117,.28); border-color: var(--emerald); color: #fff; }

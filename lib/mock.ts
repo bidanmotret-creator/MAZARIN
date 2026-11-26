@@ -167,11 +167,11 @@ export const mockRoles: RolesData = {
             owner: "Karvien",
             isVacant: false,
             department: "Marketing",
-            roles: ["Memimpin Rapat Mingguan 90 Menit dan menagih Tugas 7 Hari", "Mengaudit performa iklan, ROAS, dan konversi WA", "Melapor kondisi terkini & meminta keputusan owner lewat WA Integrator"],
+            roles: ["Memimpin Rapat Mingguan 90 Menit dan menagih Tugas 7 Hari", "Mengaudit performa iklan, ROAS, dan konversi WA", "Melapor kondisi terkini & meminta keputusan owner lewat WA Pendamping"],
             gwc: { get: true, want: true, capacity: true, getSet: true, wantSet: true, capacitySet: true },
             hasIssue: false,
             notes: "Kursi 2",
-            raw: { Owner: "Karvien", Department: "Marketing", Role_1: "Memimpin Rapat Mingguan 90 Menit dan menagih Tugas 7 Hari", Role_2: "Mengaudit performa iklan, ROAS, dan konversi WA", Role_3: "Melapor kondisi terkini & meminta keputusan owner lewat WA Integrator", Role_4: "", Role_5: "", GWC_Get: "Yes", GWC_Want: "Yes", GWC_Capacity: "Yes", Notes: "Kursi 2" },
+            raw: { Owner: "Karvien", Department: "Marketing", Role_1: "Memimpin Rapat Mingguan 90 Menit dan menagih Tugas 7 Hari", Role_2: "Mengaudit performa iklan, ROAS, dan konversi WA", Role_3: "Melapor kondisi terkini & meminta keputusan owner lewat WA Pendamping", Role_4: "", Role_5: "", GWC_Get: "Yes", GWC_Want: "Yes", GWC_Capacity: "Yes", Notes: "Kursi 2" },
             children: [
               {
                 id: "S-EKO",
@@ -206,3 +206,46 @@ export const mockRoles: RolesData = {
     ],
   },
 };
+
+/** Variasi data simulasi per klien untuk uji lokal DEV_MOCK=1 agar isolasi antarklien terlihat jelas. */
+export function getMockScorecardByTenant(tenantCode: string): ScorecardData {
+  if (tenantCode === "BFK") {
+    const c = [
+      mk("COMPANY", "Chat WA Masuk (Bento)", "Admin CS Bento", 180, [150, 160, 172, 185, 190, 178, 195, 202, 188, 192, 205, 210]),
+      mk("COMPANY", "Order Katering Lunas", "Kasir Bento", 65, [52, 58, 60, 66, 68, 64, 70, 72, 67, 63, 66, 69]),
+      mk("COMPANY", "Repeat Order Mingguan (%)", "Admin CS Bento", 35, [28, 30, 31, 34, 36, 35, 37, 36, 33, 34, 36, 38]),
+    ];
+    return {
+      ...mockScorecard,
+      summary: { total: 3, onTrack: 3, warning: 0, offTrack: 0, health: 100 },
+      alertMessage: null,
+      company: c,
+      departments: {},
+    };
+  }
+  if (tenantCode === "ASY") {
+    const c = [
+      mk("COMPANY", "Reservasi Baby Spa Masuk", "CS Asiyah", 140, [110, 118, 125, 132, 142, 138, 145, 149, 136, 130, 128, 134]),
+      mk("COMPANY", "Kunjungan Terlaksana di Cabang", "Admin Cabang", 95, [80, 84, 88, 92, 96, 94, 98, 97, 91, 89, 90, 96]),
+    ];
+    return {
+      ...mockScorecard,
+      summary: { total: 2, onTrack: 1, warning: 1, offTrack: 0, health: 50 },
+      alertMessage: null,
+      company: c,
+      departments: {},
+    };
+  }
+  return mockScorecard;
+}
+
+export function getMockVtoByTenant(tenantCode: string, tenantName: string): VtoData {
+  if (tenantCode === "MAZ") return mockVto;
+  return {
+    ...mockVto,
+    vto: {
+      ...mockVto.vto,
+      orgName: tenantName,
+    },
+  };
+}

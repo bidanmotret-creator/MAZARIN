@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import { currentUser, verifyPassword, MIN_PASSWORD, MAX_PASSWORD } from "@/lib/auth";
-import { callApi } from "@/lib/api";
+import { currentUser, verifyPasswordOnTenant, MIN_PASSWORD, MAX_PASSWORD } from "@/lib/auth";
+import { callTenantApi } from "@/lib/api";
 
 export async function POST(req: Request) {
   const user = await currentUser();
@@ -21,12 +21,13 @@ export async function POST(req: Request) {
   if (next === current)
     return NextResponse.json({ ok: false, message: "Kata sandi baru harus berbeda dari yang lama." }, { status: 400 });
 
-  const ok = await verifyPassword(user.email, current);
+  const homeCode = user.homeTenant || "MAZ";
+  const ok = await verifyPasswordOnTenant(homeCode, user.email, current);
   if (!ok) return NextResponse.json({ ok: false, message: "Kata sandi sekarang salah." }, { status: 400 });
 
   try {
     const hash = await bcrypt.hash(next, 12);
-    await callApi("auth.setPassword", user.email, { hash });
+    await callTenantApi(homeCode, "auth.setPassword", user.email, { hash });
     return NextResponse.json({ ok: true });
   } catch (e: any) {
     return NextResponse.json({ ok: false, message: e.message || "Gagal menyimpan." }, { status: 502 });
