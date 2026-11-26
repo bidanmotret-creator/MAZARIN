@@ -25,10 +25,12 @@ export default async function VtoPage() {
   return (
     <>
       <Topbar user={user} active="vto" />
-      <main className="wrap">
-        <Hero kicker="Mazarin Operational System · Satu Halaman Arah Bisnis" teks="Tujuan, Nilai Inti, Strategi Pemasaran, Target 3 Tahun, Rencana 1 Tahun, serta keterkaitannya ke Fokus 90 Hari.">
-          <Istilah id="vto" ukuran="judul" />
-        </Hero>
+      <main className="wrap vto-lebar">
+        <div className="no-print">
+          <Hero kicker="Mazarin Operational System · Satu Halaman Arah Bisnis" teks="Visi di kiri, eksekusi di kanan: dari nilai inti sampai Fokus 90 Hari, semuanya dalam satu halaman.">
+            <Istilah id="vto" ukuran="judul" />
+          </Hero>
+        </div>
         {error && <p className="banner alert" role="alert">Data belum bisa dimuat: {error}</p>}
         {data && <VtoBoard data={data} />}
       </main>

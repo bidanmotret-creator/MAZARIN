@@ -1,8 +1,58 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { RolesData, SeatNode } from "@/lib/types";
 import Istilah from "./Istilah";
+
+type Mode = "bagan" | "daftar" | "tabel";
+const MODE: { id: Mode; label: string; tip: string }[] = [
+  { id: "bagan", label: "Bagan", tip: "Pohon kursi peran seperti bagan organisasi" },
+  { id: "daftar", label: "Daftar", tip: "Kartu per kursi dengan rincian lengkap" },
+  { id: "tabel", label: "Tabel", tip: "Ringkasan padat satu baris per kursi" },
+];
+const KUNCI_MODE = "mos_peta_peran_mode";
+
+const statusKursi = (s: SeatNode): "warn" | "bad" | "ok" => (s.isVacant ? "warn" : s.hasIssue ? "bad" : "ok");
+const labelStatus = (s: SeatNode) => (s.isVacant ? "Kursi belum terisi" : s.hasIssue ? "Perlu tinjau kecocokan" : "Kecocokan peran lengkap");
+
+/** Tiga penanda kecocokan peran: P = Paham, M = Mau, K = Mampu & punya waktu. */
+function Penanda({ s }: { s: SeatNode }) {
+  const baris: [string, string, boolean, boolean][] = [
+    ["P", "Paham perannya", s.gwc.getSet, s.gwc.get],
+    ["M", "Mau menjalaninya", s.gwc.wantSet, s.gwc.want],
+    ["K", "Mampu dan punya waktu", s.gwc.capacitySet, s.gwc.capacity],
+  ];
+  return (
+    <span className="gwc-baris">
+      {baris.map(([h, lab, set, val]) => {
+        const teks = `${lab}: ${!set ? "belum dinilai" : val ? "Ya" : "Belum"}`;
+        return <span key={h} className={`gwc ${!set ? "na" : val ? "ok" : "bad"}`} title={teks} aria-label={teks}>{h}</span>;
+      })}
+    </span>
+  );
+}
+
+function Cabang({ s, onUbah }: { s: SeatNode; onUbah: (s: SeatNode) => void }) {
+  return (
+    <li className="bn">
+      <div className={`kursi ${statusKursi(s)}`}>
+        <div className="kursi-nama">{s.name}</div>
+        <div className={`kursi-pemilik${s.isVacant ? " kosong" : ""}`}>{s.isVacant ? "Belum ada penanggung jawab" : s.owner}</div>
+        {s.department && <div className="kursi-dept">{s.department}</div>}
+        {s.roles.length > 0 && (
+          <ol className="kursi-peran">{s.roles.map((r, i) => <li key={i}>{r}</li>)}</ol>
+        )}
+        <div className="kursi-kaki">
+          <Penanda s={s} />
+          <button type="button" className="btn ghost" onClick={() => onUbah(s)} aria-label={`Ubah kursi ${s.name}`}>Ubah</button>
+        </div>
+      </div>
+      {s.children && s.children.length > 0 && (
+        <ul className="bt">{s.children.map((c) => <Cabang key={c.id} s={c} onUbah={onUbah} />)}</ul>
+      )}
+    </li>
+  );
+}
 
 type EditForm = {
   id: string;
@@ -36,6 +86,27 @@ export default function RolesBoard({ data }: { data: RolesData }) {
   const [edit, setEdit] = useState<EditForm | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [mode, setMode] = useState<Mode>("bagan");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Ingat pilihan mode di browser ini.
+  useEffect(() => {
+    try {
+      const v = localStorage.getItem(KUNCI_MODE);
+      if (v === "bagan" || v === "daftar" || v === "tabel") setMode(v);
+    } catch {}
+  }, []);
+  const pilihMode = (m: Mode) => {
+    setMode(m);
+    try { localStorage.setItem(KUNCI_MODE, m); } catch {}
+  };
+  // Formulir ubah ada di atas, jadi bawa ke layar saat dibuka dari bagan atau daftar.
+  useEffect(() => {
+    if (edit && formRef.current) {
+      const kurang = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      formRef.current.scrollIntoView({ behavior: kurang ? "auto" : "smooth", block: "start" });
+    }
+  }, [edit?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const chart = data.chart;
   const baris = flattenSeats(chart.tree || []);
@@ -102,9 +173,9 @@ export default function RolesBoard({ data }: { data: RolesData }) {
       </div>
 
       <section className="card block">
-        <h2>Prinsip <Istilah id="accountabilityChart" /> &amp; <Istilah id="delegateElevate" /></h2>
+        <h2>Prinsip <Istilah id="accountabilityChart" ringkas /> &amp; <Istilah id="delegateElevate" ringkas /></h2>
         <p className="muted">
-          Satu kursi peran dipegang oleh satu penanggung jawab. Setiap kursi dinilai dengan <Istilah id="gwc" />:
+          Satu kursi peran dipegang oleh satu penanggung jawab. Setiap kursi dinilai dengan <Istilah id="gwc" ringkas />:
           <b> Paham Perannya</b>, <b>Mau Menjalaninya</b>, dan <b>Mampu &amp; Punya Waktu</b>.
         </p>
         {chart.empty && (
@@ -116,8 +187,31 @@ export default function RolesBoard({ data }: { data: RolesData }) {
         )}
       </section>
 
+      <div className="mode-bar no-print">
+        <div className="mode-judul" id="mode-peta-label">Tampilan</div>
+        <div className="mode-pilih" role="radiogroup" aria-labelledby="mode-peta-label">
+          {MODE.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              role="radio"
+              aria-checked={mode === m.id}
+              className={mode === m.id ? "on" : ""}
+              title={m.tip}
+              onClick={() => pilihMode(m.id)}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <div className="mode-legenda muted">
+          Kecocokan peran: <span className="gwc ok">P</span> Paham · <span className="gwc ok">M</span> Mau · <span className="gwc ok">K</span> Mampu &amp; punya waktu
+        </div>
+      </div>
+
       {edit && (
         <form
+          ref={formRef}
           className="card block"
           onSubmit={(e) => {
             e.preventDefault();
@@ -194,7 +288,44 @@ export default function RolesBoard({ data }: { data: RolesData }) {
         </form>
       )}
 
-      {baris.map(({ node: s, level }) => (
+      {mode === "bagan" && (
+        chart.tree && chart.tree.length > 0 ? (
+          <div className="bagan" tabIndex={0} aria-label="Bagan kursi peran, geser ke samping bila lebar">
+            <ul className="bt akar">{chart.tree.map((s) => <Cabang key={s.id} s={s} onUbah={mulaiUbah} />)}</ul>
+          </div>
+        ) : (
+          <div className="empty">Belum ada kursi peran.</div>
+        )
+      )}
+
+      {mode === "tabel" && (
+        baris.length > 0 ? (
+          <div className="card tabel-peta">
+            <table>
+              <thead>
+                <tr><th>Kursi peran</th><th>Penanggung jawab</th><th>Departemen</th><th>Tanggung jawab utama</th><th>Kecocokan</th><th>Status</th><th><span className="sr-only">Aksi</span></th></tr>
+              </thead>
+              <tbody>
+                {baris.map(({ node: s, level }) => (
+                  <tr key={s.id}>
+                    <td style={{ paddingLeft: 12 + Math.min(level, 3) * 16 }}><b>{level > 0 ? "└ " : ""}{s.name}</b></td>
+                    <td>{s.isVacant ? <span className="muted">Belum ada</span> : s.owner}</td>
+                    <td>{s.department || <span className="muted">-</span>}</td>
+                    <td className="muted">{s.roles.length ? s.roles.join(" · ") : "-"}</td>
+                    <td><Penanda s={s} /></td>
+                    <td><span className={`chip ${statusKursi(s)}`}>{labelStatus(s)}</span></td>
+                    <td><button type="button" className="btn ghost" onClick={() => mulaiUbah(s)} aria-label={`Ubah kursi ${s.name}`}>Ubah</button></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="empty">Belum ada kursi peran.</div>
+        )
+      )}
+
+      {mode === "daftar" && baris.map(({ node: s, level }) => (
         <article className="card rock" key={s.id} style={{ marginLeft: Math.min(level * 20, 60) }}>
           <div className="top">
             <div>

@@ -25,7 +25,7 @@ export default async function Home() {
             !m.soon ? (
               <Link key={m.key} href={m.href} className="card">
                 <div className="emoji">{m.emoji}</div>
-                <h2>{m.istilah ? <Istilah id={m.istilah} /> : m.label}</h2>
+                <h2>{m.istilah ? <Istilah id={m.istilah} ringkas /> : m.label}</h2>
                 <p className="muted">{m.text}</p>
               </Link>
             ) : (

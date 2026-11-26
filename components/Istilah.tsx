@@ -28,7 +28,7 @@ export default function Istilah({ id, ukuran = "label", ringkas = false }: Props
   return (
     <span style={{ display: "inline-block", position: "relative", maxWidth: "100%" }}>
       <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-        <strong style={{ color: C.teks, fontSize: besar ? 28 : 14, fontWeight: 700, letterSpacing: besar ? "-0.01em" : 0 }}>
+        <strong style={{ color: C.teks, fontSize: besar ? 28 : 16, fontWeight: 700, letterSpacing: besar ? "-0.01em" : 0 }}>
           {e.istilah}
         </strong>
         <button
@@ -48,7 +48,7 @@ export default function Istilah({ id, ukuran = "label", ringkas = false }: Props
         </button>
       </span>
       {!ringkas && (
-        <span style={{ display: "block", color: C.redup, fontSize: besar ? 15 : 12, marginTop: 2, lineHeight: 1.4 }}>
+        <span style={{ display: "block", color: C.redup, fontSize: besar ? 15 : 13, fontWeight: 400, marginTop: 2, lineHeight: 1.45 }}>
           {e.arti}
         </span>
       )}
