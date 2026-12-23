@@ -5,10 +5,16 @@ import { currentUser } from "@/lib/auth";
 
 const DOKUMEN_INTERNAL = [
   {
-    judul: "Master Kartu Skor Staf — 1 Tabel Filterable (Harian · Mingguan · Bulanan)",
-    desk: "43 metrik dari TOFU sampai Fondasi: filter per Bisnis, Channel (Meta Ads/Shopee/Kemitraan/WA/Organik), PIC, & Ritme. Bisa isi aktual langsung dari HP.",
+    judul: "Flowchart 1 Lembar — Master Framework Winning Marketing Mazarin",
+    desk: "Diagram alur visual utuh dalam 1 lembar (siap cetak PDF A4 Landscape): 5W+1H, Gerbang Margin, Matriks 2×2, Customer Journey, 3 Posisi Mazarin, Kartu Skor, & Loop Jika → Maka.",
+    href: "/api/dokumen-internal/flowchart-framework-1lembar.html",
+    tag: "Diagram 1 Lembar Baru",
+  },
+  {
+    judul: "Master Kartu Skor Staf — Kolom Tanggal di Tiap Baris Metrik (Harian · Mingguan · Bulanan)",
+    desk: "43 metrik dari TOFU sampai Fondasi dengan deretan kolom tanggal (7/14 Tanggal, 8 Minggu, 6 Bulan): filter per Bisnis, Channel, PIC, & Ritme. Bisa isi angka per tanggal langsung dari HP.",
     href: "/api/dokumen-internal/master-scorecard-staf.html",
-    tag: "HTML Interaktif Baru",
+    tag: "HTML Interaktif Diperbarui",
   },
   {
     judul: "People, Data & Kartu Skor Mazarin (22 Des)",

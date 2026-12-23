@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  FrameworkOnePageDiagram,
   FunnelMomentumChart,
   JikaMakaLab,
   MatrixScatterChart,
@@ -306,6 +307,14 @@ export default function FrameworkClient() {
               >
                 Tes Diagnosa Jika → Maka
               </button>
+              <a
+                className="btn ghost"
+                href="/api/dokumen-internal/flowchart-framework-1lembar.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Diagram 1 Lembar ↗
+              </a>
               <button
                 type="button"
                 className="btn ghost"
@@ -437,9 +446,11 @@ export default function FrameworkClient() {
       {/* ==================== TAB 1: FLOWCHART & 3 POSISI ==================== */}
       {tab === "flowchart" && (
         <div className="kit-stack">
+          <FrameworkOnePageDiagram onJump={bukaBagian} />
+
           <section id="fw-sec-flowchart" className="card kit-card fw-scroll-target">
-            <div className="kit-step-kicker">Diagram Alur Interaktif (Klik Tiap Lapis)</div>
-            <h2>Flowchart Formula Winning Marketing Mazarin</h2>
+            <div className="kit-step-kicker">Rincian Interaktif Per Lapis (Klik Tiap Lapis)</div>
+            <h2>Bedah 5 Lapis Formula Winning Marketing Mazarin</h2>
             <p className="muted kit-desc">
               Urutan telah dirapikan dari hulu ke hilir agar tidak langsung melompat ke teknis iklan sebelum audiens dan penawaran tajam.
             </p>
@@ -945,7 +956,7 @@ export default function FrameworkClient() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Buka 1 Tabel Filterable (Harian/Mgg/Bln) ↗
+                  Buka Kartu Skor Kolom Tanggal (Harian/Mgg/Bln) ↗
                 </a>
                 <div className="fw-prog-pill">
                   <strong>{selesaiChecklist}/{totalChecklist}</strong> ({persenChecklist}%)

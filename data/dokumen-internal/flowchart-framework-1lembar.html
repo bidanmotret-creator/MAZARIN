@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowchart 1 Lembar — Master Framework Winning Marketing Mazarin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EFECE3; --sheet: #FFFFFF; --ink: #0F2A3D; --muted: #526776; --line: #D8D3C5;
+      --navy: #0F2A3D; --navy-soft: #E9EFF4;
+      --emerald: #1D9E75; --emerald-soft: #E5F6EF;
+      --teal: #0E7490; --teal-soft: #E2F4FA;
+      --amber: #D97706; --amber-soft: #FEF4DF;
+      --purple: #7C3AED; --purple-soft: #F3ECFF;
+      --red: #DC2626; --red-soft: #FEECEC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: "DM Sans", system-ui, sans-serif;
+      line-height: 1.35; padding-bottom: 32px;
+    }
+    h1, h2, h3, .tag-num { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: var(--navy); color: #F1EFE8;
+      border-bottom: 3px solid var(--emerald);
+    }
+    .topbar-in {
+      max-width: 1380px; margin: 0 auto; padding: 9px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .dot { width: 10px; height: 10px; border-radius: 99px; background: var(--emerald); box-shadow: 0 0 0 4px rgba(29,158,117,.25); }
+    .brand strong { font-size: .95rem; display: block; line-height: 1.15; }
+    .brand span { font-size: .72rem; opacity: .78; display: block; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn {
+      border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: .79rem;
+      padding: 7px 12px; border-radius: 99px; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn.primary { background: var(--emerald); color: #fff; }
+    .btn.ghost { background: transparent; color: #F1EFE8; border: 1px solid rgba(241,239,232,.35); }
+    .btn:hover { filter: brightness(1.08); }
+
+    /* 1-Sheet Canvas */
+    .sheet-outer { max-width: 1380px; margin: 14px auto 0; padding: 0 12px; }
+    .sheet {
+      background: var(--sheet);
+      border: 2px solid var(--navy);
+      border-radius: 16px;
+      padding: 16px 18px 14px;
+      box-shadow: 0 10px 30px rgba(15,42,61,.1);
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Header inside 1-sheet */
+    .sheet-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 10px; border-bottom: 2px solid var(--line);
+    }
+    .sheet-title-wrap { display: grid; gap: 2px; }
+    .sheet-kicker { font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--emerald); }
+    .sheet-head h1 { font-size: 1.38rem; color: var(--navy); letter-spacing: -.01em; }
+    .sheet-sub { font-size: .78rem; color: var(--muted); }
+    .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: .71rem; font-weight: 700; color: var(--ink); }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; background: #F7F6F1; border: 1px solid var(--line); padding: 3px 8px; border-radius: 99px; }
+    .legend i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+
+    /* Rows & Arrows */
+    .flow-row { display: grid; align-items: stretch; gap: 8px; }
+    .row-1 { grid-template-columns: 1.08fr 28px 1.15fr 28px 1.02fr; }
+    .row-2 { grid-template-columns: 1.12fr 28px 1.38fr; }
+    .row-3 { grid-template-columns: 1.35fr 28px 1.15fr; }
+
+    .arrow-h {
+      display: flex; align-items: center; justify-content: center;
+    }
+    .arrow-v-bar {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; justify-items: center;
+      margin: -2px 0;
+    }
+    .arrow-v-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .68rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+      color: var(--emerald); background: var(--emerald-soft); border: 1px solid #9ADAC2;
+      padding: 2px 10px; border-radius: 99px;
+    }
+
+    /* Node Box */
+    .node {
+      border: 1.8px solid var(--line);
+      border-top: 5px solid var(--navy);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #fff;
+      display: grid;
+      gap: 6px;
+      align-content: start;
+      position: relative;
+    }
+    .node.teal { border-top-color: var(--teal); background: linear-gradient(180deg, #F6FCFE 0%, #FFFFFF 36%); }
+    .node.amber { border-top-color: var(--amber); background: linear-gradient(180deg, #FFFBF2 0%, #FFFFFF 36%); }
+    .node.navy { border-top-color: var(--navy); background: linear-gradient(180deg, #F5F8FB 0%, #FFFFFF 36%); }
+    .node.purple { border-top-color: var(--purple); background: linear-gradient(180deg, #FAF7FF 0%, #FFFFFF 36%); }
+    .node.emerald { border-top-color: var(--emerald); background: linear-gradient(180deg, #F2FBF7 0%, #FFFFFF 36%); }
+    .node.gate { border: 2px dashed var(--navy); border-top: 5px solid var(--red); background: linear-gradient(180deg, #FFF8F8 0%, #FFFFFF 45%); }
+
+    .node-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .node-code { font-size: .64rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+    .tag-num {
+      font-size: .7rem; font-weight: 800; padding: 1px 7px; border-radius: 99px;
+      background: var(--navy); color: #fff;
+    }
+    .node.teal .tag-num { background: var(--teal); }
+    .node.amber .tag-num { background: var(--amber); }
+    .node.purple .tag-num { background: var(--purple); }
+    .node.emerald .tag-num { background: var(--emerald); }
+    .node.gate .tag-num { background: var(--red); }
+
+    .node h2 { font-size: .95rem; color: var(--navy); line-height: 1.2; }
+
+    /* Content inside nodes */
+    .kv-mini { display: grid; gap: 4px; font-size: .75rem; }
+    .kv-mini div { background: #fff; border: 1px solid #EAE6DC; border-radius: 7px; padding: 4px 7px; }
+    .kv-mini strong { color: var(--navy); }
+
+    .switch-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .sw-chip { border-radius: 7px; padding: 5px 7px; font-size: .7rem; line-height: 1.25; border: 1px solid var(--line); }
+    .sw-chip.kolam { background: var(--teal-soft); border-color: #9ED5E6; color: #094D61; }
+    .sw-chip.panen { background: var(--emerald-soft); border-color: #9ADAC2; color: #09523B; }
+    .sw-chip strong { display: block; font-size: .72rem; }
+
+    .bdm-strip {
+      background: var(--navy); color: #F1EFE8; border-radius: 8px; padding: 7px 9px;
+      font-size: .73rem; display: grid; gap: 2px;
+    }
+    .bdm-strip b { color: #F2A33A; }
+
+    /* Gate branches */
+    .gate-q {
+      background: #FFF; border: 1.5px solid var(--navy); border-radius: 8px; padding: 6px 8px;
+      font-size: .76rem; font-weight: 700; text-align: center; color: var(--navy);
+    }
+    .gate-branches { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .g-no { background: var(--red-soft); border: 1px solid #F5B5B5; border-radius: 8px; padding: 6px 7px; font-size: .71rem; color: #8A1C1C; }
+    .g-yes { background: var(--emerald-soft); border: 1px solid #9ADAC2; border-radius: 8px; padding: 6px 7px; font-size: .71rem; color: #09523B; }
+    .g-no strong, .g-yes strong { display: block; font-size: .73rem; margin-bottom: 2px; }
+
+    /* 2x2 Mini Matrix */
+    .quad-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .qm { border-radius: 7px; padding: 5px 7px; font-size: .7rem; border: 1px solid var(--line); }
+    .qm strong { display: block; font-size: .73rem; }
+    .qm.q1 { background: #DCFCE7; border-color: #86EFAC; color: #065F46; }
+    .qm.q2 { background: #DBEAFE; border-color: #93C5FD; color: #1E3A8A; }
+    .qm.q3 { background: #FEF3C7; border-color: #FCD34D; color: #92400E; }
+    .qm.q4 { background: #FEE2E2; border-color: #FCA5A5; color: #991B1B; }
+
+    .role-strip {
+      display: flex; gap: 5px; flex-wrap: wrap; align-items: center; font-size: .7rem;
+    }
+    .r-badge { padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+    .r-badge.trf { background: #E0F2FE; color: #075985; }
+    .r-badge.prf { background: #DCFCE7; color: #065F46; }
+
+    /* Journey 2-track */
+    .j-track { display: grid; gap: 5px; }
+    .j-label { font-size: .65rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+    .j-chain { display: grid; grid-template-columns: 1fr 16px 1fr 16px 1fr; gap: 3px; align-items: center; }
+    .j-box { border-radius: 8px; padding: 6px 7px; font-size: .71rem; border: 1px solid var(--line); background: #fff; }
+    .j-box strong { display: block; font-size: .74rem; color: var(--navy); }
+    .j-box.leads { border-left: 4px solid var(--amber); background: #FFFDF7; }
+    .j-box.cust { border-left: 4px solid var(--emerald); background: #F5FCF9; }
+    .j-arr { text-align: center; font-weight: 800; color: var(--emerald); font-size: .85rem; }
+    .j-bridge {
+      text-align: center; font-size: .7rem; font-weight: 800; color: #fff;
+      background: linear-gradient(90deg, var(--purple), var(--emerald));
+      border-radius: 7px; padding: 4px 8px;
+    }
+
+    /* 3 Posisi Mazarin */
+    .pos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .pos-card { border-radius: 8px; padding: 7px 8px; border: 1px solid var(--line); border-left-width: 4px; background: #fff; font-size: .71rem; display: grid; gap: 3px; align-content: start; }
+    .pos-card.p1 { border-left-color: var(--navy); background: #F6F9FC; }
+    .pos-card.p2 { border-left-color: var(--amber); background: #FFFBF2; }
+    .pos-card.p3 { border-left-color: var(--emerald); background: #F2FBF7; }
+    .pos-card strong { font-size: .75rem; color: var(--navy); }
+    .pos-card em { font-style: normal; font-size: .66rem; font-weight: 700; color: var(--muted); }
+
+    /* Kartu Skor Cadence */
+    .ks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .ks-box { border-radius: 8px; padding: 7px 8px; border: 1px solid var(--line); background: #fff; font-size: .7rem; display: grid; gap: 3px; align-content: start; }
+    .ks-box strong { font-size: .74rem; display: inline-block; padding: 1px 7px; border-radius: 99px; justify-self: start; }
+    .ks-box.hr strong { background: #FEF3C7; color: #92400E; }
+    .ks-box.mg strong { background: #E0F2FE; color: #075985; }
+    .ks-box.bl strong { background: #EDE9FE; color: #5B21B6; }
+
+    /* Feedback Loop Strip (Bottom) */
+    .loop-strip {
+      border: 1.8px solid var(--navy);
+      border-radius: 12px;
+      background: linear-gradient(90deg, #0F2A3D 0%, #153B55 100%);
+      color: #F1EFE8;
+      padding: 9px 12px;
+      display: grid;
+      gap: 7px;
+    }
+    .loop-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .loop-head strong { font-size: .82rem; color: #F2A33A; letter-spacing: .03em; }
+    .loop-head span { font-size: .7rem; opacity: .85; }
+    .loop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+    .loop-item { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.18); border-radius: 8px; padding: 6px 8px; font-size: .71rem; }
+    .loop-item b { display: block; font-size: .72rem; margin-bottom: 2px; }
+    .loop-item.l1 b { color: #7DD3FC; }
+    .loop-item.l2 b { color: #FCD34D; }
+    .loop-item.l3 b { color: #FCA5A5; }
+    .loop-item.l4 b { color: #6EE7B7; }
+
+    .sheet-foot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      font-size: .68rem; color: var(--muted); padding-top: 2px;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 980px) {
+      .row-1, .row-2, .row-3 { grid-template-columns: 1fr; }
+      .arrow-h { transform: rotate(90deg); height: 22px; }
+      .arrow-v-bar { grid-template-columns: 1fr; gap: 4px; }
+      .pos-grid, .ks-grid, .loop-grid { grid-template-columns: 1fr; }
+      .j-chain { grid-template-columns: 1fr; }
+      .j-arr { transform: rotate(90deg); }
+    }
+
+    /* Print 1 Lembar Landscape A4 */
+    @media print {
+      @page { size: A4 landscape; margin: 6mm; }
+      .no-print { display: none !important; }
+      body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sheet-outer { max-width: 100%; margin: 0; padding: 0; }
+      .sheet {
+        border: 1.5px solid var(--navy); border-radius: 10px; padding: 10px 12px 8px;
+        box-shadow: none; gap: 7px;
+      }
+      .sheet-head { padding-bottom: 6px; }
+      .sheet-head h1 { font-size: 16px; }
+      .node { padding: 7px 9px; gap: 4px; }
+      .node h2 { font-size: 12px; }
+      .kv-mini, .bdm-strip, .qm, .j-box, .pos-card, .ks-box, .loop-item { font-size: 9.5px; line-height: 1.25; }
+      .loop-strip { padding: 7px 9px; gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-in">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <strong>Flowchart 1 Lembar — Framework Mazarin</strong>
+          <span>Visualisasi Utuh 5W+1H · Gerbang Margin · Matriks 2×2 · Journey · 3 Posisi · Kartu Skor</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" type="button" onclick="window.print()">Cetak 1 Lembar (PDF Landscape)</button>
+        <a class="btn ghost" href="/framework">Buka /framework Interaktif</a>
+        <a class="btn ghost" href="/api/dokumen-internal/master-scorecard-staf.html">Kartu Skor Kolom Tanggal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sheet-outer">
+    <article class="sheet">
+      <!-- HEADER 1 LEMBAR -->
+      <header class="sheet-head">
+        <div class="sheet-title-wrap">
+          <div class="sheet-kicker">Mazarin Digital · Master Peta Sistem Pemasaran (1 Lembar Utuh)</div>
+          <h1>Flowchart Formula Winning Marketing 5W+1H → Eksekusi → Kartu Skor</h1>
+          <div class="sheet-sub">Baca urut dari kiri ke kanan, atas ke bawah: Hulu Strategi (1–2) → Gerbang Kelayakan → Mesin Campaign &amp; Journey (3–4) → 3 Posisi &amp; Kartu Skor (5–6) → Loop Evaluasi (↺).</div>
+        </div>
+        <div class="legend">
+          <span><i style="background:#0E7490"></i>1–2 Fondasi</span>
+          <span><i style="background:#DC2626"></i>Gerbang Margin</span>
+          <span><i style="background:#0F2A3D"></i>3–4 Campaign &amp; Journey</span>
+          <span><i style="background:#1D9E75"></i>5–6 Peran &amp; Kartu Skor</span>
+        </div>
+      </header>
+
+      <!-- BARIS 1: HULU STRATEGI + GERBANG KELAYAKAN -->
+      <section class="flow-row row-1" aria-label="Lapis 1 dan 2: Fondasi dan Gerbang Kelayakan">
+        <!-- BOX 1 -->
+        <div class="node teal">
+          <div class="node-head">
+            <span class="node-code">Lapis 1 · WHO / WHERE / WHEN</span>
+            <span class="tag-num">1</span>
+          </div>
+          <h2>Audience &amp; Saklar Momentum</h2>
+          <div class="kv-mini">
+            <div><strong>WHO:</strong> Pembeli utama, masalah inti &amp; daya beli</div>
+            <div><strong>WHERE:</strong> Channel aktif (IG/FB/TikTok/Threads/Shopee) &amp; radius kota</div>
+          </div>
+          <div class="switch-pair">
+            <div class="sw-chip kolam"><strong>WHEN · ISI KOLAM</strong>80% Traffic (TOFU+MOFU) · 20% Profit</div>
+            <div class="sw-chip panen"><strong>WHEN · PANEN</strong>35% Traffic · 65% Profit (BOFU+Repeat)</div>
+          </div>
+        </div>
+
+        <div class="arrow-h" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h16m0 0l-5-5m5 5l-5 5" stroke="#0E7490" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <!-- BOX 2 -->
+        <div class="node amber">
+          <div class="node-head">
+            <span class="node-code">Lapis 2 · OFFER &amp; POSITIONING</span>
+            <span class="tag-num">2</span>
+          </div>
+          <h2>Product + Rumus Pesan Tajam</h2>
+          <div class="kv-mini">
+            <div><strong>4 Unsur Produk:</strong> Benefit · Fitur · Value · Price (cek HPP &amp; margin kotor riil)</div>
+          </div>
+          <div class="bdm-strip">
+            <div><b>BAGI</b> [segmen pembeli spesifik],</div>
+            <div><b>DARIPADA</b> [rasa sakit / pilihan lama yang bikin rugi],</div>
+            <div><b>MENDINGAN</b> [solusi + bukti nyata brand kita].</div>
+          </div>
+        </div>
+
+        <div class="arrow-h" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h16m0 0l-5-5m5 5l-5 5" stroke="#D97706" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <!-- DECISION GATE -->
+        <div class="node gate">
+          <div class="node-head">
+            <span class="node-code">Gerbang Keputusan Awal</span>
+            <span class="tag-num">◆</span>
+          </div>
+          <h2>Cek Layak Iklan (Wajib!)</h2>
+          <div class="gate-q">Margin kotor/pesanan &gt; 0 &amp; bukti nyata (ulasan/proses) sudah ada?</div>
+          <div class="gate-branches">
+            <div class="g-no"><strong>✕ TIDAK → TAHAN IKLAN</strong>Stop belanja ads. Rapikan HPP, paket &amp; bukti di Product Dev (↺ ke #2).</div>
+            <div class="g-yes"><strong>✓ YA → LANJUT MESIN</strong>Masuk Lapis 3 (pilih Campaign Quick Wins dulu) ↓</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANAH TURUN BARIS 1 -> BARIS 2 -->
+      <div class="arrow-v-bar" aria-hidden="true">
+        <div></div>
+        <div></div>
+        <div class="arrow-v-pill">↓ Lulus Gerbang · Masuk Mesin Campaign &amp; Customer Journey</div>
+      </div>
+
+      <!-- BARIS 2: CAMPAIGN 2x2 -> CUSTOMER JOURNEY -->
+      <section class="flow-row row-2" aria-label="Lapis 3 dan 4: Campaign dan Customer Journey">
+        <!-- BOX 3 -->
+        <div class="node navy">
+          <div class="node-head">
+            <span class="node-code">Lapis 3 · WHAT (TRAFFIC / PROFIT × 4 KUADRAN)</span>
+            <span class="tag-num">3</span>
+          </div>
+          <h2>Matriks Prioritas Campaign (Cost/Effort vs Value)</h2>
+          <div class="quad-mini">
+            <div class="qm q1"><strong>1. QUICK WINS ★</strong>Low Cost · High Value → <u>JALANKAN DULU</u></div>
+            <div class="qm q2"><strong>2. BIG BETS</strong>High Cost · High Value → Jadwalkan Bertahap</div>
+            <div class="qm q3"><strong>3. FILL-INS</strong>Low Cost · Low Value → Tambalan / Opsional</div>
+            <div class="qm q4"><strong>4. MONEY PITS ✕</strong>High Cost · Low Value → Hindari / Matikan</div>
+          </div>
+          <div class="role-strip">
+            <span class="r-badge trf">TRAFFIC: TOFU (Kenalkan) + MOFU (Yakinkan)</span>
+            <span class="r-badge prf">PROFIT: BOFU (Tuai) + REPEAT (Beli Ulang)</span>
+          </div>
+        </div>
+
+        <div class="arrow-h" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h16m0 0l-5-5m5 5l-5 5" stroke="#0F2A3D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <!-- BOX 4 -->
+        <div class="node purple">
+          <div class="node-head">
+            <span class="node-code">Lapis 4 · WHICH (PERJALANAN PELANGGAN END-TO-END)</span>
+            <span class="tag-num">4</span>
+          </div>
+          <h2>Customer Journey: LEADS (Cold→Hot) ➔ CUST (Order→Rujukan)</h2>
+          <div class="j-track">
+            <div class="j-label">Fase 1 · Jalur LEADS (Akuisisi &amp; Kualifikasi)</div>
+            <div class="j-chain">
+              <div class="j-box leads"><strong>COLD</strong>Konten Organik, Threads, Iklan TOFU/Shopee</div>
+              <div class="j-arr">→</div>
+              <div class="j-box leads"><strong>WARM</strong>Comment-to-DM, CTWA/CPAS, Lead Magnet (Kode Sumber)</div>
+              <div class="j-arr">→</div>
+              <div class="j-box leads"><strong>HOT</strong>Chat WA CS · SLA ≤ 10 mnt · HQL ≥ 40% · FU H+1/H+4</div>
+            </div>
+            <div class="j-bridge">↓ CLOSING LUNAS TERLACAK DI KASIR / POS (Rekonsiliasi Sumber · Lag = 0 Hari) ↓</div>
+            <div class="j-label">Fase 2 · Jalur CUST (Panen Laba &amp; Pertumbuhan Organik)</div>
+            <div class="j-chain">
+              <div class="j-box cust"><strong>NEW ORDER</strong>Transaksi Pertama + Catat Profil CRM Lengkap</div>
+              <div class="j-arr">→</div>
+              <div class="j-box cust"><strong>REPEAT</strong>Kontak DB Lama H+20/30 (Biaya Iklan Rp 0)</div>
+              <div class="j-arr">→</div>
+              <div class="j-box cust"><strong>RECOMMENDED</strong>Ulasan Asli, Voucher Kolaborasi &amp; Mitra</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANAH TURUN BARIS 2 -> BARIS 3 -->
+      <div class="arrow-v-bar" aria-hidden="true">
+        <div class="arrow-v-pill">↓ Dieksekusi oleh 4 Pilar Peran &amp; 3 Posisi Mazarin</div>
+        <div></div>
+        <div class="arrow-v-pill">↓ Diukur Rutin di Kartu Skor Berkolom Tanggal</div>
+      </div>
+
+      <!-- BARIS 3: 3 POSISI MAZARIN & 4 PILAR -> KARTU SKOR -->
+      <section class="flow-row row-3" aria-label="Lapis 5 dan 6: Peta Peran, 3 Posisi Mazarin dan Kartu Skor">
+        <!-- BOX 5 -->
+        <div class="node emerald">
+          <div class="node-head">
+            <span class="node-code">Lapis 5 · HOW (4 PILAR PERAN &amp; POSISI MAHAL MAZARIN)</span>
+            <span class="tag-num">5</span>
+          </div>
+          <h2>Peta Peran &amp; 3 Tingkat Posisi Mazarin (Anti Admin Serabutan)</h2>
+          <div class="pos-grid">
+            <div class="pos-card p1">
+              <em>POSISI 1 · KENDALI</em>
+              <strong>Arsitek &amp; Manager</strong>
+              <div>Pegang strategi 5W+1H, Matriks Campaign, Rapat Mingguan, Audit HPP/Produk &amp; Keputusan Scale.</div>
+            </div>
+            <div class="pos-card p2">
+              <em>POSISI 2 · KAWAL TIM KLIEN</em>
+              <strong>Supervisor &amp; Mentor</strong>
+              <div>Latih &amp; cek disiplin CS WA, Admin CRM, Tim Konten Harian, dan Admin Kasir/POS milik klien.</div>
+            </div>
+            <div class="pos-card p3">
+              <em>POSISI 3 · DAYA UNGKIT</em>
+              <strong>Eksekutor Spesialis</strong>
+              <div>Turun langsung HANYA di titik kritis: Meta Ads (CTWA/CPAS), Shopee Ads, &amp; AI/IT Webhook Tracking.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="arrow-h" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 12h16m0 0l-5-5m5 5l-5 5" stroke="#1D9E75" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <!-- BOX 6 -->
+        <div class="node emerald">
+          <div class="node-head">
+            <span class="node-code">Lapis 6 · KONTROL ANGKA (43 METRIK BERKOLOM TANGGAL)</span>
+            <span class="tag-num">6</span>
+          </div>
+          <h2>Kartu Skor Staf &amp; Channel (Harian · Mingguan · Bulanan)</h2>
+          <div class="ks-grid">
+            <div class="ks-box hr">
+              <strong>HARIAN (9)</strong>
+              <div>Stok konten H+1–3, 3–5 Threads, Spend/CPL, SLA CS ≤ 10 mnt, Unreplied = 0, FU H+1/H+4, Webhook 0 error.</div>
+            </div>
+            <div class="ks-box mg">
+              <strong>MINGGUAN (24)</strong>
+              <div>Chat iklan ≥ 100/mgg, CPQL, 15–20 konten, HQL ≥ 40%, Closing &amp; Omzet Kasir, Lag POS = 0, Rapat Mingguan.</div>
+            </div>
+            <div class="ks-box bl">
+              <strong>BULANAN (10)</strong>
+              <div>ROAS Rekonsiliasi Kasir, ROAS Bersih CPAS, Repeat Order Rp 0, Mitra Aktif, Audit HPP/Margin, 0 Insiden.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BARIS 4: LOOP EVALUASI JIKA -> MAKA -->
+      <section class="loop-strip" aria-label="Loop Evaluasi Jika Maka">
+        <div class="loop-head">
+          <strong>↺ LOOP EVALUASI JIKA → MAKA (Umpan Balik Mingguan Kembali ke Lapis #1–#4)</strong>
+          <span>Semua keputusan iklan &amp; operasional wajib berbasis angka Kartu Skor + rekonsiliasi kasir</span>
+        </div>
+        <div class="loop-grid">
+          <div class="loop-item l1">
+            <b>1. Kolam Pengunjung Kecil (&lt; 1.000/60 hr)</b>
+            Aktifkan <u>Fase ISI KOLAM</u> (80% TOFU/MOFU: raw footage nyata, Social SEO, Comment-to-DM).
+          </div>
+          <div class="loop-item l2">
+            <b>2. Chat Ramai tapi Closing &lt; 15%</b>
+            <u>JANGAN matikan iklan dulu!</u> Audit SLA balas CS, pertanyaan kualifikasi &amp; FU H+1/H+4.
+          </div>
+          <div class="loop-item l3">
+            <b>3. CPL/CPQL Mahal &gt; 3 Hari Berturut</b>
+            <u>CUT-LOSS!</u> Uji ulang ganti 1 variabel saja: Hook 3 dtk, Rumus BDM, atau Filter audiens.
+          </div>
+          <div class="loop-item l4">
+            <b>4. Tembus Kasir + Margin &amp; Kapasitas Aman</b>
+            <u>SCALE-UP +15–25%</u> tiap 3 hari (izin pemilik) + nyalakan Repeat WA H+20/30 &amp; Voucher Mitra.
+          </div>
+        </div>
+      </section>
+
+      <footer class="sheet-foot">
+        <span><strong>Mazarin Digital</strong> · Formula Winning Marketing 5W+1H · Internal Agency Blueprint</span>
+        <span>Aturan Keras: Nol klaim tanpa bukti · Nol aksi live tanpa persetujuan pemilik · ROAS wajib rekonsiliasi kasir</span>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
