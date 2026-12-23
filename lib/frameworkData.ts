@@ -7,7 +7,9 @@ export type MentorTourStep = {
   judul: string;
   pesanMentor: string;
   aksi: string;
-  targetTab: "flowchart" | "klien" | "matriks" | "role";
+  targetTab: "flowchart" | "klien" | "matriks" | "role" | "diagnosa";
+  targetId: string;
+  tombolLabel: string;
 };
 
 export type PerbaikanItem = {
@@ -102,6 +104,8 @@ export const MENTOR_TOUR_STEPS: MentorTourStep[] = [
       "Sebagai Mentor Mazarin, satu prinsip utama yang selalu kita pegang: jangan pernah mulai dari 'mau bikin konten atau iklan apa', melainkan mulai dari urutan 5W+1H — siapa pembelinya, kapan momentumnya, apa rumus posisinya, baru pilih campaign dan mesin eksekusinya.",
     aksi: "Lihat alur 5 lapis di tab Flowchart terlebih dahulu.",
     targetTab: "flowchart",
+    targetId: "fw-sec-flowchart",
+    tombolLabel: "Lihat Flowchart 5 Lapis ↓",
   },
   {
     no: 2,
@@ -110,6 +114,8 @@ export const MENTOR_TOUR_STEPS: MentorTourStep[] = [
       "Agensi murah biasanya mau mengerjakan semuanya sendiri sampai jadi admin serabutan. Mazarin berbeda: kita memegang kendali sebagai Arsitek & Manager, melatih tim klien sebagai Supervisor & Mentor, dan HANYA turun sebagai Eksekutor Spesialis di titik berdampak tinggi (Ads, AI/IT, & Arsitektur Campaign).",
     aksi: "Pelajari blok 3 Posisi Mazarin agar klien paham nilai strategis kita.",
     targetTab: "flowchart",
+    targetId: "fw-sec-posisi",
+    tombolLabel: "Lihat 3 Posisi Mazarin ↓",
   },
   {
     no: 3,
@@ -118,6 +124,8 @@ export const MENTOR_TOUR_STEPS: MentorTourStep[] = [
       "Banyak iklan gagal bukan karena setting teknisnya, tapi karena pesannya datar. Rumus BAGI–DARIPADA–MENDINGAN dari coretan Anda memaksa penawaran langsung membandingkan masalah lama dengan solusi nyata kita dalam satu napas.",
     aksi: "Buka tab Contoh Klien Asli untuk melihat rumus ini pada 4 klien aktif Mazarin.",
     targetTab: "klien",
+    targetId: "fw-sec-bdm",
+    tombolLabel: "Buka Rumus 4 Klien ↓",
   },
   {
     no: 4,
@@ -126,6 +134,8 @@ export const MENTOR_TOUR_STEPS: MentorTourStep[] = [
       "Jangan menuntut omzet besar saat kolam masih kering! Sebelum menyusun campaign, putuskan dulu periode minggu ini fokus Isi Kolam (TOFU+MOFU = Traffic) atau Panen (BOFU+Repeat = Profit).",
     aksi: "Coba ubah Saklar Momentum di tab Matriks Campaign.",
     targetTab: "matriks",
+    targetId: "fw-sec-momentum",
+    tombolLabel: "Buka Saklar Momentum ↓",
   },
   {
     no: 5,
@@ -134,6 +144,8 @@ export const MENTOR_TOUR_STEPS: MentorTourStep[] = [
       "Di setiap level funnel, habiskan dulu kuadran Low Cost / High Value (Quick Wins). Baru masuk ke Big Bets setelah ada bukti data di kasir. Semua ide High Cost / Low Value wajib ditolak sejak awal.",
     aksi: "Tambah ide campaign Anda sendiri dan lihat posisinya otomatis di 4 kuadran.",
     targetTab: "matriks",
+    targetId: "fw-sec-kuadran",
+    tombolLabel: "Buka Matriks 4 Kuadran ↓",
   },
   {
     no: 6,
@@ -142,14 +154,28 @@ export const MENTOR_TOUR_STEPS: MentorTourStep[] = [
       "Ingat alur WHICH: Leads bergerak dari Cold → Warm → Hot, lalu Customer bergerak dari New Order → Repeat → Recommended. Biaya iklan terbesar ada di Cold; profit bersih terbesar justru ada di Repeat dan Recommended!",
     aksi: "Cek pemetaan perjalanan tiap klien di tab Contoh Klien Asli.",
     targetTab: "klien",
+    targetId: "fw-sec-journey",
+    tombolLabel: "Lihat Customer Journey ↓",
   },
   {
     no: 7,
     judul: "Eksekusi Tanpa Kartu Skor = Tebakan",
     pesanMentor:
-      "Terakhir, setiap role di 4 pilar (Marketing, Sales, AI & IT, Product Dev) wajib punya checklist kerja harian/mingguan dan angka Kartu Skor yang jelas. Centang progresnya setiap minggu bersama klien.",
+      "Setiap role di 4 pilar (Marketing, Sales, AI & IT, Product Dev) wajib punya checklist kerja harian/mingguan dan angka Kartu Skor yang jelas. Centang progresnya setiap minggu bersama klien.",
     aksi: "Buka tab Role, Checklist & Kartu Skor untuk mengaudit kesiapan tim.",
     targetTab: "role",
+    targetId: "fw-sec-role",
+    tombolLabel: "Buka Checklist 8 Role ↓",
+  },
+  {
+    no: 8,
+    judul: "Gunakan Simulator JIKA → MAKA Saat Rapat Evaluasi",
+    pesanMentor:
+      "Saat angka melenceng, jangan panik atau langsung menyalahkan iklan. Gunakan tab Diagnosa JIKA → MAKA untuk menguji 5 syarat bisnis dan melihat keputusan standar yang objektif.",
+    aksi: "Coba ubah 5 saklar kondisi bisnis di tab Diagnosa Jika → Maka.",
+    targetTab: "diagnosa",
+    targetId: "fw-sec-diagnosa",
+    tombolLabel: "Buka Simulator Jika → Maka ↓",
   },
 ];
 

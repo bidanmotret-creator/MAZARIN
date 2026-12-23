@@ -2,6 +2,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import {
+  FunnelMomentumChart,
+  JikaMakaLab,
+  MatrixScatterChart,
+  PillarBarChart,
+  ReadinessGauge,
+} from "@/components/FrameworkVisuals";
+import {
   INITIAL_MATRIX_IDEAS,
   KLIEN_NYATA,
   MENTOR_TOUR_STEPS,
@@ -14,7 +21,7 @@ import {
   type PosisiMazarin,
 } from "@/lib/frameworkData";
 
-type MainTab = "flowchart" | "klien" | "matriks" | "role";
+type MainTab = "flowchart" | "klien" | "matriks" | "role" | "diagnosa";
 type MomentumMode = "ISI_KOLAM" | "PANEN";
 type QuadrantKey = "QUICK_WIN" | "BIG_BET" | "FILL_IN" | "MONEY_PIT";
 
@@ -151,6 +158,31 @@ export default function FrameworkClient() {
     return ROLE_SPECS.filter((r) => r.posisiMazarin === filterPosisi);
   }, [filterPosisi]);
 
+  const pilarStats = useMemo(() => {
+    const order: { pilar: (typeof ROLE_SPECS)[number]["pilar"]; color: string }[] = [
+      { pilar: "Pengendali Utama", color: "#0F2A3D" },
+      { pilar: "Marketing", color: "#1D9E75" },
+      { pilar: "Sales", color: "#D97706" },
+      { pilar: "AI & IT", color: "#7C3AED" },
+      { pilar: "Product Development", color: "#0E7490" },
+    ];
+    return order.map((o) => {
+      const roles = ROLE_SPECS.filter((r) => r.pilar === o.pilar);
+      const total = roles.reduce((a, r) => a + r.checklist.length, 0);
+      const done = roles.reduce(
+        (a, r) => a + r.checklist.filter((_, idx) => checks[`${r.id}-${idx}`]).length,
+        0
+      );
+      return {
+        pilar: o.pilar,
+        done,
+        total,
+        pct: total ? Math.round((done / total) * 100) : 0,
+        color: o.color,
+      };
+    });
+  }, [checks]);
+
   function toggleCheck(key: string) {
     setChecks((prev) => ({ ...prev, [key]: !prev[key] }));
   }
@@ -176,6 +208,17 @@ export default function FrameworkClient() {
 
   function hapusIde(id: string) {
     setCustomIdeas((prev) => prev.filter((x) => x.id !== id));
+  }
+
+  function bukaBagian(targetTab: MainTab, targetId?: string) {
+    setTab(targetTab);
+    if (!targetId) return;
+    window.setTimeout(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }, 80);
   }
 
   const tour = MENTOR_TOUR_STEPS[tourIdx];
@@ -234,33 +277,49 @@ export default function FrameworkClient() {
   return (
     <div className="fw-wrap">
       <section className="hero fw-hero">
-        <div className="kicker">Internal Mazarin · Formula Winning Marketing 5W+1H</div>
-        <h1>Master Framework Marketing &amp; Sistem Eksekusi Mazarin</h1>
-        <p className="muted">
-          Dari coretan tangan menjadi sistem kerja utuh: <strong>Audience &amp; Momentum</strong> →{" "}
-          <strong>Product (Bagi–Daripada–Mendingan)</strong> →{" "}
-          <strong>Campaign 4 Kuadran (Traffic/Profit)</strong> →{" "}
-          <strong>Customer Journey</strong> →{" "}
-          <strong>Peta Peran, 3 Posisi Mazarin &amp; Kartu Skor</strong>.
-        </p>
-        <div className="kit-hero-actions no-print">
-          <button
-            type="button"
-            className="btn"
-            onClick={() => {
-              setBukaMentor((v) => !v);
-              if (!bukaMentor) setTourIdx(0);
-            }}
-          >
-            {bukaMentor ? "Sembunyikan Tur Mentor" : "Buka Tur Mentor Mazarin (7 Langkah)"}
-          </button>
-          <button
-            type="button"
-            className="btn ghost"
-            onClick={() => window.print()}
-          >
-            Cetak / Simpan PDF
-          </button>
+        <div className="fw-hero-flex">
+          <div>
+            <div className="kicker">Internal Mazarin · Formula Winning Marketing 5W+1H</div>
+            <h1>Master Framework Marketing &amp; Sistem Eksekusi Mazarin</h1>
+            <p className="muted">
+              Dari coretan tangan menjadi sistem kerja utuh: <strong>Audience &amp; Momentum</strong> →{" "}
+              <strong>Product (Bagi–Daripada–Mendingan)</strong> →{" "}
+              <strong>Campaign 4 Kuadran (Traffic/Profit)</strong> →{" "}
+              <strong>Customer Journey</strong> →{" "}
+              <strong>Peta Peran, 3 Posisi Mazarin &amp; Kartu Skor</strong>.
+            </p>
+            <div className="kit-hero-actions no-print">
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setBukaMentor((v) => !v);
+                  if (!bukaMentor) setTourIdx(0);
+                }}
+              >
+                {bukaMentor ? "Sembunyikan Tur Mentor" : "Buka Tur Mentor Mazarin (8 Langkah)"}
+              </button>
+              <button
+                type="button"
+                className="btn ghost"
+                onClick={() => bukaBagian("diagnosa", "fw-sec-diagnosa")}
+              >
+                Tes Diagnosa Jika → Maka
+              </button>
+              <button
+                type="button"
+                className="btn ghost"
+                onClick={() => window.print()}
+              >
+                Cetak / PDF
+              </button>
+            </div>
+          </div>
+          <ReadinessGauge
+            score={persenChecklist}
+            done={selesaiChecklist}
+            total={totalChecklist}
+          />
         </div>
       </section>
 
@@ -314,9 +373,9 @@ export default function FrameworkClient() {
             <button
               type="button"
               className="btn ghost"
-              onClick={() => setTab(tour.targetTab)}
+              onClick={() => bukaBagian(tour.targetTab, tour.targetId)}
             >
-              Buka Tab Terkait
+              {tour.tombolLabel}
             </button>
             <button
               type="button"
@@ -366,12 +425,19 @@ export default function FrameworkClient() {
         >
           4. Role, Checklist &amp; Kartu Skor ({persenChecklist}%)
         </button>
+        <button
+          type="button"
+          className={tab === "diagnosa" ? "on" : ""}
+          onClick={() => setTab("diagnosa")}
+        >
+          5. Diagnosa Jika → Maka
+        </button>
       </nav>
 
       {/* ==================== TAB 1: FLOWCHART & 3 POSISI ==================== */}
       {tab === "flowchart" && (
         <div className="kit-stack">
-          <section className="card kit-card">
+          <section id="fw-sec-flowchart" className="card kit-card fw-scroll-target">
             <div className="kit-step-kicker">Diagram Alur Interaktif (Klik Tiap Lapis)</div>
             <h2>Flowchart Formula Winning Marketing Mazarin</h2>
             <p className="muted kit-desc">
@@ -410,14 +476,23 @@ export default function FrameworkClient() {
               <button
                 type="button"
                 className="btn"
-                onClick={() => setTab(nodeDipilih.tujuanTab)}
+                onClick={() =>
+                  bukaBagian(
+                    nodeDipilih.tujuanTab,
+                    nodeDipilih.tujuanTab === "klien"
+                      ? "fw-sec-bdm"
+                      : nodeDipilih.tujuanTab === "matriks"
+                      ? "fw-sec-kuadran"
+                      : "fw-sec-role"
+                  )
+                }
               >
                 {nodeDipilih.tujuanLabel} →
               </button>
             </div>
           </section>
 
-          <section className="card kit-card">
+          <section id="fw-sec-posisi" className="card kit-card fw-scroll-target">
             <div className="kit-step-kicker">Positioning Mahal &amp; Valuable</div>
             <h2>3 Tingkat Posisi Mazarin (Tidak Jadi Admin Serabutan)</h2>
             <p className="muted kit-desc">
@@ -522,7 +597,7 @@ export default function FrameworkClient() {
             </div>
           </section>
 
-          <section className={`card kit-card fw-client-header ${klien.warna}`}>
+          <section id="fw-sec-bdm" className={`card kit-card fw-scroll-target fw-client-header ${klien.warna}`}>
             <div className="fw-row-head">
               <div>
                 <div className="kit-step-kicker">Klien {klien.kode} · {klien.kota}</div>
@@ -588,7 +663,7 @@ export default function FrameworkClient() {
             </div>
           </section>
 
-          <section className="card kit-card fw-accent purple">
+          <section id="fw-sec-journey" className="card kit-card fw-scroll-target fw-accent purple">
             <div className="kit-step-kicker">Lapis 4 · WHICH (Customer Journey)</div>
             <h2>Perjalanan LEADS (Cold → Warm → Hot) ke CUST (New → Repeat → Recommended)</h2>
             <div className="fw-journey-grid fw-mt">
@@ -639,7 +714,7 @@ export default function FrameworkClient() {
       {/* ==================== TAB 3: MATRIKS CAMPAIGN 2x2 ==================== */}
       {tab === "matriks" && (
         <div className="kit-stack">
-          <section className="card kit-card">
+          <section id="fw-sec-momentum" className="card kit-card fw-scroll-target">
             <div className="kit-step-kicker">Saklar Momentum · Periode Ini Kolamnya Perlu Diisi atau Dipanen?</div>
             <h2>Pilih Fase Momentum Saat Ini</h2>
             <div className="fw-momentum-grid fw-mt no-print">
@@ -668,6 +743,8 @@ export default function FrameworkClient() {
                 <span>Gajian / momen ramai / kolam hangat penuh — perbesar BOFU &amp; REPEAT.</span>
               </button>
             </div>
+
+            <FunnelMomentumChart mode={momentum} />
 
             <div className="fw-filter-row fw-mt no-print">
               <div className="fw-filter-group">
@@ -699,7 +776,21 @@ export default function FrameworkClient() {
             </div>
           </section>
 
-          <section className="fw-quad-grid">
+          <section className="card kit-card">
+            <div className="kit-step-kicker">Diagram Peta Kuadran Interaktif (Klik Titik untuk Detail)</div>
+            <h2>Peta Scatter Effort/Cost vs Value (4 Kuadran)</h2>
+            <p className="muted kit-desc">
+              Titik kuning emas menunjukkan posisi langsung ide baru yang sedang Anda simulasikan di form bawah.
+            </p>
+            <MatrixScatterChart
+              ideas={ideTersaring}
+              previewEffort={ideEffort}
+              previewValue={ideValue}
+              previewLabel={previewQ.nama}
+            />
+          </section>
+
+          <section id="fw-sec-kuadran" className="fw-quad-grid fw-scroll-target">
             {(["QUICK_WIN", "BIG_BET", "FILL_IN", "MONEY_PIT"] as QuadrantKey[]).map((qk) => {
               const info = quadrantLabel(qk);
               const items = idePerKuadran[qk];
@@ -841,7 +932,7 @@ export default function FrameworkClient() {
       {/* ==================== TAB 4: ROLE, CHECKLIST & KARTU SKOR ==================== */}
       {tab === "role" && (
         <div className="kit-stack">
-          <section className="card kit-card">
+          <section id="fw-sec-role" className="card kit-card fw-scroll-target">
             <div className="fw-row-head">
               <div>
                 <div className="kit-step-kicker">Lapis 5 · HOW (Peta Peran → Kartu Skor)</div>
@@ -854,6 +945,8 @@ export default function FrameworkClient() {
             <div className="meter fw-mt">
               <i style={{ width: `${persenChecklist}%` }} />
             </div>
+
+            <PillarBarChart rows={pilarStats} />
 
             <div className="fw-filter-group fw-mt no-print">
               <span className="muted">Saring Posisi Mazarin:</span>
@@ -947,6 +1040,12 @@ export default function FrameworkClient() {
               </section>
             );
           })}
+        </div>
+      )}
+      {/* ==================== TAB 5: DIAGNOSA JIKA -> MAKA ==================== */}
+      {tab === "diagnosa" && (
+        <div id="fw-sec-diagnosa" className="fw-scroll-target">
+          <JikaMakaLab />
         </div>
       )}
     </div>

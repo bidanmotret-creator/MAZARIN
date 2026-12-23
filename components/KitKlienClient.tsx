@@ -131,12 +131,18 @@ export default function KitKlienClient() {
     tampilPesan(`Contoh simulasi "${preset.label}" dimuat (bukan data asli klien).`);
   }
 
-  function lompatTour(idx: number) {
+  function lompatTour(idx: number, gulir = false) {
     const s = TOUR_STEPS[idx];
     if (!s) return;
     setTab(s.tab);
     if (s.doc) setDoc(s.doc);
     setTourIdx(idx);
+    if (gulir) {
+      window.setTimeout(() => {
+        const el = document.getElementById("kit-main-content");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 80);
+    }
   }
 
   const marginKotor = useMemo(() => {
@@ -347,9 +353,9 @@ export default function KitKlienClient() {
               <button
                 type="button"
                 className="btn ghost"
-                onClick={() => lompatTour(tourIdx)}
+                onClick={() => lompatTour(tourIdx, true)}
               >
-                Buka Bagian Ini
+                Lihat Bagian Ini ↓
               </button>
               <button
                 type="button"
@@ -430,6 +436,7 @@ export default function KitKlienClient() {
           </button>
         </nav>
 
+        <div id="kit-main-content">
         {tab === "dokumen" && (
           <div className="kit-stack">
             <div className="card kit-card">
@@ -1438,6 +1445,7 @@ export default function KitKlienClient() {
         )}
 
         {pesan && <div className="toast ok no-print">{pesan}</div>}
+        </div>
       </main>
     </div>
   );

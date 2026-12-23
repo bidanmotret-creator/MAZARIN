@@ -598,3 +598,80 @@ li.bn:first-child::after { border-radius: 8px 0 0 0; }
     grid-template-columns: 1fr;
   }
 }
+
+.fw-scroll-target, #kit-main-content { scroll-margin-top: 76px; }
+
+/* FRAMEWORK VISUALS: GAUGE, FUNNEL CHART, SCATTER PLOT, PILLAR BARS, JIKA-MAKA */
+.fw-hero-flex { display: grid; gap: 14px; grid-template-columns: 1.45fr 1fr; align-items: center; }
+.fw-gauge-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1.5px solid var(--line); }
+.fw-gauge-info { display: grid; gap: 3px; font-size: .82rem; }
+.fw-gauge-info strong { font-size: .95rem; color: var(--navy); }
+
+/* Funnel Viz */
+.fw-funnel-viz { display: grid; gap: 14px; margin-top: 14px; }
+.fw-funnel-bars { display: grid; gap: 7px; justify-items: center; }
+.fw-funnel-row { width: 100%; display: flex; justify-content: center; }
+.fw-funnel-trap { color: #fff; border-radius: 10px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: width .3s ease; box-shadow: 0 2px 6px rgba(15,42,61,.12); }
+.fw-funnel-stage { font-weight: 800; font-size: .78rem; letter-spacing: .07em; background: rgba(255,255,255,.2); padding: 2px 8px; border-radius: 6px; flex: none; }
+.fw-funnel-lbl { font-size: .84rem; flex: 1; text-align: center; }
+.fw-funnel-pct { font-size: 1.05rem; font-family: "Bricolage Grotesque", sans-serif; flex: none; }
+.fw-split-box { padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); display: grid; gap: 6px; }
+.fw-split-head { display: flex; justify-content: space-between; font-size: .84rem; }
+.fw-split-bar { height: 14px; border-radius: 99px; overflow: hidden; display: flex; background: var(--line); }
+.fw-split-bar i.traffic { background: linear-gradient(90deg, #0E7490, #2563EB); transition: width .35s ease; }
+.fw-split-bar i.profit { background: linear-gradient(90deg, #7C3AED, #1D9E75); transition: width .35s ease; }
+
+/* Scatter Plot */
+.fw-scatter-wrap { display: grid; gap: 10px; margin-top: 12px; }
+.fw-scatter-svg { width: 100%; height: auto; max-width: 680px; margin: 0 auto; display: block; background: #fff; border-radius: 12px; border: 1px solid var(--line); }
+.fw-scatter-legend { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; font-size: .78rem; color: var(--muted); }
+.fw-scatter-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.fw-scatter-legend i { width: 10px; height: 10px; border-radius: 99px; display: inline-block; }
+.fw-scatter-selected { padding: 10px 12px; border-radius: 10px; background: #f4faf7; border: 1.5px solid var(--emerald); display: grid; gap: 4px; }
+
+/* Pillar Bar Chart */
+.fw-pbar-list { display: grid; gap: 10px; margin-top: 12px; }
+.fw-pbar-row { display: grid; gap: 4px; }
+.fw-pbar-top { display: flex; justify-content: space-between; font-size: .84rem; }
+.fw-pbar-track { height: 11px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.fw-pbar-track i { display: block; height: 100%; border-radius: 99px; transition: width .35s ease; }
+
+/* Jika-Maka Simulator & Cards */
+.fw-eval-lab { background: linear-gradient(135deg, #ffffff 0%, #f6fbf9 100%); border-left: 6px solid var(--emerald); }
+.fw-toggle-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.fw-switch-card { text-align: left; padding: 11px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; cursor: pointer; font: inherit; font-size: .85rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 52px; }
+.fw-switch-card.yes { border-color: #1D9E75; background: #f2fbf7; }
+.fw-switch-card.no { border-color: #DC2626; background: #fef5f5; }
+.fw-branch-arrow { display: flex; justify-content: center; margin: 6px 0 4px; }
+.fw-verdict { padding: 16px; border-radius: 12px; border: 2px solid var(--navy); display: grid; gap: 6px; }
+.fw-verdict.ok { background: #ecfdf5; border-color: #1D9E75; }
+.fw-verdict.bad { background: #fef2f2; border-color: #DC2626; }
+.fw-verdict.amber { background: #fffbeb; border-color: #D97706; }
+.fw-verdict.teal { background: #ecfeff; border-color: #0E7490; }
+.fw-verdict.purple { background: #f5f3ff; border-color: #7C3AED; }
+.fw-verdict-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.fw-verdict-pos { font-size: .78rem; font-weight: 700; color: var(--navy); }
+.fw-verdict h3 { margin: 2px 0 0; font-size: 1.08rem; font-family: "Bricolage Grotesque", sans-serif; color: var(--navy); }
+.fw-verdict p { margin: 0; font-size: .9rem; }
+.fw-verdict-aksi { padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,.78); font-size: .86rem; }
+
+.fw-jm-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fw-jm-card { padding: 14px; border-radius: 12px; border: 1.5px solid var(--line); border-top-width: 5px; background: var(--surface); display: grid; gap: 8px; align-content: start; }
+.fw-jm-card.bad { border-top-color: #DC2626; }
+.fw-jm-card.teal { border-top-color: #0E7490; }
+.fw-jm-card.amber { border-top-color: #D97706; }
+.fw-jm-card.purple { border-top-color: #7C3AED; }
+.fw-jm-card.ok { border-top-color: #1D9E75; }
+.fw-jm-head { display: flex; align-items: center; gap: 10px; }
+.fw-jm-pic { font-size: .74rem; color: var(--muted); margin-top: 2px; }
+.fw-jm-box { padding: 10px 12px; border-radius: 8px; font-size: .86rem; }
+.fw-jm-box.jika { background: #fff7ed; border: 1px solid #fed7aa; }
+.fw-jm-box.maka { background: #ecfdf5; border: 1px solid #a7f3d0; }
+.fw-jm-box p { margin: 3px 0 0; }
+.fw-jm-tag { font-size: .68rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--navy); }
+.fw-jm-down { text-align: center; font-size: .74rem; font-weight: 800; color: var(--emerald); letter-spacing: .08em; }
+
+@media (max-width: 780px) {
+  .fw-hero-flex, .fw-jm-grid { grid-template-columns: 1fr; }
+  .fw-funnel-trap { width: 100% !important; }
+}
