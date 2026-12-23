@@ -69,6 +69,14 @@ export default async function DokumenInternalPage() {
         </div>
 
         <div className="kit-stack">
+          <Link className="card kit-card fw-accent emerald" href="/framework">
+            <div className="kit-step-kicker">Formula Winning Marketing · Interaktif</div>
+            <h2>Master Framework 5W+1H, 3 Posisi Mazarin &amp; Contoh 4 Klien Aktif</h2>
+            <p className="muted kit-desc">
+              Flowchart interaktif, Tur Mentor Mazarin, Matriks Campaign 2×2 (Traffic vs Profit), serta Checklist &amp; Kartu Skor 8 Role.
+            </p>
+          </Link>
+
           <a className="card kit-card" href="/kit-klien">
             <div className="kit-step-kicker">Tautan Publik (Tanpa Login)</div>
             <h2>Kit Klien &amp; Pemasaran (4 Dokumen, Marketing Plan, Pitch Deck)</h2>

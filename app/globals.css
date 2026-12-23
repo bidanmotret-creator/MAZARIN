@@ -465,3 +465,136 @@ li.bn:first-child::after { border-radius: 8px 0 0 0; }
 @media (max-width: 640px) {
   .kit-sim-grid { grid-template-columns: 1fr; }
 }
+
+/* FRAMEWORK WINNING MARKETING (/framework) */
+.fw-wrap { display: grid; gap: 14px; }
+.fw-mt { margin-top: 12px; }
+.fw-hero { border-left: 6px solid var(--navy); background: linear-gradient(135deg, #ffffff 0%, #f5faf7 100%); }
+.fw-row-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.fw-two-col { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fw-accent { border-left: 5px solid var(--navy); }
+.fw-accent.teal { border-left-color: #0e7490; }
+.fw-accent.amber { border-left-color: #d97706; }
+.fw-accent.navy { border-left-color: #0F2A3D; }
+.fw-accent.purple { border-left-color: #7c3aed; }
+.fw-accent.emerald { border-left-color: #1D9E75; }
+
+/* Mentor Tour */
+.fw-mentor-box { background: linear-gradient(135deg, #f3faf7 0%, #fffbf2 100%); border: 1px solid var(--emerald); border-left: 6px solid var(--navy); padding: 16px; }
+.fw-mentor-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.fw-mentor-top h2 { font-size: 1.1rem; margin: 2px 0 0; }
+.fw-mentor-avatar { flex: none; }
+.fw-mentor-quote { margin: 10px 0 8px; padding: 10px 12px; background: #fff; border: 1px solid var(--line); border-radius: 10px; font-size: .94rem; line-height: 1.5; }
+.fw-mentor-aksi { font-size: .86rem; color: var(--ok); }
+
+/* Flowchart Interaktif */
+.fw-flow { display: grid; gap: 2px; margin-top: 14px; }
+.fw-flow-step { display: grid; justify-items: stretch; }
+.fw-node { text-align: left; border: 1.5px solid var(--line); border-left-width: 6px; border-radius: 12px; background: var(--surface); padding: 12px 14px; cursor: pointer; font: inherit; display: grid; gap: 3px; transition: transform .12s ease, border-color .12s ease; }
+.fw-node:hover { transform: translateY(-1px); }
+.fw-node.teal { border-left-color: #0e7490; }
+.fw-node.amber { border-left-color: #d97706; }
+.fw-node.navy { border-left-color: #0F2A3D; }
+.fw-node.purple { border-left-color: #7c3aed; }
+.fw-node.emerald { border-left-color: #1D9E75; }
+.fw-node.active { background: #f4faf7; border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(29,158,117,.16); }
+.fw-node-code { font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.fw-node strong { font-size: 1rem; color: var(--ink); font-family: "Bricolage Grotesque", "DM Sans", sans-serif; }
+.fw-node-desc { font-size: .84rem; color: var(--muted); }
+.fw-arrow { display: flex; justify-content: center; padding: 2px 0; }
+.fw-node-detail { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* 3 Posisi Mazarin */
+.fw-tier-grid { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fw-tier-card { padding: 14px; border-radius: 12px; border: 1px solid var(--line); border-top: 5px solid var(--navy); background: var(--bg); display: grid; gap: 8px; align-content: start; }
+.fw-tier-card.navy { border-top-color: #0F2A3D; }
+.fw-tier-card.amber { border-top-color: #d97706; }
+.fw-tier-card.emerald { border-top-color: #1D9E75; }
+.fw-tier-code { font-size: .68rem; font-weight: 800; letter-spacing: .09em; color: var(--muted); }
+.fw-tier-card h3 { margin: 0; font-size: 1.05rem; font-family: "Bricolage Grotesque", "DM Sans", sans-serif; }
+.fw-tier-sub { font-size: .8rem; font-weight: 600; color: var(--ok); }
+.fw-tier-fokus { margin: 0; font-size: .86rem; }
+.fw-list { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: .84rem; }
+.fw-tier-not { padding: 8px 10px; border-radius: 8px; background: var(--bad-soft); color: var(--bad); font-size: .8rem; }
+.fw-tier-val { padding: 8px 10px; border-radius: 8px; background: var(--ok-soft); color: var(--ok); font-size: .8rem; }
+
+/* Perbaikan & Galeri */
+.fw-fix-list { display: grid; gap: 10px; }
+.fw-fix-card { display: grid; grid-template-columns: 36px 1fr; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.fw-fix-num { font-weight: 800; color: var(--navy); font-family: "Bricolage Grotesque", sans-serif; }
+.fw-fix-line { margin: 0 0 6px; font-size: .88rem; }
+.fw-fix-dampak { margin: 0; font-size: .82rem; }
+.fw-gallery { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fw-figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); }
+.fw-figure img { display: block; width: 100%; height: auto; max-height: 420px; object-fit: contain; background: #fff; }
+.fw-figure figcaption { padding: 8px 10px; font-size: .8rem; color: var(--muted); border-top: 1px solid var(--line); }
+
+/* Klien Aktif */
+.fw-client-pills { display: grid; gap: 8px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fw-client-btn { text-align: left; border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg); padding: 10px 12px; cursor: pointer; font: inherit; display: grid; gap: 2px; min-height: 58px; }
+.fw-client-btn strong { font-size: .9rem; color: var(--ink); }
+.fw-client-btn span { font-size: .74rem; color: var(--muted); }
+.fw-client-btn.on { background: var(--brand-soft); border-color: var(--emerald); }
+.fw-client-header.emerald { border-left: 6px solid #1D9E75; }
+.fw-client-header.amber { border-left: 6px solid #d97706; }
+.fw-client-header.navy { border-left: 6px solid #0F2A3D; }
+.fw-client-header.purple { border-left: 6px solid #7c3aed; }
+.fw-bdm-box { padding: 14px 16px; border-radius: 10px; background: linear-gradient(135deg, #0F2A3D 0%, #163d57 100%); color: #F1EFE8; display: grid; gap: 6px; }
+.fw-bdm-box .kit-step-kicker { color: #F2A33A; }
+.fw-bdm-box p { margin: 0; font-size: .94rem; }
+.fw-kv { display: grid; gap: 8px; margin-top: 10px; font-size: .9rem; }
+.fw-camp-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fw-camp-item { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); display: grid; gap: 6px; }
+.fw-camp-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.fw-stage-pill { font-size: .7rem; font-weight: 800; letter-spacing: .06em; padding: 2px 8px; border-radius: 6px; background: var(--navy); color: #fff; }
+.fw-camp-aksi { margin: 0; font-size: .88rem; }
+
+/* Journey */
+.fw-journey-grid { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fw-j-step { padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.fw-j-step.leads { border-top: 4px solid #d97706; }
+.fw-j-step.cust { border-top: 4px solid #1D9E75; }
+.fw-j-tag { display: inline-block; font-size: .68rem; font-weight: 800; letter-spacing: .07em; color: var(--navy); margin-bottom: 4px; }
+.fw-j-step p { margin: 0; font-size: .85rem; }
+
+/* Matriks 2x2 */
+.fw-momentum-grid { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fw-mom-btn { text-align: left; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg); cursor: pointer; font: inherit; display: grid; gap: 3px; }
+.fw-mom-btn strong { font-size: .95rem; }
+.fw-mom-btn span { font-size: .8rem; color: var(--muted); }
+.fw-mom-btn.on.teal { background: #e6f6fa; border-color: #0e7490; }
+.fw-mom-btn.on.emerald { background: var(--ok-soft); border-color: var(--ok); }
+.fw-filter-row { display: grid; gap: 8px; }
+.fw-filter-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: .84rem; }
+.fw-quad-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fw-quad { padding: 14px; border-top: 5px solid var(--line); }
+.fw-quad.q-win { border-top-color: #1D9E75; background: #f6fbf9; }
+.fw-quad.q-bet { border-top-color: #0F2A3D; background: #f5f8fb; }
+.fw-quad.q-fill { border-top-color: #d97706; background: #fdfaf3; }
+.fw-quad.q-pit { border-top-color: #c0392b; background: #fdf5f4; }
+.fw-quad-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.fw-quad-head h3 { margin: 0; font-size: 1.05rem; font-family: "Bricolage Grotesque", sans-serif; }
+.fw-quad-count { font-size: .78rem; font-weight: 800; padding: 2px 9px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); }
+.fw-quad-sub { font-size: .74rem; font-weight: 700; color: var(--muted); margin: 3px 0 10px; }
+.fw-idea-list { display: grid; gap: 8px; }
+.fw-idea-card { padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 4px; font-size: .88rem; }
+.fw-empty-q { font-size: .84rem; margin: 8px 0 0; }
+.fw-del-btn { justify-self: start; border: 0; background: transparent; color: var(--bad); font: inherit; font-size: .76rem; font-weight: 600; cursor: pointer; padding: 2px 0; }
+.fw-preview-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: .86rem; }
+
+/* Role & Kartu Skor */
+.fw-prog-pill { font-size: .9rem; padding: 6px 12px; border-radius: 99px; background: var(--brand-soft); color: var(--ok); }
+.fw-badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; }
+.fw-badge.navy { background: #e3ebf0; color: #0F2A3D; }
+.fw-badge.amber { background: var(--warn-soft); color: var(--warn); }
+.fw-badge.emerald { background: var(--ok-soft); color: var(--ok); }
+.fw-done-text { text-decoration: line-through; color: var(--muted); }
+.fw-score-list { display: grid; gap: 8px; }
+.fw-score-item { padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); display: grid; gap: 6px; font-size: .86rem; }
+.fw-score-meta { display: flex; gap: 6px; flex-wrap: wrap; }
+
+@media (max-width: 780px) {
+  .fw-two-col, .fw-tier-grid, .fw-client-pills, .fw-camp-grid, .fw-journey-grid, .fw-momentum-grid, .fw-quad-grid, .fw-gallery {
+    grid-template-columns: 1fr;
+  }
+}
