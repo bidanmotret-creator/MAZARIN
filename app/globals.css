@@ -441,3 +441,27 @@ li.bn:first-child::after { border-radius: 8px 0 0 0; }
   .kit-wrap { max-width: 100%; padding: 0; }
   .card { break-inside: avoid; box-shadow: none; }
 }
+
+/* KIT KLIEN - TUR PANDUAN, SIMULASI, & KETERANGAN KOLOM */
+.kit-help { display: block; font-size: .78rem; line-height: 1.38; color: var(--muted); font-weight: 400; margin-top: 2px; }
+.kit-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.kit-hero-actions .btn { min-height: 40px; padding: 8px 14px; font-size: .86rem; }
+.kit-tour-card { border: 1px solid var(--emerald); border-left: 6px solid var(--emerald); background: #f6fbf9; padding: 16px; }
+.kit-tour-card h2 { font-size: 1.12rem; margin: 2px 0 4px; }
+.kit-tour-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.kit-tour-dots { display: flex; gap: 5px; margin: 10px 0 12px; }
+.kit-tour-dots i { height: 5px; flex: 1; border-radius: 99px; background: var(--line); }
+.kit-tour-dots i.on { background: var(--emerald); }
+.kit-tour-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.kit-tour-nav .btn { min-height: 40px; padding: 8px 14px; font-size: .84rem; }
+.kit-sim-bar { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: grid; gap: 10px; }
+.kit-sim-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.kit-sim-btn { text-align: left; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 10px 12px; cursor: pointer; font: inherit; display: grid; gap: 2px; min-height: 54px; }
+.kit-sim-btn:hover { border-color: var(--emerald); }
+.kit-sim-btn.on { background: var(--brand-soft); border-color: var(--emerald); color: var(--ink); }
+.kit-sim-btn strong { font-size: .86rem; line-height: 1.2; }
+.kit-sim-btn span { font-size: .74rem; color: var(--muted); line-height: 1.25; }
+.kit-sim-banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .kit-sim-grid { grid-template-columns: 1fr; }
+}
