@@ -5,6 +5,12 @@ import { currentUser } from "@/lib/auth";
 
 const DOKUMEN_INTERNAL = [
   {
+    judul: "Master Kartu Skor Staf — 1 Tabel Filterable (Harian · Mingguan · Bulanan)",
+    desk: "43 metrik dari TOFU sampai Fondasi: filter per Bisnis, Channel (Meta Ads/Shopee/Kemitraan/WA/Organik), PIC, & Ritme. Bisa isi aktual langsung dari HP.",
+    href: "/api/dokumen-internal/master-scorecard-staf.html",
+    tag: "HTML Interaktif Baru",
+  },
+  {
     judul: "People, Data & Kartu Skor Mazarin (22 Des)",
     desk: "Dasbor lintas klien khusus internal Mazarin: kesehatan akun, kebutuhan data, dan daftar masalah per klien.",
     href: "/api/dokumen-internal/people-data-scorecard.html",

@@ -938,8 +938,18 @@ export default function FrameworkClient() {
                 <div className="kit-step-kicker">Lapis 5 · HOW (Peta Peran → Kartu Skor)</div>
                 <h2>Checklist Operasional &amp; Kartu Skor 8 Role</h2>
               </div>
-              <div className="fw-prog-pill">
-                <strong>{selesaiChecklist}/{totalChecklist}</strong> ({persenChecklist}%)
+              <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+                <a
+                  className="btn ghost no-print"
+                  href="/api/dokumen-internal/master-scorecard-staf.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Buka 1 Tabel Filterable (Harian/Mgg/Bln) ↗
+                </a>
+                <div className="fw-prog-pill">
+                  <strong>{selesaiChecklist}/{totalChecklist}</strong> ({persenChecklist}%)
+                </div>
               </div>
             </div>
             <div className="meter fw-mt">
