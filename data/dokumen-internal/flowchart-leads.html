@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Process, People, Data: Alur Leads Mazarin</title>
+<style>
+:root{--navy:#0F2A3D;--cream:#FBF8F3;--line:#DFD4C0;--amber:#F2A33A;--green:#1D9E75;--mut:#5b6e7e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--cream);color:var(--navy);font:15px/1.45 "Segoe UI",system-ui,sans-serif;padding:0 14px 40px}
+main{max-width:1060px;margin:0 auto}
+header{text-align:center;padding:22px 0 10px}
+h1{font-size:26px}
+.sub{color:var(--mut)}
+nav{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;color:var(--navy)}
+.tab{border:2px solid var(--navy);background:#fff;border-radius:24px;padding:6px 20px;font-weight:700}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff}
+.kl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px;align-items:center;font-size:13px;color:var(--mut)}
+.kl button{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:3px 12px;font-size:13px}
+.kl button[aria-pressed="true"]{border-color:var(--green);background:#E9F9F3;font-weight:700}
+.panel{display:none}.panel.on{display:block}
+
+.peta{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0 6px}
+.peta button{border:0;border-radius:12px;padding:10px 4px;color:#fff;background:var(--w);font-weight:700;font-size:13px;position:relative}
+.peta button span{display:block;font-size:24px;line-height:1.2}
+.peta button:not(:last-child)::after{content:"▸";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--navy);z-index:2}
+
+.tahap{background:#fff;border:2px solid var(--line);border-left:10px solid var(--w);border-radius:14px;margin-top:14px;overflow:hidden}
+.tahap>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;gap:12px;align-items:center}
+.tahap>summary::-webkit-details-marker{display:none}
+.tahap>summary::after{content:"＋";margin-left:auto;font-size:20px;color:var(--mut)}
+.tahap[open]>summary::after{content:"－"}
+.ik{font-size:26px;width:46px;height:46px;border-radius:12px;background:var(--w);display:flex;align-items:center;justify-content:center;flex:none}
+.kat{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--w)}
+.tahap h2{font-size:17px}
+.pj{font-size:12px;border:1px solid var(--line);border-radius:10px;padding:1px 8px;color:var(--mut);white-space:nowrap}
+.isi{padding:0 16px 14px;display:grid;grid-template-columns:1.35fr 1fr;gap:16px}
+.alur{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin-bottom:10px}
+.alur b{background:#F4EFE4;border-radius:8px;padding:5px 9px;font-size:13px;font-weight:600}
+.alur i{font-style:normal;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{font-size:11.5px;color:var(--mut);text-align:left;border-bottom:1.5px solid var(--navy);padding:3px 5px}
+td{border-bottom:1px solid var(--line);padding:4px 5px;vertical-align:top}
+.t{display:inline-block;width:17px;text-align:center;border-radius:4px;font-size:10.5px;font-weight:700;margin-right:5px;color:#fff;background:var(--navy)}
+.t.H{background:var(--amber);color:var(--navy)}
+.dk{margin-top:10px;border:1px dashed var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
+.dk summary{cursor:pointer;color:var(--mut);font-weight:600}
+.dk ul{padding-left:18px;margin-top:4px}
+
+.contoh{background:#F4EFE4;border-radius:12px;padding:10px}
+.contoh small{display:block;color:var(--mut);font-size:11px;margin-bottom:6px}
+.kartu{background:#fff;border-radius:10px;border:1px solid var(--line);padding:8px;font-size:13px;margin-bottom:6px}
+.gbr{height:70px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(135deg,#fde9c8,#dff3ea);margin-bottom:6px}
+.wa{background:#25D366;color:#fff;border-radius:8px;text-align:center;padding:4px;font-weight:700;font-size:12px}
+.bl{border-radius:12px;padding:6px 10px;font-size:13px;margin-bottom:5px;max-width:90%;background:#fff;border:1px solid var(--line)}
+.bl.kita{margin-left:auto;background:#DCF8C6;border-color:#c3e8ab}
+.putar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;font-size:13px}
+.putar span{background:#fff;border:1.5px solid var(--green);border-radius:20px;padding:5px 10px}
+
+.kursi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.seat{background:#fff;border:2px solid var(--navy);border-radius:14px;padding:12px;cursor:pointer;text-align:left}
+.seat .muka{font-size:34px}
+.seat h3{font-size:16px}
+.seat ul{padding-left:18px;font-size:13px;margin:6px 0}
+.seat.pilih{outline:4px solid var(--amber)}
+.ada{font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;background:#E9F9F3;color:#13735A}
+.kosong{font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;background:#FEF3E0;color:#8a5600}
+.wrap{overflow-x:auto;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:14px}
+.wrap h3{font-size:16px;margin-bottom:6px}
+td.c{text-align:center;font-weight:700}
+tr.sorot td{background:#FEF3E0}
+
+.kartus{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.m{background:#fff;border:1px solid var(--line);border-top:4px solid var(--w);border-radius:10px;padding:9px 11px;text-align:left}
+.m em{display:block;font-style:normal;font-size:12px;color:var(--mut);min-height:34px}
+.m strong{display:block;font-size:21px}
+.m span{font-size:12px;color:var(--mut)}
+.m.pilih{box-shadow:0 0 0 3px var(--navy)}
+.m strong.nil{font-size:14px;color:#8A96A0;font-style:italic;font-weight:600;padding:5px 0}
+.rinci{background:var(--navy);color:#fff;border-radius:14px;padding:14px 16px;margin-top:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:13px}
+.rinci b{display:block;font-size:11px;text-transform:uppercase;opacity:.7}
+.rinci h3{grid-column:1/-1;font-size:16px}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:10px;font-size:12.5px;color:var(--mut);text-align:center}
+@media(max-width:760px){.peta{grid-template-columns:repeat(4,1fr)}.peta button::after{display:none}.isi,.kursi,.rinci{grid-template-columns:1fr}.kartus{grid-template-columns:1fr 1fr}}
+@media print{nav,.kl{display:none}.panel{display:block}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tahap,.seat,.wrap{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Alur Leads Mazarin</h1>
+  <p class="sub">Process · People · Data. Internal, status 21 Des 2026.</p>
+  <p class="sub" style="font-size:13px"><span class="t L">L</span>leading: bisa digerakkan &nbsp; <span class="t H">H</span>lagging: hasil</p>
+</header>
+<nav role="tablist">
+  <button class="tab" data-tab="process" aria-selected="true">⚙️ Process</button>
+  <button class="tab" data-tab="people" aria-selected="false">👥 People</button>
+  <button class="tab" data-tab="data" aria-selected="false">📊 Data</button>
+</nav>
+<div class="kl">Data pendukung:
+  <button data-kl="semua" aria-pressed="true">Semua klien</button>
+  <button data-kl="Elfatih" aria-pressed="false">Elfatih</button>
+  <button data-kl="Bento" aria-pressed="false">Bento</button>
+  <button data-kl="Asiyah" aria-pressed="false">Asiyah</button>
+  <button data-kl="Lain" aria-pressed="false">Lainnya</button>
+</div>
+
+<section class="panel on" id="process">
+  <div class="peta" id="peta"></div>
+  <div id="tahapan"></div>
+</section>
+<section class="panel" id="people">
+  <div class="kursi" id="kursi"></div>
+  <div class="wrap"><h3>Siapa mengerjakan tahap mana</h3><p style="font-size:13px;color:#5b6e7e">Angkanya dijaga kursi yang tertulis di tab Data. Kursi 2 dan 3 masih kosong, jadi sementara dipegang pemilik.</p><table id="matriks"></table></div>
+  <div class="wrap"><h3>Cocok atau tidak (dinilai bersama orangnya)</h3><table id="gwc"></table></div>
+</section>
+<section class="panel" id="data">
+  <div class="kartus" id="kartus"></div>
+  <div class="rinci" id="rinci"></div>
+  <div class="wrap"><h3>Scorecard mingguan</h3><table id="skor"></table></div>
+  <div class="wrap"><h3>Yang sedang menang (pendukung)</h3><table id="menang"></table></div>
+</section>
+
+<footer>Sumber angka: titik_aman.py 20 Des 22.51, rekap CRM Elfatih 20 Des 23.40, uji bot 21 Des 00.03, mos_ads.py winners 21 Des, screenshot Shopee Ads 20 Des 17.00, People dari Accountability Chart Mazarin.<br>"Belum diukur" berarti angkanya belum saya lihat. Gambar contoh adalah ilustrasi, bukan tangkapan data asli.</footer>
+</main>
+<script>
+/* tahap proses: k kategori, m metrik [L/H, nama, target, pj, sumber, frekuensi, {klien:nilai}] */
+var T=[
+{id:"tarik",ik:"📣",w:"#C9700F",kat:"Tarik",h:"Datangkan perhatian (Paid dan Organik)",pj:[2,3],
+ alur:["Pilih minat dan penawaran","Buat konten dan iklan","Tayang","Baca hasil","Perbanyak yang menang"],
+ m:[["L","Chat iklan 7 hari","≥ 100 per akun",2,"Meta Ads","Harian",{Elfatih:"46",Bento:"29"}],
+    ["H","Biaya per chat","≤ angka terbaik akun",2,"Meta Ads","Mingguan",{Elfatih:"Rp44.711",Bento:"Rp11.955"}],
+    ["L","Konten per minat, per sosmed","5 per hari",3,"Jadwal MBS dan Repliz","Harian",{Elfatih:"perlu 35, stok besok 0",Bento:"stok besok 0"}]],
+ dk:{Elfatih:["Iklan klik ke WA aktif","10 utas per hari terjadwal s.d. 25 Des"],Bento:["Iklan klik ke WA aktif","Utas cari mitra Jabodetabek"],Asiyah:["Funnel iklan baru masih draf","Konten IG, FB, Threads jalan"],Lain:["Depo Bina Usaha: iklan mati sejak 13 Des","naama.id: Shopee Ads","Bidan Motret: iklan macet per 24 Nov"]},
+ contoh:'<div class="kartu"><div class="gbr">🏷️</div><b>Iklan:</b> daftar harga lengkap<div class="wa">Chat WhatsApp</div></div><div class="kartu"><b>Organik:</b> "Pilih 1: A, B, atau C? Balas di komentar."</div>'},
+{id:"tampung",ik:"🛬",w:"#8A5CC2",kat:"Tampung",h:"Tampung traffic dan lacak kunjungan",pj:[3],
+ alur:["Klik dari konten","Web atau link bio","Satu ajakan jelas","Kode sumber ikut","Masuk WhatsApp"],
+ m:[["L","Tombol WA yang berkode sumber","100%",3,"Cek halaman web","Bulanan",{Elfatih:"web utama belum",Bento:"tombol web belum",Asiyah:"sudah"}],
+    ["H","Kunjungan yang klik WhatsApp","[ISI]",3,"Pelacak web","Mingguan",{}]],
+ dk:{Elfatih:["Web, link bio, quiz, undangan","Pixel hanya di quiz"],Bento:["Katalog dan keranjang","ID pixel dan GA4 kosong"],Asiyah:["Web katalog dan pemesanan","Pixel tidak ditemukan"],Lain:["Bidan Motret: web dengan pixel Contact dan Lead"]},
+ contoh:'<div class="kartu" style="max-width:210px;margin:auto;text-align:center"><div class="gbr">🏡</div><div class="wa">💬 Chat WhatsApp</div><div class="kartu" style="margin:6px 0 0">📝 Quiz pilih paket</div><div class="kartu" style="margin:6px 0 0">📍 Lokasi</div></div>'},
+{id:"tangkap",ik:"🧲",w:"#1D7FA3",kat:"Tangkap",h:"Lead masuk CRM",pj:[3],
+ alur:["Chat masuk","Tercatat otomatis","Sumber dikenali","Minat ditandai","Tugas ke CS"],
+ m:[["L","Leads tanpa asal yang jelas","turun tiap minggu",3,"CRM","Mingguan",{Elfatih:"555 dari 602"}],
+    ["L","Waktu balas pertama","< 1 menit",3,"CRM dan WA","Harian",{Elfatih:"± 12 detik (1 uji)"}],
+    ["H","Leads baru per minggu","[ISI]",2,"CRM","Mingguan",{}]],
+ dk:{Elfatih:["Chat tercatat lewat webhook","Bot balasan awal aktif (21 Des)"],Bento:["Perbaikan bot menunggu deploy (16 Des)"],Asiyah:["Sumber lead di CRM masih umum (17 Des)"]},
+ contoh:'<div class="kartu"><table><tr><th>Nama</th><th>Sumber</th><th>Minat</th></tr><tr><td>Bunda A</td><td>IG-</td><td>Paket 1</td></tr><tr><td>Bunda B</td><td>Iklan</td><td>Paket 2</td></tr></table></div>'},
+{id:"layani",ik:"💬",w:"#1D9E75",kat:"Layani",h:"CS melayani sampai DP",pj:["CS"],
+ alur:["Sambut","Gali problem","Mainkan value","Sebut harga","Ajak DP","Follow up"],
+ m:[["L","Chat yang digali kebutuhannya","[ISI] %",2,"Audit sampel chat","Mingguan",{}],
+    ["L","Chat diam yang di-follow up","[ISI] %",2,"CRM","Harian",{}],
+    ["H","Chat yang membayar DP","[ISI] %",2,"CRM dan kasir","Mingguan",{}]],
+ dk:{Elfatih:["Skrip ada, belum konsisten dipakai (audit 30 Nov)"],Bento:["Antrean follow up pernah menumpuk (audit 27 Nov)"],Asiyah:["Cara kerja CS menjadi contoh praktik"]},
+ contoh:'<div class="bl">Halo, mau tanya paketnya</div><div class="bl kita">Halo Bunda 🙏 Rencana acaranya kapan?</div><div class="bl">Bulan depan</div><div class="bl kita">Kalau begitu paket ini paling pas, karena...</div><div class="bl kita">Mau tanggalnya saya kunci dengan DP?</div>'},
+{id:"bayar",ik:"🧾",w:"#2F5D8A",kat:"Transaksi",h:"Order, bayar, masuk CRM",pj:["CS",3],
+ alur:["Order disepakati","Bayar","Tercatat di kasir","Tersambung ke CRM","Sumber ikut terbawa"],
+ m:[["H","Order lunas per minggu","[ISI]",2,"Kasir","Mingguan",{}],
+    ["H","Omzet dan rata-rata order","[ISI]",2,"Kasir","Mingguan",{}],
+    ["H","Biaya iklan per order lunas","[ISI]",2,"Kasir dan Meta Ads","Mingguan",{}]],
+ dk:{Asiyah:["Kasir langsung tersambung ke CRM"],Bento:["Lewat ekspor kasir Luna POS"],Lain:["naama.id 20 Des s.d. 17.00: 8 pesanan, Rp1.893.000, ROAS 24,28"]},
+ contoh:'<div class="kartu">🧾 <b>Nota</b><br>Paket: 1<br>Status: LUNAS ✅<br>Sumber: IG-</div>'},
+{id:"rawat",ik:"🤝",w:"#B5476B",kat:"Rawat",h:"Rawat dan ajak lagi",pj:["CS",2],
+ alur:["Tanya kondisi","Minta ulasan","Reminder event","Tawarkan lagi","Ajak rekomendasi"],
+ m:[["L","Pelanggan lama yang dihubungi","[ISI] per minggu",2,"CRM","Mingguan",{Bento:"belum diukur (daftar 208)"}],
+    ["H","Repeat order","[ISI]; mitra Bento ≥ 1x/bulan",2,"Kasir","Bulanan",{}]],
+ dk:{Asiyah:["Reminder mingguan dan bulanan","Tanya kondisi setelah treatment"],Bento:["Pesan follow up siap salin","Daftar 208 pelanggan lama"]},
+ contoh:'<div class="bl kita">Halo Bunda, bagaimana kondisinya setelah kemarin? 😊</div><div class="bl">Alhamdulillah enakan</div><div class="bl kita">Syukurlah. Boleh titip ulasannya?</div>'},
+{id:"balik",ik:"🔁",w:"#4B6B3A",kat:"Umpan balik",h:"Data kembali ke iklan dan konten",pj:[3,2],
+ alur:["Data pembeli dan prospek","Kirim ke Meta","Audiens baru","Pelajaran ke konten","Kembali ke Tarik"],
+ m:[["L","Klien yang datanya terkirim ke Meta","semua klien beriklan",3,"CAPI dan audiens","Bulanan",{Elfatih:"sudah (16 audiens)",Bento:"belum terbukti",Asiyah:"belum terbukti"}],
+    ["H","Biaya per chat audiens sendiri","lebih murah dari umum",2,"Meta Ads","Bulanan",{Elfatih:"LLA/CA Rp47 rb, broad Rp56 rb",Bento:"LLA/CA Rp8,9 rb, broad Rp21 rb"}]],
+ dk:{Elfatih:["CAPI dan 16 audiens (10 Des)"]},
+ contoh:'<div class="putar"><span>🧑‍🤝‍🧑 Pembeli</span>➜<span>🎯 Audiens</span>➜<span>📣 Iklan</span>➜<span>💬 Chat</span>➜<span>🧾 Pembeli</span></div>'}
+];
+var S=[
+{no:1,muka:"🧭",n:"Arah dan Sistem",r:"Visionary",o:"Terisi: pemilik",a:1,roles:["Arah dan keputusan","Pengembangan MOS","Otomasi dan data","Klien baru","Harga dan kontrak"],u:["Sistem baru yang dirilis","Klien baru dan prospek per minggu","Jam pemilik untuk operasi harian (turun)"]},
+{no:2,muka:"📈",n:"Performa dan Ritme",r:"Integrator + Penjaga Performa",o:"Belum ada orang",a:0,roles:["Scorecard klien","Iklan harian","Ritme dan Level 10","Koordinasi owner","Quarterly klien"],u:["Persen klien sesuai jalur","Rapat terlaksana dibanding rencana","To-Do selesai 80% atau lebih","Issues prioritas tertutup"]},
+{no:3,muka:"🧩",n:"Ekosistem dan Data",r:"Penjaga Ekosistem",o:"Belum ada orang",a:0,roles:["Sinkron data","Konten dan jadwal","Pantau galat","Runbook harian","Verifikasi log"],u:["Data lengkap sebelum rapat (100%)","Konten terbit dibanding rencana","Galat yang terlihat klien (target 0)","Klien dengan runbook lengkap"]}
+];
+var MENANG=[["Elfatih","Poster harga nasi kotak","16 chat, Rp29,5 rb (rata-rata akun Rp48,1 rb)"],["Elfatih","Poster daftar harga kambing + masak","14 chat, Rp36,7 rb"],["Bento","Video Ebi Furay","14 chat, Rp9,7 rb"],["Bento","Video mulai jualan (mitra)","48 chat, Rp5,8 rb, tidak tayang 7 hari"],["Bento","Threads polling + panggilan kota","6 sampai 78 balasan"],["Lain","Depo Bina Usaha, besi dan baja ringan","69 chat, Rp9,7 rb, mati sejak 13 Des"]];
+var kl="semua",pilihM=0,pilihS=0;
+function $(i){return document.getElementById(i)}
+function el(h){var d=document.createElement("div");d.innerHTML=h;return d.firstChild}
+function nama(p){return p==="CS"?"CS klien":"Kursi "+p}
+function nilai(v){var k=Object.keys(v);if(kl!=="semua")return v[kl]||"";return k.map(function(x){return x+": "+v[x]}).join(" · ")}
+var M=[];T.forEach(function(t){t.m.forEach(function(m){M.push({t:t,m:m})})});
+
+function proses(){
+  var buka={};document.querySelectorAll(".tahap").forEach(function(d){buka[d.id]=d.open});
+  $("peta").innerHTML=T.map(function(t){return '<button style="--w:'+t.w+'" data-ke="'+t.id+'"><span>'+t.ik+'</span>'+t.kat+'</button>'}).join("");
+  $("tahapan").innerHTML=T.map(function(t,i){
+    var dk=Object.keys(t.dk).filter(function(k){return kl==="semua"||k===kl});
+    return '<details class="tahap" id="'+t.id+'" style="--w:'+t.w+'"'+((buka[t.id]===undefined?true:buka[t.id])?' open':'')+'><summary><span class="ik">'+t.ik+'</span><div><div class="kat">'+(i+1)+'. '+t.kat+'</div><h2>'+t.h+'</h2></div>'+t.pj.map(function(p){return '<span class="pj">👤 '+nama(p)+'</span>'}).join("")+'</summary><div class="isi"><div><div class="alur">'+t.alur.map(function(a){return '<b>'+a+'</b>'}).join('<i>➜</i>')+'</div><table><tr><th>Diukur</th><th>Target</th><th>Sekarang</th></tr>'+t.m.map(function(m){return '<tr><td><span class="t '+m[0]+'">'+m[0]+'</span>'+m[1]+'</td><td>'+m[2]+'</td><td>'+(nilai(m[6])||'<i style="color:#8A96A0">belum diukur</i>')+'</td></tr>'}).join("")+'</table><details class="dk"><summary>Data klien (pendukung)</summary>'+(dk.length?'<ul>'+dk.map(function(k){return '<li><b>'+k+':</b> '+t.dk[k].join("; ")+'</li>'}).join("")+'</ul>':'<p>Belum ada catatan.</p>')+'</details></div><div class="contoh"><small>Contoh (ilustrasi)</small>'+t.contoh+'</div></div></details>'}).join("");
+}
+function orang(){
+  $("kursi").innerHTML=S.map(function(s,i){return '<button class="seat'+(i===pilihS?' pilih':'')+'" data-seat="'+i+'"><div class="muka">'+s.muka+'</div><h3>Kursi '+s.no+': '+s.n+'</h3><div class="sub">'+s.r+'</div><span class="'+(s.a?'ada':'kosong')+'">'+s.o+'</span><ul>'+s.roles.map(function(r){return '<li>'+r+'</li>'}).join("")+'</ul><b style="font-size:12px">Angka yang dijaga</b><ul>'+s.u.map(function(r){return '<li>'+r+'</li>'}).join("")+'</ul></button>'}).join("");
+  var sorot=S[pilihS].no, kol=[1,2,3,"CS"];
+  $("matriks").innerHTML='<tr><th>Tahap proses</th>'+kol.map(function(k){return '<th style="text-align:center">'+nama(k)+'</th>'}).join("")+'</tr>'+T.map(function(t){return '<tr'+(t.pj.indexOf(sorot)>=0?' class="sorot"':'')+'><td>'+t.ik+' '+t.kat+'</td>'+kol.map(function(k){return '<td class="c">'+(t.pj.indexOf(k)>=0?'●':'')+'</td>'}).join("")+'</tr>'}).join("");
+  $("gwc").innerHTML='<tr><th>Kursi</th><th>Paham (Get it)</th><th>Mau (Want it)</th><th>Mampu (Capacity)</th></tr>'+["Kursi 1","Kursi 2","Kursi 3","CS klien"].map(function(k){return '<tr><td>'+k+'</td><td>☐ Ya ☐ Tidak</td><td>☐ Ya ☐ Tidak</td><td>☐ Ya ☐ Tidak</td></tr>'}).join("");
+}
+function data(){
+  $("kartus").innerHTML=M.map(function(x,i){var v=nilai(x.m[6]);return '<button class="m'+(i===pilihM?' pilih':'')+'" style="--w:'+x.t.w+'" data-m="'+i+'"><em>'+x.t.ik+' '+x.m[1]+'</em>'+(v?'<strong'+(v.length>16?' style="font-size:14px"':'')+'>'+v+'</strong>':'<strong class="nil">belum diukur</strong>')+'<span><span class="t '+x.m[0]+'">'+x.m[0]+'</span>target '+x.m[2]+'</span></button>'}).join("");
+  var x=M[pilihM];
+  $("rinci").innerHTML='<h3>'+x.t.ik+' '+x.m[1]+'</h3><div><b>Tahap</b>'+x.t.kat+'</div><div><b>Penjaga angka</b>'+nama(x.m[3])+'</div><div><b>Sumber data</b>'+x.m[4]+'</div><div><b>Dibaca</b>'+x.m[5]+'</div><div><b>Jenis</b>'+(x.m[0]==="L"?"Leading (bisa digerakkan)":"Lagging (hasil)")+'</div><div><b>Target</b>'+x.m[2]+'</div><div style="grid-column:span 2"><b>Sekarang</b>'+(nilai(x.m[6])||"belum diukur")+'</div>';
+  $("skor").innerHTML='<tr><th>Angka</th><th>Penjaga angka</th><th>Target</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th></tr>'+M.map(function(x){return '<tr><td><span class="t '+x.m[0]+'">'+x.m[0]+'</span>'+x.m[1]+'</td><td>'+nama(x.m[3])+'</td><td>'+x.m[2]+'</td><td></td><td></td><td></td><td></td></tr>'}).join("");
+  var w=MENANG.filter(function(r){return kl==="semua"||r[0]===kl});
+  $("menang").innerHTML='<tr><th>Klien</th><th>Yang menang</th><th>Bukti (chat, belum closing)</th></tr>'+(w.length?w.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join(""):'<tr><td colspan="3">Belum bisa ditentukan.</td></tr>');
+}
+function semua(){proses();orang();data()}
+function tab(n){document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id===n)});document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===n)})}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tab)tab(b.dataset.tab);
+  else if(b.dataset.kl){kl=b.dataset.kl;document.querySelectorAll("[data-kl]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});semua()}
+  else if(b.dataset.ke){var d=$(b.dataset.ke);d.open=true;d.scrollIntoView({behavior:"smooth",block:"center"})}
+  else if(b.dataset.seat!==undefined){pilihS=+b.dataset.seat;orang()}
+  else if(b.dataset.m!==undefined){pilihM=+b.dataset.m;data()}
+});
+semua();
+if(location.hash==="#people"||location.hash==="#data")tab(location.hash.slice(1));
+</script>
+</body>
+</html>

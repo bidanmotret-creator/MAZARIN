@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mazarin — Panduan Alur Kerja per Tahap (Gambar Asli SALAH vs BENAR)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-60%20-60%20120%20120%22%3E%3Crect%20x%3D%22-60%22%20y%3D%22-60%22%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2216%22%20fill%3D%22%230F2A3D%22%2F%3E%3Cg%20transform%3D%22scale%280.8%29%22%3E%3Cpath%20d%3D%22M43.2%20-15.7%20A46%2046%200%201%201%2015.7%20-43.2%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%226%22%2F%3E%3Cg%20transform%3D%22translate%28-12.8%2C-37.2%29%20scale%280.7%29%22%3E%3Cpath%20d%3D%22M0%2080%20V36%20L32%2066%20L64%206%20V80%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%2210%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%226%22%20r%3D%2211%22%20fill%3D%22%231D9E75%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F2F5F7; --surface:#FFFFFF; --surface-2:#F6F9FA; --ink:#0F2A3D; --muted:#5A666E;
+  --line:#D5DDE2; --navy:#0F2A3D; --accent:#0E7A58;
+  --ok:#1B6E46; --ok-bg:#E1F1E8; --ok-bd:#1D9E75;
+  --bad:#9C2B24; --bad-bg:#FADFDB; --bad-bd:#DC2626;
+  --warn:#7D5200; --warn-bg:#FAEECB;
+  --s1:#2F6FED; --s1-soft:#E6EEFF; --s1-ink:#1F4FB8;
+  --s3:#8B5CF6; --s3-soft:#EFE8FF; --s3-ink:#6A3FD6;
+  --f-head:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  --f-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.58}
+h1,h2,h3,h4{font-family:var(--f-head);margin:0;line-height:1.22}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:.84em}
+.small{font-size:12.5px}
+.muted{color:var(--muted)}
+
+.topbar{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a,.btn{text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12.2px/1 var(--f-body);padding:7px 11px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.nav a:hover,.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 64px}
+.eyebrow{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
+h1{font-size:clamp(24px,3vw,31px);margin-bottom:6px}
+.callout{background:var(--surface);border-left:4px solid var(--accent);border-radius:10px;padding:13px 16px;font-size:13.3px;margin:14px 0 22px;box-shadow:0 1px 2px rgba(15,42,61,.05)}
+.callout.warn{border-left-color:#D97706;background:var(--warn-bg)}
+
+.proc-sec{margin-top:36px;scroll-margin-top:72px}
+.proc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.proc-head h2{font-size:21px}
+.pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.s1{background:var(--s1-soft);color:var(--s1-ink)}
+.pill.s3{background:var(--s3-soft);color:var(--s3-ink)}
+
+/* Step-by-step stage block */
+.stage{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;box-shadow:0 2px 10px rgba(15,42,61,.04)}
+.stage-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.stage-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font:700 13px/1 var(--f-head);margin-right:8px}
+.split-tm{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.box-auto{background:var(--s1-soft);border-left:4px solid var(--s1);border-radius:8px;padding:10px 12px;font-size:12.8px}
+.box-man{background:var(--warn-bg);border-left:4px solid #D97706;border-radius:8px;padding:10px 12px;font-size:12.8px}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:14px;display:flex;flex-direction:column;gap:9px}
+.card.wrong{border-top:4px solid var(--bad-bd)}
+.card.right{border-top:4px solid var(--ok-bd)}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shot-box{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in;position:relative}
+.shot-box img{width:100%;height:auto;max-height:330px;object-fit:contain;display:block;background:#fff}
+.zoom-hint{position:absolute;right:8px;bottom:8px;background:rgba(15,42,61,.84);color:#fff;font-size:11px;padding:3px 8px;border-radius:6px;pointer-events:none}
+.card ul{margin:0;padding-left:18px;font-size:13px;display:grid;gap:4px}
+.src-tag{font-family:var(--f-mono);font-size:11px;color:var(--muted);word-break:break-all}
+.quote-box{background:#fff;border:1px dashed var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;line-height:1.5}
+
+/* Flow strip */
+.flow-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px;margin-bottom:16px}
+
+/* Lightbox modal */
+.lb{position:fixed;inset:0;background:rgba(9,23,34,.88);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb-in{max-width:96vw;max-height:94vh;background:#fff;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.lb-in img{max-width:92vw;max-height:82vh;object-fit:contain}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+@media (max-width:900px){.pair,.split-tm{grid-template-columns:1fr}}
+@media print{
+  .topbar,.zoom-hint,.no-print{display:none!important}
+  .stage,.card{break-inside:avoid;box-shadow:none}
+  .shot-box img{max-height:250px}
+}
+
+/* ===== v2: hierarki visual (judul / isi / poin / bukti) ===== */
+body{background:#E9EEF2;font-size:15px}
+.wrap{max-width:1240px}
+/* Judul BAGIAN = banner gelap */
+.proc-sec>.proc-head{background:linear-gradient(90deg,#0F2A3D,#17435F);color:#fff;border:0;border-radius:14px;padding:16px 20px;margin-bottom:18px}
+.proc-sec>.proc-head h2{color:#fff;font-size:23px}
+.proc-sec>.proc-head .muted,.proc-sec>.proc-head .small{color:#BFD3E0}
+.proc-sec>.proc-head .eyebrow{color:#7FE0BC}
+/* Sub-bagian 1A/1B/1C = banner terang berwarna */
+.stage[id^="p-"]{border:2px solid #CFE3DA;background:#fff}
+.stage[id^="p-"]>.proc-head{background:#E1F1E8;border:0;border-left:6px solid #1D9E75;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.stage[id^="p-"]>.proc-head h2{font-size:19px;color:#0F4A33}
+/* Judul tahap T1..T6 */
+.stage-top{background:#F1F5F8;border-radius:10px;padding:9px 12px;border-left:6px solid #0F2A3D}
+.stage-top h3{font-size:17px}
+.stage-num{width:34px;height:34px;font-size:15px;border-radius:10px;background:#0F2A3D}
+/* Sub judul h3 dalam sub-bagian */
+.stage>h3,.proc-sec>h3{font-size:16.5px;margin:20px 0 10px;padding:6px 12px;border-left:5px solid #2F6FED;background:#E6EEFF;color:#1F3F8F;border-radius:6px}
+/* Kartu BENAR / SALAH: warna jelas */
+.card.right{background:#F0FAF4;border:2px solid #1D9E75;border-top:8px solid #1D9E75}
+.card.wrong{background:#FEF3F2;border:2px solid #DC2626;border-top:8px solid #DC2626}
+.card.right .card-head strong{color:#0F5E3A}
+.card.wrong .card-head strong{color:#9C2B24}
+.card.right .card-head strong::before{content:"\2714  ";color:#1D9E75}
+.card.wrong .card-head strong::before{content:"\2716  ";color:#DC2626}
+.card-head{border-bottom:1px solid rgba(15,42,61,.12);padding-bottom:8px}
+.card-head strong{font-size:14.5px}
+/* Poin-poin: penanda berwarna */
+.card ul,.stage ul{list-style:none;padding-left:0}
+.card ul>li,.stage ul>li{position:relative;padding:5px 8px 5px 24px;background:rgba(255,255,255,.75);border-radius:6px}
+.card ul>li::before,.stage ul>li::before{content:"";position:absolute;left:8px;top:13px;width:8px;height:8px;border-radius:50%;background:#64748B}
+.card.right ul>li::before{background:#1D9E75}
+.card.wrong ul>li::before{background:#DC2626}
+/* Kutipan thread = gelembung */
+.quote-box{background:#fff;border:1px solid #CBD5E1;border-left:5px solid #2F6FED;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.6;color:#1E293B;box-shadow:0 1px 3px rgba(15,42,61,.06)}
+.quote-box::before{content:"TEKS THREAD";display:block;font:700 10px/1 var(--f-body);letter-spacing:.1em;color:#2F6FED;margin-bottom:6px}
+.card.wrong .quote-box{border-left-color:#DC2626}.card.wrong .quote-box::before{color:#DC2626}
+.card.right .quote-box{border-left-color:#1D9E75}.card.right .quote-box::before{color:#1D9E75}
+/* Tool vs manual */
+.box-auto,.box-man{font-size:13.3px;padding:12px 14px}
+.box-auto strong:first-child{display:block;color:#1F4FB8;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+.box-man strong:first-child{display:block;color:#92400E;text-transform:uppercase;font-size:11px;letter-spacing:.08em}
+/* Kode & sumber */
+code{background:#EEF2F6;border:1px solid #D5DDE2;border-radius:4px;padding:1px 5px;font-size:.88em;color:#0F2A3D}
+.src-tag{background:#F1F5F9;border-radius:6px;padding:5px 8px;border:1px dashed #CBD5E1}
+.src-tag::before{content:"BUKTI: ";font-weight:700}
+/* Tabel */
+table{border-collapse:collapse!important;width:100%;background:#fff;border-radius:10px;overflow:hidden;border:1px solid #CBD5E1!important}
+table th{background:#0F2A3D;color:#fff;text-align:left;font-size:12.5px;padding:9px 10px!important}
+table td{border:0!important;border-bottom:1px solid #E2E8F0!important;padding:9px 10px!important;vertical-align:top}
+table tr:nth-child(even) td{background:#F6F9FB}
+/* Callout / temuan */
+.callout{background:#FFF9E6;border-left:6px solid #D97706;border-radius:10px}
+.callout b:first-child{color:#92400E}
+.shot-box{border:2px solid #CBD5E1}
+.shot-box:hover{border-color:#2F6FED}
+h3.legend{display:none}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div>
+      <strong>Mazarin — Alur Kerja per Tahap (Gambar Asli SALAH vs BENAR)</strong>
+      <div class="small muted">Internal Only (UU PDP) &middot; Klik gambar mana saja untuk perbesar</div>
+    </div>
+    <nav class="nav">
+      <a href="#threads-flow" style="border-color:var(--accent);color:var(--accent)">1. Threads (1A&ndash;1C + T1&ndash;T6)</a>
+      <a href="#p-content">2. Jadwal MBS &amp; TikTok</a>
+      <a href="#p-ads">3. Meta Ads &amp; Audience</a>
+      <a href="#p-scorecard">4. Scorecard &amp; Data</a>
+      <a href="#p-cs">5. CS &amp; Kolaborasi</a>
+      <a href="#p-pola">6. Benar, Salah &amp; Pola</a>
+      <a class="btn primary" href="MAZARIN-PEOPLE-DATA-SCORECARD.html">&larr; Operating Hub</a>
+      <button class="btn" onclick="window.print()">Print / PDF</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow">SOP Visual Bertahap &middot; Mulai dari Threads &middot; 22 Des 2026</div>
+  <h1>Alur Kerja Tiap Tahap + Bukti Gambar Asli (SALAH vs BENAR)</h1>
+  <p class="muted" style="max-width:85ch">Disusun berurutan dari langkah pertama sampai evaluasi akhir agar setiap staff bisa melihat <strong>bagian mana yang dijalankan tools/otomasi</strong>, <strong>bagian mana yang wajib manual</strong>, serta <strong>contoh bukti gambar nyata SALAH vs BENAR</strong> di setiap tahap.</p>
+
+  <!-- ===================================================================== -->
+  <div class="callout" style="background:#fff;border-left-color:#0F2A3D"><b>Cara baca warna:</b> <span class="pill ok">Hijau = BENAR / standar</span> <span class="pill bad">Merah = SALAH / dilarang</span> <span class="pill s1">Biru = otomasi/tool</span> <span class="pill warn">Kuning = wajib manual / catatan</span> &middot; Kotak biru bergaris kiri = <b>teks thread asli</b> &middot; Kotak abu bertanda BUKTI = sumber file.</div>
+<!-- BAGIAN 1: ALUR KERJA THREADS (6 TAHAP DETAIL)                        -->
+  <!-- ===================================================================== -->
+  <section class="proc-sec" id="threads-flow">
+    <div class="proc-head">
+      <div>
+        <h2>BAGIAN 1 — Alur Kerja Threads (10 Utas/Hari + Utas Pemancing &amp; Selipan Value)</h2>
+        <span class="small muted">PIC Pelaksana: Organic Growth &amp; Threads Specialist (Seat 3) &middot; Pengawas: Seat 3 Lead &amp; Seat 2</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="pill s1">Biru = Otomasi / Tool</span>
+        <span class="pill warn">Kuning = Wajib Manual</span>
+        <span class="pill ok">Hijau = Standar Benar</span>
+      </div>
+    </div>
+
+    <div class="flow-wrap" id="threads-svg-flow"></div>
+
+    <div class="callout"><b>Bukti utama Bagian 1 = thread asli (teks + screenshot halaman publik), bukan poster laporan.</b> Lihat 1A (teks BENAR vs SALAH), 1B (angka terbaru BFK) dan 1C (Elfatih &amp; Self Photo), lalu tahap T1&ndash;T6 di bawahnya.</div>
+
+<div class="stage" id="p-contoh">
+  <div class="proc-head"><span class="eyebrow">1A &middot; Contoh Thread Asli</span><h2>Contoh Thread Asli: Pola BENAR vs SALAH</h2></div>
+  <p class="small muted">Teks diambil langsung dari antrean tayang BFK (<code>threads_queue_bfk_*.json</code>); jumlah balasan dari <code>LAPORAN_PEMENANG_THREADS_BFK_20261207.md</code> (tarikan API Repliz, 7 Des 2026). Bukan poster rangkuman.</p>
+
+  <h3>A. Thread BENAR (terbukti memancing balasan)</h3>
+
+  <div class="card right"><div class="card-head"><strong>#1 &middot; 5 Des 08.01 WIB &middot; THR-BFK-JABO-05</strong><span class="pill ok">78 balasan</span></div>
+  <div class="quote-box" style="white-space:pre-line">Iseng nanya buat Bunda di Jakarta, Bekasi, Depok, Tangerang, dan Bogor: kalau Bento for Kids kirim tester GRATIS frozen food bekal anak non UPF non MSG ke 5 ibu paling aktif minggu ini, kota mana yang paling semangat ikutan?
+
+Sebutin kota Bunda &amp; usia si kecil di komentar ya! Sekalian bantu kami kenalan sama ibu-ibu muda Jabodetabek.</div>
+  <ul class="small"><li><b>Panggilan kota + persona</b> di baris pertama.</li><li><b>Pengandaian tester</b> (hadiah kecil, tanpa harga).</li><li><b>Jawaban mudah:</b> kota + usia anak.</li><li>Tanpa link di post utama; 08.00 WIB.</li></ul></div>
+
+  <div class="pair">
+    <div class="card right"><div class="card-head"><strong>#2 &middot; 7 Des 08.00 WIB</strong><span class="pill ok">21 balasan</span></div>
+    <div class="quote-box" style="white-space:pre-line">Pertanyaan buat Bunda Jabodetabek yang anaknya lagi bosan sama menu bekal itu-itu saja: kalau Bento for Kids kasih GRATIS 1 pack buat dicoba bareng si kecil, Bunda paling penasaran sama rasa Chicken Katsu, Chicken Popcorn, atau Nugget Ayam Kampung?
+
+Tulis pilihan Bunda di bawah, biar kami catat varian favorit ibu-ibu Jabodetabek.</div>
+    <p class="small"><b>Pola:</b> masalah nyata (anak bosan) + 3 pilihan nama produk.</p></div>
+    <div class="card right"><div class="card-head"><strong>#3 &middot; 6 Des 08.00 WIB</strong><span class="pill ok">14 balasan</span></div>
+    <div class="quote-box" style="white-space:pre-line">Polling cepat buat ibu muda Jabodetabek: seandainya dikasih GRATIS 1 paket lauk bekal anak non UPF non MSG dari Bento for Kids, Bunda lebih pilih dibawain buat:
+
+A. Bekal sekolah anak TK/SD
+B. Lauk makan siang anak balita di rumah
+C. Stok darurat pas nggak sempat masak
+
+Komen huruf A, B, atau C + domisili Bunda ya!</div>
+    <p class="small"><b>Pola:</b> A/B/C situasi pakai + domisili. Bonus: komentar membuka data riset (opsi C dan B paling banyak).</p></div>
+  </div>
+
+  <div class="card right"><div class="card-head"><strong>#5 &middot; 3 Des 16.31 WIB &middot; THR-BFK-JABO-TODAY-01</strong><span class="pill warn">6 balasan (lebih rendah)</span></div>
+  <div class="quote-box" style="white-space:pre-line">Sore-sore cek ombak buat ibu-ibu muda di Jabodetabek: kalau Bento for Kids bagi-bagi GRATIS 1 pack frozen food bekal anak non UPF dan non MSG buat dicoba si kecil, Bunda pilih yang mana?
+
+1. Nugget Ayam (isi 10)
+2. Chicken Katsu
+3. Rolade Ayam
+4. Nugget Dori
+
+Komen nomor + kota Bunda (Jakarta/Bogor/Depok/Tangerang/Bekasi) ya!</div>
+  <p class="small">Rumusnya sama, tetapi tayang sore (16.31) dan tanpa masalah nyata di pembuka: hasil 6 vs 78. Catatan: jam bukan satu-satunya beda, jadi ini hipotesis, belum uji A/B murni.</p></div>
+
+  <h3>B. Thread SALAH (format lama)</h3>
+  <div class="card wrong"><div class="card-head"><strong>Monolog edukasi + promo langsung &middot; THR-BFK-W1-01 (draf 23 Nov)</strong><span class="pill bad">Pola: 0&ndash;2 balasan</span></div>
+  <div class="quote-box" style="white-space:pre-line">Banyak Bunda mengira menyiapkan bekal anak sekolah setiap pagi harus bangun subuh dan masak lama.
+
+Plot twist: kuncinya bukan di bangun lebih pagi, tapi di cara menyetok lauk matang tinggi protein di freezer 👇
+
+1/ Pagi hari adalah waktu paling rawan drama. ...
+2/ Siapkan stok lauk frozen di freezer. ...
+3/ Promo saat ini: ... Komen MAU PAKET di bawah ...</div>
+  <ul class="small"><li>Tidak ada pertanyaan yang bisa dijawab satu kata; pembaca hanya disuruh membaca.</li><li>Tanpa kota/persona, tanpa pilihan A/B/C.</li><li>Jawaban baru diminta di utas ke-3 (kata pemicu), setelah pembaca sudah pergi.</li><li>Dibandingkan: edukasi monolog 0 balasan; opini terbuka 1&ndash;2 balasan (kelas format dari laporan). <b>Hasil utas W1-01 sendiri: TBD</b>, tidak tercatat per utas.</li></ul></div>
+
+  <h3>C. Pola pemicu leads AGEN (kemitraan)</h3>
+  <div class="card right"><div class="card-head"><strong>Contoh teks &middot; THR-BFK-JABO-TODAY-02</strong><span class="pill s3">TOFU &rarr; BOFU</span></div>
+  <div class="quote-box" style="white-space:pre-line">Ada nggak ibu-ibu muda di Jabodetabek yang pengen jualan frozen food bekal anak non UPF, non MSG dari kulkas rumah sendiri?
+
+... Adakah yang berminat pegang area kecamatannya? Balas AGEN untuk lihat rinciannya.</div>
+  <p class="small">Pola sama dengan utas AGEN 5 Des 11.00 WIB yang menghasilkan 1 komentar dan 1 chat WA: panggil segmen dan wilayah, tawaran jelas, satu kata pemicu. Hasil teks di atas sendiri: <b>TBD</b>. Balas komentar AGEN dengan link WA berkode <code>THR-BFK-MITRA</code>.</p></div>
+
+  <div class="callout"><b>Cek 4 detik sebelum tayang:</b> (1) kota/persona di baris 1, (2) jawaban cukup 1 huruf/angka + kota, (3) tanpa link di post utama, (4) hanya produk yang aktif di daftar pilihan.</div>
+</div>
+
+<div class="stage" id="p-update">
+  <div class="proc-head"><span class="eyebrow">1B &middot; Update 22 Des</span><h2>Update Terbaru 22 Des 2026: Screenshot Thread Asli</h2></div>
+  <p class="small muted">Diambil hari ini dari halaman publik @bento.forkids (read-only, hanya bagian atas, tanpa komentar orang lain). Angka "Balasan" ikut menghitung balasan akun BFK sendiri, jadi lebih tinggi dari laporan 7 Des.</p>
+  <table class="small" style="width:100%;border-collapse:collapse" border="1" cellpadding="6">
+  <tr><th>#</th><th>Tayang &middot; ID</th><th>Views</th><th>Like</th><th>Balasan</th><th>Pola</th></tr>
+<tr><td>1</td><td>5 Des 08.01 &middot; DgjDN5ok4c-</td><td>2,4K</td><td>55</td><td>80</td><td>Tester gratis 5 ibu + kota &amp; usia anak</td></tr>
+<tr><td>2</td><td>7 Des 08.00 &middot; DgoMyIUk95t</td><td>599</td><td>16</td><td>43</td><td>Anak bosan menu + 3 varian</td></tr>
+<tr><td>3</td><td>6 Des 08.00 &middot; DgloALhEzHA</td><td>297</td><td>11</td><td>29</td><td>Polling A/B/C + domisili</td></tr>
+<tr><td>4</td><td>4 Des 08.03 &middot; DggeuPLk01K</td><td>178</td><td>5</td><td>11</td><td>Pilih 1&ndash;4 + kota</td></tr>
+<tr><td>5</td><td>3 Des 16.31 &middot; Dge0CrmiRu5</td><td>87</td><td>8</td><td>6</td><td>Cek ombak sore, pilih 1&ndash;4</td></tr>
+<tr><td>6</td><td>4 Des (AGEN) &middot; DgjXylqCT8S</td><td>87</td><td>1</td><td>2</td><td>Tawaran reseller/agen + balas AGEN</td></tr>
+  </table>
+  <div class="pair" style="margin-top:12px"><div class="shot-box" data-cap="Screenshot publik thread BFK #1 (22 Des 2026)"><img src="ss_threads_20261222/ss_01.png" alt="Screenshot thread 1"><span class="zoom-hint">Klik perbesar</span></div>
+<div class="shot-box" data-cap="Screenshot publik thread BFK #2 (22 Des 2026)"><img src="ss_threads_20261222/ss_02.png" alt="Screenshot thread 2"><span class="zoom-hint">Klik perbesar</span></div>
+<div class="shot-box" data-cap="Screenshot publik thread BFK #3 (22 Des 2026)"><img src="ss_threads_20261222/ss_03.png" alt="Screenshot thread 3"><span class="zoom-hint">Klik perbesar</span></div>
+<div class="shot-box" data-cap="Screenshot publik thread BFK #4 (22 Des 2026)"><img src="ss_threads_20261222/ss_04.png" alt="Screenshot thread 4"><span class="zoom-hint">Klik perbesar</span></div>
+<div class="shot-box" data-cap="Screenshot publik thread BFK #5 (22 Des 2026)"><img src="ss_threads_20261222/ss_05.png" alt="Screenshot thread 5"><span class="zoom-hint">Klik perbesar</span></div>
+<div class="shot-box" data-cap="Screenshot publik thread BFK #6 (22 Des 2026)"><img src="ss_threads_20261222/ss_06.png" alt="Screenshot thread 6"><span class="zoom-hint">Klik perbesar</span></div></div>
+  <div class="callout"><b>Temuan:</b> urutan tetap sama; utas #1 naik dari 78 ke 80 balasan dan punya 2,4K views. Balasan berkorelasi dengan views (2,4K &rarr; 87), jadi utas pagi dengan pertanyaan mudah dijangkau lebih luas. Utas AGEN hanya 2 balasan / 87 views: jumlah leads dari utas ini tetap <b>TBD</b> (chat WA tidak tercatat per utas). Catatan: teks utas #4 menyebut Rolade Sapi dan "siapa tahu kami pilih buat kirim tester", yang sebaiknya dihindari (produk OFF dan janji tester).</div>
+</div>
+
+<div class="stage" id="p-klien">
+  <div class="proc-head"><span class="eyebrow">1C &middot; Elfatih &amp; Self Photo</span><h2>Update 22 Des: Elfatih &amp; Self Photo (Arutara)</h2></div>
+  <p class="small muted">Profil publik, read-only, tampilan atas saja. Angka per post di feed profil belum tentu lengkap; views per post tidak tampil.</p>
+  <div class="pair">
+    <div class="card right"><div class="card-head"><strong>@elfatihfarm &middot; 499 followers</strong><span class="pill warn">Balasan rendah (1&ndash;2)</span></div>
+    <div class="shot-box" data-cap="Profil Elfatih bagian atas"><img src="ss_threads_20261222/ss_elf_1.png" alt="Profil Elfatih bagian atas"><span class="zoom-hint">Klik perbesar</span></div><div class="shot-box" data-cap="Profil Elfatih scroll"><img src="ss_threads_20261222/ss_elf_2.png" alt="Profil Elfatih scroll"><span class="zoom-hint">Klik perbesar</span></div>
+    <ul class="small"><li>Pola: post utama tanpa link, balasan 2/2 memakai <code>elfatihfarm.com/quiz/?src=thr_*</code> (tabungan, hpl, lokasi, masak). Kode sumber BENAR terpasang.</li><li>Hasil: post terbaru hanya 1&ndash;2 balasan; 6.311 recent views. Kodenya ada, tapi <b>klik per kode TBD</b>.</li><li>Kelemahan: pembuka berupa info/penawaran paket, bukan pertanyaan satu kata + pilihan; beda dari formula BFK.</li></ul></div>
+    <div class="card wrong"><div class="card-head"><strong>@selfphotostudio.lpg &middot; 93 followers</strong><span class="pill warn">1 dari 10 post berbalasan</span></div>
+    <div class="shot-box" data-cap="Profil Self Photo bagian atas"><img src="ss_threads_20261222/ss_self_1.png" alt="Profil Self Photo bagian atas"><span class="zoom-hint">Klik perbesar</span></div><div class="shot-box" data-cap="Profil Self Photo scroll"><img src="ss_threads_20261222/ss_self_2.png" alt="Profil Self Photo scroll"><span class="zoom-hint">Klik perbesar</span></div>
+    <ul class="small"><li>Terbaik: <b>Giveaway Voucher</b> = 14 balasan, 4 like. Delapan post lain 0 balasan.</li><li>Post bergaya "3 hal yang bikin...", "Kenapa banyak keluarga..." (edukasi/monolog) = 0 balasan, sama dengan pola SALAH BFK.</li><li>Post pertanyaan pilihan (mis. "siapa yang waktunya habis mikirin gaya?") juga 0 saat dicek: sebagian baru tayang, belum tentu gagal.</li><li>Post utama tidak berisi link; kata komentar GIVEAWAY/SELF/CEMARA/SQUAD. Kode <code>THR-*</code> belum terlihat di post utama (seharusnya ada di balasan 2/2; belum diperiksa).</li></ul></div>
+  </div>
+  <div class="card wrong"><div class="card-head"><strong>@arutarastudio &middot; 76 followers</strong><span class="pill bad">0 post publik</span></div>
+  <div class="shot-box" data-cap="Profil Arutara tanpa post"><img src="ss_threads_20261222/ss_aru_1.png" alt="Profil Arutara tanpa post"><span class="zoom-hint">Klik perbesar</span></div>
+  <p class="small">Rencana 5 post/akun di <code>PAKET_10_THREADS</code> belum berjalan di akun ini ("No threads yet"). Semua tayang lewat akun Self Photo.</p></div>
+  <div class="callout"><b>Pelajaran:</b> (1) Giveaway menarik balasan (14) tetapi konten value tanpa pertanyaan mudah 0. Terapkan pembuka kota + A/B/C pagi 08.00 untuk semua post Self Photo. (2) Elfatih sudah punya pelacakan <code>?src=</code>; tinggal ukur klik. (3) Cek ulang besok: banyak post baru tayang hari ini.</div>
+</div>
+
+<!-- THREADS TAHAP 1 -->
+    <div class="stage">
+      <div class="stage-top">
+        <h3><span class="stage-num">T1</span>Tahap 1: Riset Bahan Nyata (Listening, Pertanyaan CS &amp; Testimoni Asli)</h3>
+        <span class="pill s1">Input Bahan Konten</span>
+      </div>
+      <div class="split-tm">
+        <div class="box-auto"><strong>Otomasi / Tool:</strong> <code>social_listening.py</code> + <code>threads_content_planner.py</code> + <code>repliz_api_client.py</code> menarik keyword keluhan publik &amp; kompetitor secara baca-saja.</div>
+        <div class="box-man"><strong>Wajib Manual:</strong> Memilih pertanyaan nyata yang paling relevan dengan produk, menyamarkan identitas akun (jika dijadikan gambar konten), dan meminta izin pemilik bila memakai testimoni pelanggan.</div>
+      </div>
+      <div class="pair">
+        <div class="card wrong">
+          <div class="card-head"><strong>SALAH: Asal Nulis / Pakai Konten Belum Berizin / Tidak Disamarkan</strong><span class="pill bad">Dilarang</span></div>
+          <div class="quote-box" style="white-space:pre-line">Contoh nyata (THR-BFK-W1-01): "Banyak Bunda mengira menyiapkan bekal anak sekolah setiap pagi harus bangun subuh dan masak lama. Plot twist: kuncinya ... di cara menyetok lauk matang tinggi protein di freezer" lalu 3 utas edukasi + promo. Format monolog seperti ini 0&ndash;2 balasan (lihat 1A).</div>
+<ul>
+            <li>Menebak topik sendiri (monolog satu arah &rarr; <code>128 utas = 0 komentar</code>).</li>
+            <li>Memakai tangkapan layar orang lain tanpa menyamarkan nama/avatar atau menayangkan aset <code>BELUM_BERIZIN</code>.</li>
+          </ul>
+          <div class="src-tag">Bukti: threads_queue_bfk.json (THR-BFK-W1-01) + LAPORAN_PEMENANG_THREADS_BFK_20261207.md</div>
+        </div>
+
+        <div class="card right">
+          <div class="card-head"><strong>BENAR: Tangkap Pertanyaan/Testimoni Nyata &amp; Samarkan Privasi</strong><span class="pill ok">Standar SOP</span></div>
+          <div class="pair" style="gap:8px">
+            <div class="shot-box" data-cap="BENAR (Elfatih) — Tangkap keraguan nyata di Threads soal keabsahan & harga paket aqiqah, lalu samarkan avatar & nama menjadi 'Pengguna Threads' sebelum diolah jadi konten edukasi.">
+              <img src="../../02_RUANG_KERJA_KLIEN/ELFATIH-FARM/04_Konten_Iklan_Testing/reaction_threads_paket_sah_20261206/kartu_threads_anonim.png" alt="Kartu Threads anonim Elfatih">
+              <span class="zoom-hint">Klik perbesar</span>
+            </div>
+            <div class="shot-box" data-cap="BENAR (Elfatih Slide Testimoni) — Obrolan testimoni organik warga Bandar Lampung di Threads diolah menjadi carousel dengan catatan jelas: nama akun disamarkan untuk privasi.">
+              <img src="../../02_RUANG_KERJA_KLIEN/ELFATIH-FARM/03_Konten_Siap_Tayang/testimoni_threads_terimakasih_20261209/ELF_TESTIMONI_THREADS_SLIDE_01.png" alt="Slide testimoni Threads Elfatih disamarkan">
+              <span class="zoom-hint">Klik perbesar</span>
+            </div>
+          </div>
+          <ul>
+            <li>Mengambil keraguan/testimoni <strong>asli</strong> dari Threads, lalu <strong>menyamarkan akun &amp; avatar</strong> demi privasi (UU PDP).</li>
+          </ul>
+          <div class="src-tag">Bukti: ELFATIH-FARM/.../kartu_threads_anonim.png &amp; ELF_TESTIMONI_THREADS_SLIDE_01.png</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THREADS TAHAP 2 & 3 -->
+    <div class="stage">
+      <div class="stage-top">
+        <h3><span class="stage-num">T2–T3</span>Tahap 2 &amp; 3: Hook Post Utama + Selipan Utas Value Lengkap + Link Berkode</h3>
+        <span class="pill s1">Inti Penulisan Utas</span>
+      </div>
+      <div class="split-tm">
+        <div class="box-auto"><strong>Otomasi / Tool:</strong> Skema JSON <code>threads_queue_*.json</code> (<code>4 TOFU + 4 MOFU + 2 BOFU</code> = 70 utas/minggu) dengan field <code>hook_post</code> (bebas link) dan <code>thread_replies</code> (Balasan #1 &amp; #2) + parameter kode <code>?src=</code> / <code>THR-*</code>.</div>
+        <div class="box-man"><strong>Wajib Manual:</strong> Menulis panggilan lokal di baris #1, pilihan mikro 2 detik (<code>A/B/C</code> / <code>1–4</code> / <code>GIVEAWAY</code> / <code>AGEN</code>), dan <strong>wajib menyisipkan Balasan #1 Value Lengkap</strong> pada tiap utas interaksi/giveaway/promo agar pembaca tetap berpotensi beli reguler tanpa ikut promo.</div>
+      </div>
+      <div class="pair">
+        <div class="card wrong">
+          <div class="card-head"><strong>SALAH: Monolog / Tanpa Selipan Value / Link di Post #1 Tanpa Kode</strong><span class="pill bad">Bocor Jangkauan &amp; Closing</span></div>
+          <div class="quote-box">
+            <strong>Contoh Pola SALAH:</strong><br>
+            &bull; <em>Utas Pemancing Kosong:</em> "Ikut Giveaway Voucher Self Photo gratis yuk! Komen GIVEAWAY ya!" &rarr; <em>(Selesai. Tidak ada penjelasan room muat 14 orang, banyak kaca, boleh cake/balon, Senin buka &mdash; pembaca yang tidak minat undian langsung lewat!)</em><br>
+            &bull; <em>Link di Post Utama / Tanpa Kode:</em> Menaruh <code>wa.me/628xxx</code> tanpa <code>[Kode: THR-...]</code> atau langsung menyebut harga downsell ritel di komentar publik.
+          </div>
+          <ul>
+            <li>Jangkauan turun karena ada tautan mentah di post pembuka.</li>
+            <li>Yang masuk hanya pemburu hadiah; di CRM tercatat tanpa asal sumber (kasus <code>555/602</code> leads tanpa asal).</li>
+          </ul>
+        </div>
+
+        <div class="card right">
+          <div class="card-head"><strong>BENAR: Post #1 Bebas Link &rarr; Balasan #1 Value Lengkap &rarr; Balasan #2 Link Berkode</strong><span class="pill ok">Standar Wajib</span></div>
+          <div class="shot-box" data-cap="BENAR (Elfatih, 22 Des) - Profil publik: post utama tanpa link, balasan 2/2 berisi link quiz ber-kode ?src=thr_*"><img src="ss_threads_20261222/ss_elf_2.png" alt="Thread Elfatih asli dengan balasan berkode"><span class="zoom-hint">Klik perbesar</span></div>
+          <div class="quote-box">
+            <strong>Struktur Baku 3 Lapis (Pola Self Photo &amp; Bento):</strong><br>
+            1. <strong>Post Utama (08.00 WIB):</strong> Panggil kota/segmen + Polling <code>A/B/C</code> / <code>GIVEAWAY</code> / <code>AGEN</code> (<strong>0 link</strong>).<br>
+            2. <strong>Balasan #1 (Selipan Value Lengkap):</strong> Jelaskan keunggulan nyata, untuk siapa, isi paket reguler, &amp; bukti (mis. 5,0&starf; Maps / muat 14 org / boleh cake &amp; balon / Non MSG &amp; BPOM).<br>
+            3. <strong>Balasan #2 (CTA Berkode):</strong> Link Maps + link WA/Quiz berkode <code>?src=thr_*</code> atau <code>[Kode: THR-GA-SQUAD]</code>.
+          </div>
+          <div class="src-tag">Bukti: ss_threads_20261222/ss_elf_2.png (profil publik) &amp; PAKET_THREADS_GIVEAWAY_PER_SEGMEN_20261222.md</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THREADS TAHAP 4 & 5 -->
+    <div class="stage">
+      <div class="stage-top">
+        <h3><span class="stage-num">T4–T5</span>Tahap 4 &amp; 5: Guardrails, Jadwal Repliz, Otomasi Komentar &amp; Radar Outbound</h3>
+        <span class="pill s1">Distribusi &amp; Jemput Bola</span>
+      </div>
+      <div class="split-tm">
+        <div class="box-auto"><strong>Otomasi / Tool:</strong> <code>content_guardrails.py</code> + <code>halal_threads_engine.py</code> (validasi karakter &le; 500, bebas <code>"kamu"</code>/<code>"EOS"</code>/downsell) &rarr; <code>repliz_api_client.py</code> (<code>--dry-run</code> dulu) &rarr; Repliz Account Automation (balas keyword <code>MAU ORDER</code>, <code>AGEN</code>, <code>WEBINAR</code>, <code>GIVEAWAY</code>).</div>
+        <div class="box-man"><strong>Wajib Manual:</strong> Memberi izin eksekusi <code>--live</code>, mengecek komentar pending setiap hari, membalas pertanyaan spesifik secara manusiawi, dan menjalankan <strong>Radar Outbound</strong> (kenalan terbuka sebagai tim resmi, <em>Value-First</em>, tanpa link WA di komentar ke-1).</div>
+      </div>
+      <div class="pair">
+        <div class="card wrong">
+          <div class="card-head"><strong>SALAH: Komentar Pending Menumpuk / Menyamar di Radar / Campur Link CS &amp; Mitra</strong><span class="pill bad">Bocor Konversi</span></div>
+          <ul>
+            <li>Membiarkan <code>136</code> komentar masuk tanpa balasan &amp; tautan WA (karena Threads tidak punya auto-DM privat seperti IG).</li>
+            <li>Mencampur leads eceran dan kemitraan ke 1 link tanpa kode sumber, atau membalas komentar radar dengan akun palsu / link jualan mentah di balasan pertama.</li>
+          </ul>
+          <div class="quote-box"><strong>Contoh Ditolak:</strong> Menjadwalkan tanpa <code>content_guardrails</code> (masih ada kata <code>"kamu"</code> / harga downsell <code>Rp75.000</code>) atau menumpuk posting tanpa jeda aman 60–90 menit.</div>
+        </div>
+
+        <div class="card right">
+          <div class="card-head"><strong>BENAR: Account Automation Repliz Aktif &amp; Pisah Jalur Ritel vs Mitra</strong><span class="pill ok">Terbukti Jalan</span></div>
+          <div class="shot-box" data-cap="BENAR (BFK, 22 Des) - Utas asli: post utama + balasan 2/2 dari akun brand berisi info menu dan WA/IG; interaksi komentar masuk"><img src="ss_threads_20261222/ss_01.png" alt="Thread BFK asli dengan balasan otomatis 2/2"><span class="zoom-hint">Klik perbesar</span></div>
+          <ul>
+            <li>Keyword <code>MAU ORDER</code> diarahkan ke <strong>WA CS</strong>; keyword <code>AGEN / WEBINAR</code> diarahkan ke <strong>WA Owner</strong>; komentar umum tetap dibalas ramah dengan 2 link berkode.</li>
+          </ul>
+          <div class="src-tag">Bukti: ss_threads_20261222/ss_01.png (halaman publik Threads BFK)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THREADS TAHAP 6 -->
+    <div class="stage">
+      <div class="stage-top">
+        <h3><span class="stage-num">T6</span>Tahap 6: Ukur Klik Link (`?src=`), Leads CRM &amp; Jujur Data di Kartu Skor</h3>
+        <span class="pill ok">Evaluasi Mingguan</span>
+      </div>
+      <div class="split-tm">
+        <div class="box-auto"><strong>Otomasi / Tool:</strong> <code>performance_log.py</code> + tarik kode <code>?src=thr_*</code> / <code>THR-*</code> dari CRM + <code>titik_aman.py</code> (cek stok Threads 3–5 atau 10/hari).</div>
+        <div class="box-man"><strong>Wajib Manual:</strong> Mengisi angka aktual mingguan (<code>clicks, replies, chats, closing</code>), mengganti topik 0 komentar dengan rumus pagi, dan jujur menulis <code>"belum terisi"</code> bila sumber data belum terhubung.</div>
+      </div>
+      <div class="pair">
+        <div class="card wrong">
+          <div class="card-head"><strong>SALAH: Mengarang Angka / Membiarkan CSV Kosong Tanpa Follow-Up</strong><span class="pill bad">Buta Data</span></div>
+          <ul>
+            <li>Membiarkan <code>performance_input.csv</code> kosong semua atau menulis <code>0</code> padahal token CRM/Meta belum tersambung.</li>
+            <li>Hanya mengejar <em>likes/komentar ramai</em> tanpa mengukur berapa orang yang benar-benar klik <code>?src=</code> dan membeli paket reguler di kasir.</li>
+          </ul>
+        </div>
+        <div class="card right">
+          <div class="card-head"><strong>BENAR: Kartu Skor Data Asli (Terverifikasi vs Belum Terisi)</strong><span class="pill ok">Standar Jujur Data</span></div>
+          <div class="quote-box" style="white-space:pre-line">Contoh jujur (data nyata 22 Des):
+BFK utas #1: 2,4K views &middot; 55 like &middot; 80 balasan (terukur dari halaman Threads).
+Klik link ?src= / THR- per utas: belum terisi (performance_log.py belum punya kolom link_clicks).
+Chat WA per kode: belum terisi (CRM per kode belum ditarik).
+Ditulis "belum terisi", bukan 0 dan bukan tebakan.</div>
+          <div class="src-tag">Bukti: ss_threads_20261222 + LAPORAN_PEMENANG_THREADS_BFK_20261207.md</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 2: JADWAL KONTEN MBS & TIKTOK                                  -->
+  <!-- ===================================================================== -->
+  <section class="proc-sec" id="p-content">
+    <div class="proc-head">
+      <div>
+        <h2>BAGIAN 2 — Alur Kerja Penjadwalan Konten (Meta Business Suite &amp; TikTok Studio)</h2>
+        <span class="small muted">PIC: Content &amp; Social Admin (Seat 3) &middot; Process #3</span>
+      </div>
+      <span class="pill ok">Perbandingan Asli 1:1</span>
+    </div>
+
+    <div class="flow-wrap" id="mbs-svg-flow"></div>
+
+    <div class="stage">
+      <div class="pair">
+        <div class="card wrong">
+          <div class="card-head"><strong>SALAH (Error Asli): Caption Kosong &amp; Opsi Masih "Publish now"</strong><span class="pill bad">Gagal Upload</span></div>
+          <div class="shot-box" data-cap="SALAH (ASLI) — Screenshot error MBS Asiyah (28 Nov, ASY-MBS-VID-05): Media sudah masuk tapi kolom Text masih kosong ('Write something...') dan dropdown Scheduling options masih di 'Publish now'.">
+            <img src="../../02_RUANG_KERJA_KLIEN/ASIYAH-BABY-SPA/04_Laporan_Data/mbs_logs/mbs_shot_20261128_155417_ERROR_ASY-MBS-VID-05.png" alt="Error MBS caption kosong dan Publish now">
+            <span class="zoom-hint">Klik perbesar</span>
+          </div>
+          <ul>
+            <li>Media atau teks gagal terisi (cek juga <a href="../../02_RUANG_KERJA_KLIEN/ELFATIH-FARM/04_Laporan_Data/mbs_logs/mbs_shot_20261126_201748_ERROR_ELF-MBS-W1-01.png" target="_blank">error Elfatih media kosong</a>).</li>
+            <li>Wajib dihentikan saat tahap <code>--fill-only</code> — jangan lanjut ke <code>--live</code> sebelum teks &amp; jam <strong>Schedule</strong> tampil benar.</li>
+          </ul>
+          <div class="src-tag">Bukti: ASIYAH-BABY-SPA/04_Laporan_Data/mbs_logs/mbs_shot_20261128_155417_ERROR_ASY-MBS-VID-05.png</div>
+        </div>
+
+        <div class="card right">
+          <div class="card-head"><strong>BENAR (Asli): Isi --fill-only &rarr; Schedule &rarr; Konfirmasi "Done" + Cek Tab Scheduled</strong><span class="pill ok">Lolos Audit</span></div>
+          <div class="pair" style="gap:8px">
+            <div class="shot-box" data-cap="BENAR Tahap Fill (Asiyah 20 Des) — Kolom Media, Text, lokasi/WA, dan opsi Schedule (20 Dec 2026, 18:00) sudah terisi rapi sebelum klik Programme.">
+              <img src="../../02_RUANG_KERJA_KLIEN/ASIYAH-BABY-SPA/04_Laporan_Data/mbs_logs/mbs_shot_20261220_173515_03_filled.png" alt="Tahap filled MBS Asiyah">
+              <span class="zoom-hint">Klik perbesar</span>
+            </div>
+            <div class="shot-box" data-cap="BENAR Tahap Terjadwal (Asiyah 20 Des) — Setelah izin --live, muncul modal konfirmasi resmi 'Scheduling posts... Done' dan daftar terjadwal di tab Scheduled (contoh JB Raya & TikTok Studio DBU).">
+              <img src="../../02_RUANG_KERJA_KLIEN/ASIYAH-BABY-SPA/04_Laporan_Data/mbs_logs/mbs_shot_20261220_173515_04_scheduled.png" alt="Tahap scheduled done MBS Asiyah">
+              <span class="zoom-hint">Klik perbesar</span>
+            </div>
+          </div>
+          <ul>
+            <li>Verifikasi akhir di tab <strong>Scheduled</strong> (<a href="../../02_RUANG_KERJA_KLIEN/JB-RAYA/04_Laporan_Data/mbs_logs/mbs_scheduled_inspect_before.png" target="_blank">contoh MBS Scheduled JB Raya</a> &amp; <a href="../../02_RUANG_KERJA_KLIEN/BINA-USAHA/04_Laporan_Data/tiktok_logs/tt_20261218_182637_04_DBU-TT-20-V8-PAGAR_submitted.png" target="_blank">TikTok Studio DBU</a>).</li>
+          </ul>
+          <div class="src-tag">Bukti: ASIYAH-BABY-SPA/04_Laporan_Data/mbs_logs/mbs_shot_20261220_173515_03_filled.png &amp; 04_scheduled.png</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 3: META ADS TESTING, AUDIENCE & SCALING                        -->
+  <!-- ===================================================================== -->
+  <section class="proc-sec" id="p-ads">
+    <div class="proc-head">
+      <div>
+        <h2>BAGIAN 3 — Alur Kerja Meta Ads (Audience &rarr; Template CTWA &rarr; Draf PAUSED &rarr; Cut-Loss/Scale)</h2>
+        <span class="small muted">PIC: Ads Testing &amp; Scaling (Seat 2) &middot; Pengawas &amp; Izin Publish: Owner &middot; Process #6 &amp; #7</span>
+      </div>
+      <span class="pill ok">Perbandingan Asli 1:1</span>
+    </div>
+
+    <div class="flow-wrap" id="ads-svg-flow"></div>
+
+    <!-- ADS TAHAP AUDIENCE -->
+    <div class="stage">
+      <div class="stage-top">
+        <h3><span class="stage-num">A1</span>Tahap A1: Bangun Custom / Lookalike &amp; Exclude Audience (Anti-Kanibal TOFU)</h3>
+        <span class="pill s3">Audiens &amp; Lokasi</span>
+      </div>
+      <div class="pair">
+        <div class="card wrong">
+          <div class="card-head"><strong>CHECKLIST SEBELUM PUBLISH: Cek Lokasi &amp; Exclude</strong><span class="pill warn">Bukan Bukti Salah</span></div>
+          <div class="shot-box" data-cap="CHECKLIST (BFK) — Di tangkapan ini lokasi sudah Bandar Lampung dan kotak 'Reach more people' tidak dicentang (sudah benar). Exclude audiens tidak terlihat di bagian ini dan tombol Publish sudah aktif, jadi wajib dicek sebelum klik.">
+            <img src="../../02_RUANG_KERJA_KLIEN/BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/inc_excl_01_tof.png" alt="Setting lokasi dan audiens TOFU perlu dikunci">
+            <span class="zoom-hint">Klik perbesar</span>
+          </div>
+          <ul>
+            <li>Jangan centang perluasan lokasi di luar area layanan (mis. Bandar Lampung / 10 kota Jabodetabek).</li>
+            <li>TOFU jangan menembak orang yang sudah beli lunas atau baru saja chat CS.</li>
+          </ul>
+          <div class="src-tag">Bukti: BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/inc_excl_01_tof.png</div>
+        </div>
+
+        <div class="card right">
+          <div class="card-head"><strong>BENAR: LLA 1% dari CRM + Exclude Engage 365d &amp; Buyer Lunas</strong><span class="pill ok">Standar SOP</span></div>
+          <div class="pair" style="gap:8px">
+            <div class="shot-box" data-cap="BENAR Tahap LLA (BFK) — Membuat Lookalike 1% bersumber dari data nyata 'CRM CUST BDL & TANYA ECER - BENTO' (bukan asal tebak minat umum).">
+              <img src="../../02_RUANG_KERJA_KLIEN/BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/ca_05_lla_setup.png" alt="Setup Lookalike 1% dari CRM Bento">
+              <span class="zoom-hint">Klik perbesar</span>
+            </div>
+            <div class="shot-box" data-cap="BENAR Tahap Exclude (BFK) — Saved Audience TOFU BDL mengecualikan (Exclude) VISIT ENGAGE 365 DAY, CRM BUYER LUNAS BDL, dan CRM CUST BDL & TANYA ECER.">
+              <img src="../../02_RUANG_KERJA_KLIEN/BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/aud_fixed_01_tof.png" alt="Exclude audience TOFU terpasang rapi">
+              <span class="zoom-hint">Klik perbesar</span>
+            </div>
+          </div>
+          <ul>
+            <li>Saved Audience TOFU tersimpan rapi dengan nama jelas (<a href="../../02_RUANG_KERJA_KLIEN/BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/sa_all_3_created.png" target="_blank">sa_all_3_created.png</a>).</li>
+          </ul>
+          <div class="src-tag">Bukti: BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/ca_05_lla_setup.png &amp; aud_fixed_01_tof.png</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADS TAHAP TEMPLATE CTWA & DRAFT -->
+    <div class="stage">
+      <div class="stage-top">
+        <h3><span class="stage-num">A2</span>Tahap A2: Pasang Template CTWA Berkode + Draf ABO Status "In draft" (PAUSED)</h3>
+        <span class="pill s3">Wajib Sebelum Publish</span>
+      </div>
+      <div class="pair">
+        <div class="card wrong">
+          <div class="card-head"><strong>SALAH: Template CTWA Tanpa Kode Sumber &amp; Error Merah di Ad</strong><span class="pill bad">Putus Atribusi</span></div>
+          <div class="shot-box" data-cap="DIPERIKSA — bfk_jabo_tpl_0412_save_error.png (nama berkas mencatat save error): Question #2/#3 terlihat teks polos tanpa '(Kode: ADS-...)' dan ada ikon larangan merah di panel kiri. Penyebab pasti error belum terverifikasi dari gambar ini.">
+            <img src="../../02_RUANG_KERJA_KLIEN/BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/bfk_jabo_tpl_0412_save_error.png" alt="Error template CTWA tanpa kode sumber">
+            <span class="zoom-hint">Klik perbesar</span>
+          </div>
+          <ul>
+            <li>Tanpa <code>(Kode: ADS-...)</code> di pesan awal, webhook CRM tidak bisa membedakan iklan pemenang vs iklan boncos.</li>
+          </ul>
+          <div class="src-tag">Bukti: BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/bfk_jabo_tpl_0412_save_error.png</div>
+        </div>
+
+        <div class="card right">
+          <div class="card-head"><strong>BENAR: FAQ 3 Pertanyaan + Penamaan 6 Segmen + Status "In draft"</strong><span class="pill ok">Standar SOP</span></div>
+          <div class="pair" style="gap:8px">
+            <div class="shot-box" data-cap="BENAR Template CTWA (BFK) — 3 tombol pertanyaan jelas sesuai katalog & promo aktif, preview WhatsApp tampil bersih, dan status masih 'In draft'.">
+              <img src="../../02_RUANG_KERJA_KLIEN/BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/diag_ad1_conversations.png" alt="Template CTWA 3 pertanyaan Bento">
+              <span class="zoom-hint">Klik perbesar</span>
+            </div>
+            <div class="shot-box" data-cap="BENAR Struktur Kampanye (BFK) — Penamaan 6-segmen '16/12 KARV ABO BIDCAP LLA - CUSTOMER BDL', ABO aktif (Campaign budget OFF), dan tetap 'In draft' menunggu izin Owner.">
+              <img src="../../02_RUANG_KERJA_KLIEN/BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/final_03_campaign_ok.png" alt="Kampanye ABO In draft menunggu izin Owner">
+              <span class="zoom-hint">Klik perbesar</span>
+            </div>
+          </div>
+          <ul>
+            <li>Pastikan tetap menambahkan tag kode <code>[Kode: ADS-...]</code> di teks template &amp; <strong>dilarang klik Publish tanpa izin Owner</strong>.</li>
+          </ul>
+          <div class="src-tag">Bukti: BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/diag_ad1_conversations.png &amp; final_03_campaign_ok.png</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 4: SCORECARD, DATA & STRATEGY                                  -->
+  <!-- ===================================================================== -->
+  <section class="proc-sec" id="p-scorecard">
+    <div class="proc-head">
+      <div>
+        <h2>BAGIAN 4 — Alur Kerja Evaluasi, Strategy &amp; Scorecard (Cut-Loss &rarr; Before/After)</h2>
+        <span class="small muted">PIC: Owner, Strategist &amp; Finance/Tracking &middot; Process #1, #2, #9</span>
+      </div>
+      <span class="pill ok">Bukti Evaluasi Nyata</span>
+    </div>
+
+    <div class="stage">
+      <div class="pair">
+        <div class="card wrong">
+          <div class="card-head"><strong>CONTOH BACA: CPL Mahal vs Pemenang &amp; 25 Edit Menumpuk</strong><span class="pill warn">Perlu Dirapikan</span></div>
+          <div class="shot-box" data-cap="CONTOH BACA — am_shot_20261216_095501_campaigns.png: kampanye lama 27/11 di Rp24.239/chat vs pemenang 03/12 & 02/12 di Rp6.828–Rp7.332/chat, plus 25 perubahan menumpuk di Review and publish. Catatan: semua kampanye di tangkapan ini berstatus Off, jadi ini contoh membandingkan CPL, bukan bukti iklan mahal masih tayang.">
+            <img src="../../02_RUANG_KERJA_KLIEN/BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/am_shot_20261216_095501_campaigns.png" alt="Kampanye mahal masih jalan di Ads Manager">
+            <span class="zoom-hint">Klik perbesar</span>
+          </div>
+          <div class="src-tag">Bukti: BENTO-FOR-KIDS/04_Laporan_Data/ads_logs/am_shot_20261216_095501_campaigns.png</div>
+        </div>
+
+        <div class="card right">
+          <div class="card-head"><strong>BENAR: Blueprint SOP 1 Halaman + Before/After + Kartu Skor 12 Angka</strong><span class="pill ok">Standar SOP</span></div>
+          <div class="pair" style="gap:8px">
+            <div class="shot-box" data-cap="BENAR (Elfatih SOP) — Merangkum kreatif pemenang (Rp14.362/chat) vs boros (Rp86rb–100rb HENTIKAN) beserta SOP harian/mingguan 5 divisi.">
+              <img src="../../02_RUANG_KERJA_KLIEN/ELFATIH-FARM/04_Laporan_Data/POSTER_MARKETING_PLAN_SOP_ELF_20261217.png" alt="Poster SOP 5 Divisi Elfatih">
+              <span class="zoom-hint">Klik perbesar</span>
+            </div>
+            <div class="shot-box" data-cap="BENAR (Naama.id) — Pengajuan perbaikan berbasis data Before vs After target usulan, baru isi Realisasi H+30.">
+              <img src="../../02_RUANG_KERJA_KLIEN/NAAMA-ID/06_Poster_Saran/20261219/evaluasi_before_after_naama.png" alt="Evaluasi Before After Naama.id">
+              <span class="zoom-hint">Klik perbesar</span>
+            </div>
+          </div>
+          <div class="src-tag">Bukti: POSTER_MARKETING_PLAN_SOP_ELF_20261217.png &amp; evaluasi_before_after_naama.png</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 5: CS WHATSAPP & KOLABORASI VOUCHER                           -->
+  <!-- ===================================================================== -->
+  <section class="proc-sec" id="p-cs">
+    <div class="proc-head">
+      <div>
+        <h2>BAGIAN 5 — CS WhatsApp &amp; Kolaborasi Voucher Web Katalog</h2>
+        <span class="small muted">PIC: CS Frontliner &amp; Activation &middot; Patuh UU PDP (tanpa screenshot chat berisi PII pelanggan)</span>
+      </div>
+      <span class="pill warn">Standar + Diagram</span>
+    </div>
+    <div class="callout">
+      <strong>Kenapa screenshot chat WA pelanggan tidak ditempel?</strong> Demi mematuhi <strong>UU PDP</strong> (menjaga kerahasiaan nomor HP, nama, &amp; alamat pelanggan). Alur lengkap <strong>Otomasi &harr; Manual</strong> untuk CS &amp; Kolaborasi Voucher Web Katalog (dengan <code>?src=collab_*</code>, Kill-Switch ON/OFF, kuota, &amp; nol transfer database) dapat dilihat langsung sebagai diagram visual pada tab <em>Process (20/80)</em> dan <em>Kolaborasi Voucher</em> di <a href="MAZARIN-PEOPLE-DATA-SCORECARD.html">Operating Hub</a>.
+    </div>
+  </section>
+
+<section class="proc-sec" id="p-pola">
+  <div class="proc-head"><span class="eyebrow">Bagian 6</span><h2>Ringkasan: Benar, Salah &amp; Pola yang Berhasil Berdampak</h2></div>
+  <p class="small muted">Semua angka dari log internal (BFK 7&ndash;8 Des 2026, audit ELF 30 Nov, audit Arutara). Nilai yang belum diukur ditulis <code>TBD</code>. Tidak ada data pribadi.</p>
+
+  <div class="pair">
+    <div class="card right">
+      <div class="card-head"><strong>BENAR (terbukti)</strong><span class="pill ok">Ulangi</span></div>
+      <ul>
+        <li>Posting <b>08.00 WIB</b>, sapa kota/persona (mis. Bandar Lampung), beri <b>pilihan mikro A/B/C atau 1&ndash;4</b>.</li>
+        <li>Skenario "tester pura-pura" yang gampang dijawab satu kata.</li>
+        <li>Post utama <b>tanpa link</b>; value di balasan #1; link berkode (<code>THR-*</code> / <code>?src=thr_*</code>) di balasan #2.</li>
+        <li>Utas pemancing (giveaway/promo) selalu diberi selipan value lengkap, supaya yang tidak ikut promo tetap kenal dan bisa beli.</li>
+        <li>Draf iklan PAUSED, izin Owner sebelum Publish; cut-loss 24 jam / 48&ndash;72 jam.</li>
+        <li>Bukti jadwal MBS: <code>03_filled</code> lalu <code>04_scheduled</code>.</li>
+      </ul>
+    </div>
+    <div class="card wrong">
+      <div class="card-head"><strong>SALAH (terbukti gagal)</strong><span class="pill bad">Hentikan</span></div>
+      <ul>
+        <li>Utas monolog / format lama: <b>0&ndash;2 balasan</b>; <b>128 utas = 0 komentar</b> (BFK).</li>
+        <li>Link langsung di post utama tanpa value dan tanpa kode sumber, sehingga klik tidak bisa dilacak.</li>
+        <li>Menunggu CS memakai kata "kamu" (46% chat ELF) dan lupa tanya HPL (hanya 14% yang ditanya).</li>
+        <li>Scale akun yang belum lolos formula (Arutara: 1 dari 12 komponen patuh).</li>
+        <li>Jadwal MBS tanpa inspeksi: error pada <code>ERROR_*.png</code> baru ketahuan belakangan.</li>
+        <li>Menaruh data tanpa pengukuran dan mengisinya 0 atau tebakan.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Pola yang Berhasil dan Berdampak</h3>
+  <table class="small" style="width:100%;border-collapse:collapse" border="1" cellpadding="6">
+    <tr><th>Pola</th><th>Bukti dampak</th><th>Level funnel</th><th>Ukuran berikutnya</th></tr>
+    <tr><td>Pilihan mikro + panggil kota, 08.00 WIB</td><td>5 utas teratas = 129 balasan (94,9% interaksi): 78 / 21 / 14 / 10 / 6</td><td>TOFU</td><td>Balasan per utas (ada). Klik link: <b>TBD</b></td></tr>
+    <tr><td>Utas 5 Des 11.00 (pemicu kata AGEN)</td><td>1 komentar AGEN + 1 chat WA</td><td>MOFU &rarr; BOFU</td><td>Lead kemitraan: <b>TBD</b></td></tr>
+    <tr><td>Giveaway Arutara: post tanpa link &rarr; value (Maps 5,0 dengan 218 ulasan) &rarr; link Maps + WA berkode</td><td>Struktur 3 lapis terpasang; hasil klik/chat per kode <b>TBD</b></td><td>TOFU &rarr; BOFU</td><td>Chat per kode <code>THR-GA-*</code></td></tr>
+    <tr><td>Quiz Elfatih (70 utas, <code>?src=thr_*</code>) + E-Book (35 utas)</td><td>Kode sumber terpasang; klik per utas <b>TBD</b></td><td>MOFU</td><td>Klik &amp; chat per <code>src</code></td></tr>
+    <tr><td>Pagar Ads: cut-loss + 5 gerbang scale</td><td>Mencegah scale buta; hanya BFK dan ELF yang terhubung API + CRM (2 dari 8)</td><td>BOFU</td><td>Hubungkan 6 klien lain</td></tr>
+  </table>
+
+  <div class="callout"><b>Yang dikerjakan tapi belum berdampak:</b> ratusan utas format lama (0 balasan) dan banyak draf iklan Off tanpa data pembelian. Dampak penjualan per utas belum bisa dihitung karena <code>performance_log.py</code> belum punya kolom <code>link_clicks</code> (butuh persetujuan Owner untuk mengubahnya).</div>
+</section>
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <div class="lb-in">
+    <div class="lb-bar">
+      <strong class="small" id="lb-cap">Preview</strong>
+      <button class="btn" id="lb-close">Tutup (Esc)</button>
+    </div>
+    <img id="lb-img" src="" alt="">
+  </div>
+</div>
+
+<script>
+(function(){
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  function svgStrip(nodes){
+    const w = 1140, h = 132, bw = 166, bh = 88, gap = 22, sx = 12, y = 20;
+    const cols = {
+      auto:  {bg:'#E6EEFF', st:'#2F6FED', lbl:'OTOMASI'},
+      manual:{bg:'#FEF3C7', st:'#D97706', lbl:'WAJIB MANUAL'},
+      gate:  {bg:'#EFE8FF', st:'#8B5CF6', lbl:'PENGAWAS / GATE'},
+      out:   {bg:'#E1F1E8', st:'#1D9E75', lbl:'BUKTI / OUTPUT'}
+    };
+    let s = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="min-width:920px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#64748B"/></marker></defs>`;
+    nodes.forEach((n, i) => {
+      const x = sx + i * (bw + gap), c = cols[n.t] || cols.auto;
+      s += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="${c.bg}" stroke="${c.st}" stroke-width="2"/>`;
+      s += `<rect x="${x+8}" y="${y+8}" width="${bw-16}" height="16" rx="8" fill="${c.st}"/>`;
+      s += `<text x="${x+bw/2}" y="${y+19.5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" font-weight="700" fill="#FFF">${c.lbl}</text>`;
+      s += `<text x="${x+bw/2}" y="${y+43}" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="11.5" font-weight="700" fill="#0F2A3D">${esc(n.a)}</text>`;
+      s += `<text x="${x+bw/2}" y="${y+61}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#334155">${esc(n.b.slice(0,25))}</text>`;
+      if (n.b.length > 25) s += `<text x="${x+bw/2}" y="${y+74}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" fill="#334155">${esc(n.b.slice(25,50))}</text>`;
+      if (i < nodes.length - 1) s += `<line x1="${x+bw+2}" y1="${y+bh/2}" x2="${x+bw+gap-4}" y2="${y+bh/2}" stroke="#64748B" stroke-width="2" marker-end="url(#arw)"/>`;
+    });
+    return s + `</svg>`;
+  }
+
+  document.getElementById('threads-svg-flow').innerHTML = svgStrip([
+    {t:'auto', a:'T1. Riset & Anonim', b:'listening + CS -> samarkan akun'},
+    {t:'manual', a:'T2. Hook Post Utama', b:'08.00 + Kota + A/B/C (0 link)'},
+    {t:'manual', a:'T3. Selipan Value', b:'Balasan #1 Value + #2 Link ?src='},
+    {t:'auto', a:'T4. Guardrail & Repliz', b:'content_guardrails + batch 70'},
+    {t:'gate', a:'T5. Balas & Radar', b:'Auto-reply + Radar Value-First'},
+    {t:'out', a:'T6. Ukur Klik & CRM', b:'Klik ?src= + closing non-promo'}
+  ]);
+
+  document.getElementById('mbs-svg-flow').innerHTML = svgStrip([
+    {t:'manual', a:'1. Siapkan Media+Teks', b:'Cek ukuran, visual & pagar'},
+    {t:'auto', a:'2. Run --fill-only', b:'mbs_bulk_uploader isi draf'},
+    {t:'gate', a:'3. Inspeksi 03_filled', b:'Cek Text + opsi Schedule (bukan now)'},
+    {t:'manual', a:'4. Izin --live Owner', b:'Persetujuan sebelum jadwal'},
+    {t:'out', a:'5. Bukti 04_scheduled', b:'Modal Done + cek tab Scheduled'},
+    {t:'out', a:'6. Buffer H+1 s/d H+3', b:'0 hari kosong di Data_Matrix'}
+  ]);
+
+  document.getElementById('ads-svg-flow').innerHTML = svgStrip([
+    {t:'auto', a:'A1. LLA & Exclude', b:'CRM Buyer -> Exclude di TOFU'},
+    {t:'manual', a:'A2. Template CTWA', b:'Wajib [Kode: ADS-...] + 3 FAQ'},
+    {t:'auto', a:'A3. Draf PAUSED', b:'mos_ads.py (ABO 6-segmen)'},
+    {t:'gate', a:'A4. Izin Publish Owner', b:'Dilarang Publish tanpa izin'},
+    {t:'auto', a:'A5. Cut-Loss 24–72j', b:'ads_verdict + cek HQL CRM'},
+    {t:'out', a:'A6. 5 Gerbang Scale', b:'Naik +15-25% hanya jika hijau'}
+  ]);
+
+  const lb = document.getElementById('lb'), img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap');
+  document.querySelectorAll('.shot-box').forEach(box => {
+    box.addEventListener('click', () => {
+      const i = box.querySelector('img');
+      img.src = i.src;
+      cap.textContent = box.dataset.cap || i.alt;
+      lb.classList.add('open');
+    });
+  });
+  function close(){ lb.classList.remove('open'); }
+  document.getElementById('lb-close').addEventListener('click', close);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+</script>
+</body>
+</html>

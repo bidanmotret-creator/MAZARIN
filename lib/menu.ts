@@ -2,7 +2,7 @@ import type { IdIstilah } from "@/lib/glossary";
 
 export type MenuKey =
   | "home" | "scorecard" | "input" | "daily" | "meeting" | "rocks"
-  | "vto" | "issues" | "todo" | "roles" | "account";
+  | "vto" | "issues" | "todo" | "roles" | "kit" | "dokumen" | "account";
 
 export type MenuItem = {
   key: MenuKey;
@@ -27,5 +27,7 @@ export const MENU: MenuItem[] = [
   { key: "issues", href: "/issues", label: "Daftar Masalah", istilah: "issues", emoji: "\u{1F4CC}", text: "Daftar masalah yang perlu dibereskan, dengan cara Angkat, Bahas, Selesaikan.", kartu: true },
   { key: "todo", href: "/to-do", label: "Tugas 7 Hari", istilah: "todo", emoji: "\u2705", text: "Tugas 7 hari, lengkap dengan penanggung jawab dan tenggat.", kartu: true },
   { key: "roles", href: "/accountability-chart", label: "Peta Peran", istilah: "accountabilityChart", emoji: "\u{1F465}", text: "Siapa memegang peran apa, satu peran satu penanggung jawab.", kartu: true },
+  { key: "kit", href: "/kit-klien", label: "Kit Klien", emoji: "\u{1F4CB}", text: "4 dokumen fondasi, marketing plan, dan pitch deck (ramah HP).", kartu: true },
+  { key: "dokumen", href: "/dokumen-internal", label: "Dokumen", emoji: "\u{1F4C2}", text: "Kumpulan panduan SOP, kartu skor, & alur lead internal (21–22 Des).", kartu: true },
   { key: "account", href: "/akun", label: "Akun" },
 ];

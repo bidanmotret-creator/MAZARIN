@@ -8,5 +8,5 @@ export default devMock
   : withAuth({ pages: { signIn: "/login" } });
 
 export const config = {
-  matcher: ["/((?!login|api/auth|_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!login|kit-klien|api/auth|_next/static|_next/image|favicon.ico).*)"],
 };

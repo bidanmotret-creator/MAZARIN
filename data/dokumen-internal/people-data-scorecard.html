@@ -1,0 +1,2543 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mazarin — People, Data &amp; Scorecard (+ Client Implementation)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-60%20-60%20120%20120%22%3E%3Crect%20x%3D%22-60%22%20y%3D%22-60%22%20width%3D%22120%22%20height%3D%22120%22%20rx%3D%2216%22%20fill%3D%22%230F2A3D%22%2F%3E%3Cg%20transform%3D%22scale%280.8%29%22%3E%3Cpath%20d%3D%22M43.2%20-15.7%20A46%2046%200%201%201%2015.7%20-43.2%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%226%22%2F%3E%3Cg%20transform%3D%22translate%28-12.8%2C-37.2%29%20scale%280.7%29%22%3E%3Cpath%20d%3D%22M0%2080%20V36%20L32%2066%20L64%206%20V80%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%2210%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%226%22%20r%3D%2211%22%20fill%3D%22%231D9E75%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F2F5F7; --surface:#FFFFFF; --surface-2:#F6F9FA; --ink:#0F2A3D; --muted:#5A666E;
+  --line:#D5DDE2; --line-strong:#9AA9B3;
+  --accent:#0E7A58; --accent-soft:#E3F3EC; --navy:#0F2A3D;
+  --ok:#1B6E46; --ok-bg:#E1F1E8; --warn:#7D5200; --warn-bg:#FAEECB; --bad:#9C2B24; --bad-bg:#FADFDB; --gray:#4F5C68; --gray-bg:#E6E9ED;
+  --s1:#2F6FED; --s1-soft:#E6EEFF; --s1-ink:#1F4FB8;
+  --s2:#1D9E75; --s2-soft:#E3F3EC; --s2-ink:#0E7A58;
+  --s3:#8B5CF6; --s3-soft:#EFE8FF; --s3-ink:#6A3FD6;
+  --s4:#D97706; --s4-soft:#FEF3C7; --s4-ink:#92400E;
+  --shadow:0 1px 2px rgba(15,42,61,.05),0 6px 18px rgba(15,42,61,.04);
+  --r:12px;
+  --f-head:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  --f-body:"Inter","Segoe UI",system-ui,sans-serif;
+  --f-mono:ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+:root[data-theme="dark"]{
+  --bg:#091722; --surface:#0F2535; --surface-2:#143146; --ink:#E8EEF2; --muted:#A8B6C0;
+  --line:#204056; --line-strong:#3E6078;
+  --accent:#3FC596; --accent-soft:#123B31;
+  --ok:#74D0A0; --ok-bg:#133222; --warn:#E8C25E; --warn-bg:#352B0F; --bad:#F29389; --bad-bg:#3C1A17; --gray:#A9B4BE; --gray-bg:#1D2E3B;
+  --s1:#6F9BFF; --s1-soft:#16294F; --s1-ink:#A9C3FF;
+  --s2:#3FC596; --s2-soft:#123B31; --s2-ink:#7FE0BB;
+  --s3:#B79CFF; --s3-soft:#2A204E; --s3-ink:#D3C2FF;
+  --s4:#FBBF24; --s4-soft:#3B2C0A; --s4-ink:#FCD34D;
+  --shadow:0 1px 2px rgba(0,0,0,.25),0 8px 24px rgba(0,0,0,.2);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14.5px;line-height:1.58;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--f-head);margin:0;line-height:1.22}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+
+/* Header & Tabs */
+.topbar{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:30px;height:30px;border-radius:8px;flex:0 0 30px}
+.brand-title{font-family:var(--f-head);font-weight:700;font-size:15.5px;letter-spacing:-.01em}
+.brand-sub{font-size:11.5px;color:var(--muted)}
+.tabs{display:flex;gap:4px;background:var(--surface-2);padding:4px;border-radius:10px;border:1px solid var(--line);overflow-x:auto;max-width:100%}
+.tab-btn{border:0;background:transparent;color:var(--muted);font:600 12.8px/1 var(--f-body);padding:8px 13px;border-radius:7px;cursor:pointer;transition:.15s;white-space:nowrap}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(15,42,61,.12)}
+.top-actions{display:flex;align-items:center;gap:8px}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12.5px/1 var(--f-body);padding:8px 12px;border-radius:8px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.06)}
+
+/* Layout */
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 64px}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.eyebrow{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:4px}
+.page-head h1{font-size:clamp(24px,3vw,32px);font-weight:700;letter-spacing:-.02em}
+.page-head p{color:var(--muted);margin-top:6px;max-width:78ch}
+.stamps{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Badges & Pills */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.pill.gray{background:var(--gray-bg);color:var(--gray)}
+.pill.s1{background:var(--s1-soft);color:var(--s1-ink)}
+.pill.s2{background:var(--s2-soft);color:var(--s2-ink)}
+.pill.s3{background:var(--s3-soft);color:var(--s3-ink)}
+.pill.s4{background:var(--s4-soft);color:var(--s4-ink)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:currentColor}
+
+/* Cards & Grids */
+.grid{display:grid;gap:16px}
+.g-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow)}
+.card h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.kpi-val{font-family:var(--f-head);font-size:28px;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px}
+.kpi-label{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.sec{margin-top:26px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head h2{font-size:19px;font-weight:700}
+
+/* Filters */
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chip-btn{border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 12px/1 var(--f-body);padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme="dark"] .chip-btn.active{background:var(--accent);color:#091722;border-color:var(--accent)}
+
+/* Tables */
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.3px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;padding:11px 13px;border-bottom:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:color-mix(in srgb,var(--surface-2) 60%,transparent)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Editable Scorecard Inputs */
+.sc-input{width:100%;min-width:90px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--surface-2);color:var(--ink);font:500 13px var(--f-body)}
+.sc-input:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);border-color:var(--accent);background:var(--surface)}
+.sc-select{padding:5px 8px;border:1px solid var(--line);border-radius:999px;font:600 11.5px var(--f-body);cursor:pointer;background:var(--gray-bg);color:var(--gray)}
+.sc-select.on{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.sc-select.risk{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+.sc-select.off{background:var(--bad-bg);color:var(--bad);border-color:transparent}
+
+/* Accountability Chart */
+.org-top{max-width:740px;margin:0 auto;border:2px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.org-line-v{width:2px;height:22px;background:var(--line-strong);margin:0 auto}
+.org-branch{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:20px}
+.org-branch.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.org-branch::before{content:"";position:absolute;top:0;left:16.66%;right:16.66%;height:2px;background:var(--line-strong)}
+.org-branch.cols-4::before{left:12.5%;right:12.5%}
+.seat-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.seat-card::before{content:"";position:absolute;top:-20px;left:50%;width:2px;height:20px;background:var(--line-strong)}
+.seat-card.vacant{border-style:dashed;border-color:var(--line-strong)}
+.seat-card ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13px}
+
+/* Progress bar */
+.bar{height:8px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar > span{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .25s}
+
+/* Callout */
+.callout{background:var(--surface-2);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;font-size:13.2px;color:var(--ink)}
+.callout.warn{border-left-color:#D97706}
+
+/* Checklist */
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.3px}
+.check-item:last-child{border-bottom:0}
+.check-item input{margin-top:3px;accent-color:var(--accent);width:16px;height:16px;cursor:pointer;flex:0 0 16px}
+
+/* Phase steps */
+.step-num{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font:700 12px/1 var(--f-body);align-items:center;justify-content:center;margin-right:6px}
+
+/* Panel switching */
+.panel{display:none}
+.panel.active{display:block}
+
+/* Details */
+details summary{cursor:pointer;font-weight:600;font-size:12.8px;color:var(--accent);list-style:none}
+details summary::-webkit-details-marker{display:none}
+
+/* Footer */
+.foot{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted)}
+
+@media (max-width:1024px){
+  .org-branch.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .org-branch.cols-4::before,.org-branch.cols-4 .seat-card::before{display:none}
+  .org-branch.cols-4{padding-top:12px}
+}
+@media (max-width:960px){
+  .g-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g-3,.org-branch{grid-template-columns:1fr}
+  .org-branch::before,.seat-card::before{display:none}
+  .org-branch{padding-top:12px}
+}
+@media (max-width:560px){
+  .g-4,.g-2{grid-template-columns:1fr}
+  .topbar-in{padding:10px 14px}
+  .wrap{padding:16px 14px 48px}
+}
+@media print{
+  .topbar,.top-actions,.filters,.no-print{display:none!important}
+  .panel{display:block!important;page-break-after:always}
+  .card,.table-wrap{box-shadow:none;break-inside:avoid}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="-60 -60 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="-60" y="-60" width="120" height="120" rx="18" fill="#0F2A3D"/>
+        <g transform="scale(0.8)">
+          <path d="M43.2 -15.7 A46 46 0 1 1 15.7 -43.2" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+          <g transform="translate(-12.8,-37.2) scale(0.7)">
+            <path d="M0 80 V36 L32 66 L64 6 V80" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+            <circle cx="64" cy="6" r="11" fill="#1D9E75"/>
+          </g>
+        </g>
+      </svg>
+      <div>
+        <div class="brand-title">Mazarin Digital — Operating Hub</div>
+        <div class="brand-sub">Internal &amp; Client Blueprint: People &middot; Data &middot; Scorecard</div>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Menu dashboard">
+      <button class="tab-btn active" data-tab="overview" role="tab">Overview</button>
+      <button class="tab-btn" data-tab="people" role="tab">People</button>
+      <button class="tab-btn" data-tab="data" role="tab">Data</button>
+      <button class="tab-btn" data-tab="scorecard" role="tab">Scorecard</button>
+      <button class="tab-btn" data-tab="cascade" role="tab">Goal Cascade</button>
+      <button class="tab-btn" data-tab="impact" role="tab">Impact &amp; LTV</button>
+      <button class="tab-btn" data-tab="funnel" role="tab">Funnel &amp; Org</button>
+      <button class="tab-btn" data-tab="process" role="tab">Process (20/80)</button>
+      <button class="tab-btn" data-tab="collab" role="tab">Kolaborasi Voucher</button>
+      <button class="tab-btn" data-tab="l10" role="tab">L10 &amp; Issues</button>
+      <button class="tab-btn" data-tab="client" role="tab">Client Rollout</button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="btn" id="themeBtn" title="Ganti tema terang/gelap">Theme</button>
+      <button class="btn" onclick="window.print()" title="Cetak atau simpan PDF">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Internal Mazarin &amp; Blueprint Implementasi Klien</div>
+      <h1>People, Data &amp; Scorecard</h1>
+      <p>Satu tampilan terpadu untuk mengelola <strong>Accountability Chart</strong>, <strong>Data Integrity</strong> lintas klien, dan <strong>Weekly Scorecard</strong> Mazarin — sekaligus <strong>template siap pakai di tab Client Rollout</strong> untuk diimplementasikan langsung ke bisnis klien. Seluruh data berasal dari berkas terverifikasi; data yang belum terhubung ditulis <strong>TBD / Belum Terhubung</strong> (bukan 0).</p>
+    </div>
+    <div class="stamps">
+      <span class="pill gray">Sesi: 22 Des 2026</span>
+      <span class="pill warn">Data Snapshot: 3 Des 2026</span>
+      <span class="pill gray">Rock Cycle: 25 Nov – 24 Feb</span>
+    </div>
+  </div>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section id="panel-overview" class="panel active">
+    <div class="grid g-4">
+      <div class="card">
+        <div class="kpi-label">Klien Aktif Dipantau</div>
+        <div class="kpi-val">8</div>
+        <div class="small muted">1 Merah &middot; 7 Kuning (snapshot radar 3 Des)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Meta API Terhubung</div>
+        <div class="kpi-val">2 / 8</div>
+        <div class="small muted">Hanya BFK &amp; ELF yang terbaca di snapshot</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Kursi Terisi (People)</div>
+        <div class="kpi-val">1 / 3</div>
+        <div class="small muted">Owner pegang Seat 1; Seat 2 &amp; 3 rencana rekrut</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Scorecard KPI Terisi</div>
+        <div class="kpi-val" id="ov-sc-filled">2 / 12</div>
+        <div class="small muted" id="ov-sc-sub">Klik tab Scorecard untuk input angka aktual</div>
+      </div>
+    </div>
+
+    <div class="grid g-4 sec">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3>People</h3><span class="pill s1">Internal</span>
+        </div>
+        <p class="small muted" style="margin-bottom:12px">Struktur 3 kursi Mazarin, urutan <em>Delegate &amp; Elevate</em> agar Owner tidak jadi bottleneck, dan checklist kesiapan sebelum merekrut tim pertama.</p>
+        <button class="btn" data-jump="people">Buka People &rarr;</button>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3>Data</h3><span class="pill warn">Perlu Aksi</span>
+        </div>
+        <p class="small muted" style="margin-bottom:12px">Audit kelengkapan data 8 klien: baru <strong>2 klien (BFK, ELF)</strong> yang Meta API &amp; CRM-nya terhubung. Pencatatan alamat/kecamatan di CRM masih sangat rendah (0,4%–14,4%).</p>
+        <button class="btn" data-jump="data">Buka Data Matrix &rarr;</button>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3>Scorecard</h3><span class="pill s2">12 KPI</span>
+        </div>
+        <p class="small muted" style="margin-bottom:12px">12 angka mingguan Mazarin terpetakan ke Seat 1, 2, dan 3. Bisa diedit langsung, auto-save di browser, diberi status, dan diekspor ke JSON untuk arsip rapat.</p>
+        <button class="btn" data-jump="scorecard">Buka Scorecard &rarr;</button>
+      </div>
+      <div class="card" style="border-color:var(--accent)">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <h3>Client Rollout</h3><span class="pill ok">Template Klien</span>
+        </div>
+        <p class="small muted" style="margin-bottom:12px">Blueprint 4 minggu untuk memasang <strong>People, Data &amp; Scorecard</strong> di bisnis klien — lengkap dengan pemilih arketipe bisnis dan Scorecard klien yang siap diisi.</p>
+        <button class="btn primary" data-jump="client">Buka Client Rollout &rarr;</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2>90-Day Rocks Mazarin (25 Nov 2026 – 24 Feb 2027)</h2>
+        <span class="pill s1">Posisi Sekarang: Akhir Rock 2 (9–24 Des)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Rock</th><th>Rentang Waktu</th><th>Target Selesai (Terbukti di Data / Log)</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rock 1</strong><br><span class="small muted">Stabilisasi Klien Aktif</span></td>
+              <td class="mono small">25 Nov – 8 Des</td>
+              <td class="small">Elfatih: diagnosa follow-up &amp; buka filter Meta <span class="mono">.*</span>. Bento: Comment-to-DM aktif &amp; jadwal unggah Luna POS rutin. Asiyah: trigger harian Meta Ads aktif. NAAMA: evaluasi CPAS pasca-learning &amp; kunci HPP 5 SKU.</td>
+              <td><span class="pill warn"><span class="dot"></span>Perlu Review</span></td>
+            </tr>
+            <tr>
+              <td><strong>Rock 2</strong><br><span class="small muted">Multi-Instance &amp; 2 Otomasi P1</span></td>
+              <td class="mono small">9 – 24 Des</td>
+              <td class="small">Hubungkan 1 repo induk <span class="mono">mos-web</span> ke proyek Vercel terpisah per klien. Aktifkan rekonsiliasi Ads &harr; CRM &harr; POS (<span class="mono">reconcile_ads_pos.py</span>). Pasang pengingat kelengkapan data pra-rapat otomatis lewat WA Integrator.</td>
+              <td><span class="pill s1"><span class="dot"></span>Berjalan</span></td>
+            </tr>
+            <tr>
+              <td><strong>Rock 3</strong><br><span class="small muted">Adopsi L10 &amp; Akuisisi Level A</span></td>
+              <td class="mono small">Jan 2027</td>
+              <td class="small">Weekly L10 Meeting berjalan 3 minggu berturut-turut di minimal 2–3 klien (To-Do selesai &ge; 80%). Kemas 1–2 studi kasus berangka nyata. Jalankan konten akuisisi berbasis Offer Canvas 9 kotak.</td>
+              <td><span class="pill gray"><span class="dot"></span>Direncanakan</span></td>
+            </tr>
+            <tr>
+              <td><strong>Rock 4</strong><br><span class="small muted">Delegasi Seat 3 &amp; Review Kuartal</span></td>
+              <td class="mono small">Feb 2027</td>
+              <td class="small">Scorecard internal Mazarin terisi minimal 3 minggu berturut-turut (termasuk jam kerja harian Owner). Runbook harian Seat 3 siap dipakai tanpa bertanya ke Owner. Keputusan rekrut Seat 3 di evaluasi kuartalan.</td>
+              <td><span class="pill gray"><span class="dot"></span>Direncanakan</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout warn sec">
+      <strong>Aturan Tata Kelola Data (Wajib):</strong> Dokumen lintas klien ini <strong>khusus internal Mazarin</strong> (UU PDP). Saat mengirim laporan ke klien, pisahkan per klien, tanpa PII pelanggan (nama, nomor WA, alamat), tanpa harga downsell rahasia, dan tanpa kredensial/token.
+    </div>
+  </section>
+
+  <!-- ================= PEOPLE ================= -->
+  <section id="panel-people" class="panel">
+    <div class="sec-head">
+      <h2>Accountability Chart Internal Mazarin — 3 Core Seats</h2>
+      <span class="small muted">Sumber: <span class="mono">05_Peta-Peran-Mazarin_DRAF_20261123.md</span></span>
+    </div>
+
+    <div class="card org-top">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h3 style="font-size:18px">Owner / Managing Director</h3>
+        <span class="pill ok">Aktif Sekarang &middot; Single Operator</span>
+      </div>
+      <p class="small muted" style="margin-top:6px">Mazarin saat ini masih dijalankan oleh 1 orang (Owner) yang memegang ketiga kursi sekaligus. Tujuannya adalah membangun layanan "terima beres" bagi klien tanpa ketergantungan pada pengetahuan di kepala satu orang — sehingga pekerjaan berulang harus dibakukan jadi runbook &amp; otomasi sebelum rekrutmen pertama.</p>
+    </div>
+
+    <div class="org-line-v"></div>
+    <div class="org-branch">
+      <div class="seat-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill s1">Seat 1</span><span class="pill ok">Terisi (Owner)</span>
+        </div>
+        <h3>Visionary &amp; System Builder</h3>
+        <div>
+          <div class="kpi-label" style="margin-bottom:4px">Tanggung Jawab Utama</div>
+          <ul>
+            <li>Arah bisnis, positioning, dan keputusan besar</li>
+            <li>Pengembangan sistem, otomasi, dan penghubung data</li>
+            <li>Keputusan harga, kontrak, dan akuisisi klien baru</li>
+            <li>Persetujuan akhir rekrutmen dan alokasi anggaran</li>
+          </ul>
+        </div>
+        <div>
+          <div class="kpi-label" style="margin-bottom:4px">KPI Utama</div>
+          <p class="small muted">Jam kerja operasi harian Owner &middot; Klien aktif berbayar &middot; Prospek sesi audit baru &middot; Modul sistem baru yang dirilis</p>
+        </div>
+      </div>
+
+      <div class="seat-card vacant">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill s2">Seat 2</span><span class="pill gray">Rencana Rekrut</span>
+        </div>
+        <h3>Performance Owner (Integrator)</h3>
+        <div>
+          <div class="kpi-label" style="margin-bottom:4px">Tanggung Jawab Utama</div>
+          <ul>
+            <li>Memastikan angka Scorecard tiap klien bergerak ke target profit</li>
+            <li>Memantau Meta Ads harian &amp; menyiapkan usulan Kill/Hold/Scale</li>
+            <li>Memimpin Weekly L10 Meeting &amp; menagih 7-Day To-Do klien</li>
+            <li>Koordinasi dengan owner klien &amp; supervisi spesialis eksternal (KOL/Marketplace)</li>
+          </ul>
+        </div>
+        <div>
+          <div class="kpi-label" style="margin-bottom:4px">KPI Utama</div>
+          <p class="small muted">% klien On Track (Hijau) &middot; % L10 terlaksana &middot; % To-Do selesai &ge; 80% &middot; Masalah prioritas tertutup</p>
+        </div>
+      </div>
+
+      <div class="seat-card vacant">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="pill s3">Seat 3</span><span class="pill gray">Rencana (Prioritas Rekrut)</span>
+        </div>
+        <h3>Ecosystem Owner (Ops)</h3>
+        <div>
+          <div class="kpi-label" style="margin-bottom:4px">Tanggung Jawab Utama</div>
+          <ul>
+            <li>Cek sinkronisasi data harian &amp; mengingatkan kasir klien unggah laporan POS</li>
+            <li>Produksi konten batch &amp; penjadwalan IG / FB / Threads</li>
+            <li>Memantau trigger, webhook, dan galat sistem sebelum klien melihatnya</li>
+            <li>Merawat runbook operasional &amp; kerapian folder sumber kebenaran klien</li>
+          </ul>
+        </div>
+        <div>
+          <div class="kpi-label" style="margin-bottom:4px">KPI Utama</div>
+          <p class="small muted">Kelengkapan data 100% &middot; Konten terbit vs rencana &middot; Insiden galat terlihat klien = 0 &middot; % runbook lengkap</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g-2 sec">
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:10px">
+          <h3>Delegate &amp; Elevate Roadmap</h3>
+          <span class="small muted">Urutan tugas yang paling mudah dilepas dulu</span>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>Tugas / Alur Kerja</th><th>Kursi Tujuan</th><th>Tingkat</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">1</td><td>Menyiapkan agenda L10 Meeting, menarik Scorecard &amp; membuat rekap rapat</td><td><span class="pill s2">Seat 2</span></td><td><span class="pill ok">Mudah</span></td></tr>
+            <tr><td class="mono">2</td><td>Mengingatkan &amp; memeriksa kelengkapan data harian (ekspor POS, jadwal konten, trigger)</td><td><span class="pill s3">Seat 3</span></td><td><span class="pill ok">Mudah</span></td></tr>
+            <tr><td class="mono">3</td><td>Memverifikasi hasil aktivasi otomasi dari log eksekusi (bukan sekadar laporan lisan)</td><td><span class="pill s3">Seat 3</span></td><td><span class="pill ok">Mudah</span></td></tr>
+            <tr><td class="mono">4</td><td>Produksi konten batch &amp; penjadwalan ke antrean platform</td><td><span class="pill s3">Seat 3</span></td><td><span class="pill warn">Sedang</span></td></tr>
+            <tr><td class="mono">5</td><td>Pemantauan iklan harian &amp; draf eksperimen (persetujuan anggaran tetap di Owner/klien)</td><td><span class="pill s2">Seat 2</span></td><td><span class="pill warn">Sedang</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:10px">
+          <h3>Hiring Readiness Checklist (Seat 2 / 3)</h3>
+          <span class="pill gray" id="hire-progress">0 / 4 Siap</span>
+        </div>
+        <div id="hire-checklist"></div>
+        <div class="callout sec" style="margin-top:14px">
+          <strong>Celah Fungsi yang Belum Punya Kursi Tetap (Masih di Owner):</strong>
+          <ul style="margin:6px 0 0;padding-left:18px">
+            <li><strong>Sales &amp; Akuisisi Mazarin</strong> (mencari &amp; closing klien baru) — menunggu keputusan Owner</li>
+            <li><strong>Billing &amp; Finance</strong> (faktur, termin, arus kas agensi) — menunggu keputusan Owner</li>
+            <li><strong>Audit Kepemilikan Aset Klien</strong> (pastikan akun Google, Apps Script &amp; spreadsheet jelas pemiliknya untuk Bento, Asiyah, Elfatih)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card sec">
+      <h3 style="margin-bottom:10px">Risiko People &amp; Kontinuitas yang Harus Dijaga</h3>
+      <div class="grid g-3">
+        <div><strong>Single Point of Failure</strong><p class="small muted">Satu orang tidak boleh menjadi satu-satunya titik gagal. Seluruh SOP harian wajib tertulis di dokumen, runbook, dan backup yang bisa diakses tim.</p></div>
+        <div><strong>Kejelasan Aset Klien</strong><p class="small muted">Akun Google, script, dan database yang menjalankan operasional klien harus jelas atas nama siapa, dan klien harus tetap bisa mengekspor datanya.</p></div>
+        <div><strong>Batas Kapasitas (Capacity Ceiling)</strong><p class="small muted">Layanan "terima beres" menambah beban harian tiap klien baru. Batas ideal jumlah klien per Seat 2 dan Seat 3 belum diukur (<strong>TBD</strong>).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DATA ================= -->
+  <section id="panel-data" class="panel">
+    <div class="grid g-4">
+      <div class="card">
+        <div class="kpi-label">Klien Terhubung Meta API</div>
+        <div class="kpi-val">2 / 8</div>
+        <div class="small muted">6 klien belum punya <span class="mono">META_ACCOUNT / TOKEN</span> di <span class="mono">.env</span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Jeda Input Kasir / POS</div>
+        <div class="kpi-val">3–4 hari</div>
+        <div class="small muted">BFK terakhir 30 Nov &middot; ELF terakhir 29 Nov</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Rata-rata Cakupan Alamat CRM</div>
+        <div class="kpi-val">7,4%</div>
+        <div class="small muted">BFK 14,4% &middot; ELF 0,4% — sebaran kecamatan belum akurat</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Skor Titik Aman Operasional</div>
+        <div class="kpi-val">0–3 / 5</div>
+        <div class="small muted">Semua 8 klien masih di bawah ambang aman pada 3 Des</div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2>Matriks Kelengkapan Data &amp; Kesehatan Klien</h2>
+        <div class="filters">
+          <button class="chip-btn active" data-dfilter="all">Semua (8)</button>
+          <button class="chip-btn" data-dfilter="MERAH">Merah</button>
+          <button class="chip-btn" data-dfilter="KUNING">Kuning</button>
+          <button class="chip-btn" data-dfilter="connected">Terhubung Saja</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Klien</th>
+              <th>Status</th>
+              <th>Skor Aman</th>
+              <th>Meta API</th>
+              <th>CRM</th>
+              <th>POS Terakhir</th>
+              <th class="num">Spend 7hr</th>
+              <th class="num">CPL 7hr</th>
+              <th class="num">Belum Balas / FU</th>
+              <th class="num">IG/FB Besok</th>
+              <th class="num">Alamat CRM</th>
+              <th>Temuan Data</th>
+            </tr>
+          </thead>
+          <tbody id="data-tbody"></tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:8px">Sumber: snapshot tersemat dari <span class="mono">mos_orchestrator_radar.py</span>, <span class="mono">titik_aman.py</span>, dan <span class="mono">zonasi_wilayah.py</span> (<strong>3 Des 2026, 18:40 WIB</strong>). Jalankan <span class="mono">python peta_peran_snapshot.py</span> di <span class="mono">ads-engine</span> untuk tarik data terbaru secara baca-saja.</p>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2>Referensi Audit Portofolio Iklan (17–23 Nov 2026)</h2>
+        <span class="small muted">Sumber: <span class="mono">radar_portofolio_20261124.md</span> &middot; Total Spend 7 Hari: <strong>Rp2.425.809</strong></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Klien</th><th>Akun Iklan</th><th>Status</th><th class="num">Spend 7hr</th><th class="num">Hasil</th><th class="num">CPR / Catatan</th><th>Tindakan Terdekat</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Elfatih Farm</strong></td><td class="mono small">Elfatih Ads</td><td><span class="pill bad">Merah</span></td><td class="num">Rp888.729</td><td class="num">17 chat</td><td class="num">Rp52.278</td><td class="small">Perbaiki <em>Ad errors</em> &amp; evaluasi kampanye CPL tinggi (Paket Kambing Masak)</td></tr>
+            <tr><td><strong>naama.id</strong></td><td class="mono small">WL 319 D</td><td><span class="pill bad">Merah</span></td><td class="num">Rp257.075</td><td class="num">0 CPAS</td><td class="num">534 klik</td><td class="small">Cek pelacakan katalog CPAS Shopee &amp; verifikasi akun sebelum tambah budget</td></tr>
+            <tr><td><strong>Asiyah Baby Spa</strong></td><td class="mono small">WL 319 B</td><td><span class="pill bad">Merah (Limit)</span></td><td class="num">Rp369.412</td><td class="num">47 chat</td><td class="num">Rp7.860</td><td class="small">Naikkan/reset batas spending akun agar iklan pemenang tidak berhenti mendadak</td></tr>
+            <tr><td><strong>Depo Bina Usaha</strong></td><td class="mono small">WL 319 C</td><td><span class="pill bad">Merah (Limit)</span></td><td class="num">Rp576.324</td><td class="num">30 chat</td><td class="num">Rp19.211</td><td class="small">Naikkan limit spending akun &amp; ganti pesan awal CTWA ke sapaan lokal</td></tr>
+            <tr><td><strong>Bidan Motret</strong></td><td class="mono small">WL 319 A</td><td><span class="pill warn">Kuning</span></td><td class="num">Rp1</td><td class="num">0 chat</td><td class="num">BidCap macet</td><td class="small">Uji longgarkan BidCap Rp15.000 atau uji Highest Volume budget terkontrol</td></tr>
+            <tr><td><strong>Bento for Kids</strong></td><td class="mono small">WL 319</td><td><span class="pill ok">Hijau</span></td><td class="num">Rp334.268</td><td class="num">26 chat</td><td class="num">Rp12.856</td><td class="small">Cek kapasitas produksi &amp; rasio closing CRM sebelum scaling +15–25%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCORECARD ================= -->
+  <section id="panel-scorecard" class="panel">
+    <div class="grid g-4">
+      <div class="card">
+        <div class="kpi-label">KPI On Track</div>
+        <div class="kpi-val" style="color:var(--ok)" id="sc-on">0</div>
+        <div class="bar"><span id="sc-on-bar" style="width:0%;background:var(--ok)"></span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">At Risk</div>
+        <div class="kpi-val" style="color:var(--warn)" id="sc-risk">0</div>
+        <div class="bar"><span id="sc-risk-bar" style="width:0%;background:#D97706"></span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Off Track</div>
+        <div class="kpi-val" style="color:var(--bad)" id="sc-off">0</div>
+        <div class="bar"><span id="sc-off-bar" style="width:0%;background:#DC2626"></span></div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Belum Diisi / TBD</div>
+        <div class="kpi-val" style="color:var(--gray)" id="sc-tbd">10</div>
+        <div class="small muted">Perubahan otomatis tersimpan di browser</div>
+      </div>
+    </div>
+
+    <div class="grid g-2" style="margin-top:14px">
+      <div class="callout" style="border-left-color:var(--s1)">
+        <strong>Leading Indicator (<span id="sc-lead-cnt">0</span> KPI):</strong> Angka aktivitas &amp; pendorong yang <strong>bisa dikendalikan tim setiap hari/minggu</strong> (mis. jam ops, sesi audit, L10 terlaksana, kelengkapan data, stok konten, SLA balas CS).
+      </div>
+      <div class="callout" style="border-left-color:var(--s3)">
+        <strong>Lagging Indicator (<span id="sc-lag-cnt">0</span> KPI):</strong> Hasil akhir yang <strong>baru terlihat setelah proses berjalan</strong> (mis. omzet, jumlah closing, % klien hijau, klien aktif berbayar, insiden error).
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <div class="filters">
+          <button class="chip-btn active" data-sfilter="all">Semua Kursi (16)</button>
+          <button class="chip-btn" data-sfilter="Seat 1">Seat 1 &middot; Visionary</button>
+          <button class="chip-btn" data-sfilter="Seat 2">Seat 2 &middot; Performance</button>
+          <button class="chip-btn" data-sfilter="Seat 3">Seat 3 &middot; Ecosystem</button>
+          <button class="chip-btn" data-tfilter="all">Leading + Lagging</button>
+          <button class="chip-btn" data-tfilter="Leading">Leading Saja</button>
+          <button class="chip-btn" data-tfilter="Lagging">Lagging Saja</button>
+        </div>
+        <div class="top-actions no-print">
+          <button class="btn primary" id="exportScBtn">Export JSON</button>
+          <button class="btn" id="resetScBtn">Reset Default</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kursi</th>
+              <th>Tipe</th>
+              <th>KPI Mingguan (Dapat Diukur)</th>
+              <th>Arah</th>
+              <th>Target</th>
+              <th>Aktual</th>
+              <th>Status</th>
+              <th>Sumber Data</th>
+              <th>Catatan / Isu</th>
+            </tr>
+          </thead>
+          <tbody id="sc-tbody"></tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:8px">Cara pakai: klik langsung kolom <strong>Target</strong>, <strong>Aktual</strong>, <strong>Status</strong>, dan <strong>Catatan</strong> saat Weekly L10 Meeting. Sumber template: <span class="mono">04_Kartu-Skor-Mazarin_DRAF_20261124.md</span>.</p>
+    </div>
+
+    <div class="callout sec">
+      <strong>Aturan Kejujuran Data:</strong> Angka yang belum punya sumber verifikasi minggu ini wajib ditulis <strong>TBD / belum terisi</strong>, bukan <span class="mono">0</span>. KPI finansial Mazarin (MRR, Gross Margin, Arus Kas) bisa ditambahkan di Seat 1 setelah Owner memutuskan mana yang ingin dipantau mingguan.
+    </div>
+  </section>
+
+  <!-- ================= GOAL CASCADE ================= -->
+  <section id="panel-cascade" class="panel">
+    <div class="callout" style="margin-bottom:18px">
+      <strong>Alur Penurunan Target (Goal Cascade):</strong> Setiap bisnis menetapkan <strong>Target Besar 3 Bulanan (90-Day Goal)</strong> &rarr; diturunkan ke <strong>Target per Divisi</strong> &rarr; diturunkan ke <strong>Target per Orang (PIC)</strong> &rarr; lalu dikunci menjadi <strong>Checklist Harian Individu &amp; Divisi</strong> agar eksekusi harian benar-benar menggerakkan angka besar.
+    </div>
+
+    <div class="grid g-4" style="margin-bottom:20px">
+      <div class="card" style="border-top:3px solid var(--navy)">
+        <div class="kpi-label">1. Target 3 Bulanan</div>
+        <div style="font-weight:700;font-size:15px;margin:4px 0">90-Day Goal Bisnis</div>
+        <div class="small muted">Satu tujuan besar terukur per kuartal (omzet, profit, atau kesiapan sistem).</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--s1)">
+        <div class="kpi-label">2. Target Divisi</div>
+        <div style="font-weight:700;font-size:15px;margin:4px 0">Kontribusi Tiap Divisi</div>
+        <div class="small muted">Pecah target besar ke tiap fungsi (Leadership, Performance, Ecosystem, CS, Finance).</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--s2)">
+        <div class="kpi-label">3. Target Individu</div>
+        <div style="font-weight:700;font-size:15px;margin:4px 0">KPI Mingguan per Orang</div>
+        <div class="small muted">Satu orang bertanggung jawab jelas atas angka &amp; hasil konkret tiap minggu.</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--s3)">
+        <div class="kpi-label">4. Checklist Harian</div>
+        <div style="font-weight:700;font-size:15px;margin:4px 0">Eksekusi Tiap Hari</div>
+        <div class="small muted">Aktivitas wajib Senin–Minggu agar target mingguan &amp; 3 bulanan tidak meleset.</div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div class="filters" id="gcScopeBtns">
+        <button class="chip-btn active" data-gcscope="mazarin">Mazarin Digital (Internal)</button>
+        <button class="chip-btn" data-gcscope="klien">Template Klien (Dapat Diedit)</button>
+      </div>
+      <div class="top-actions no-print">
+        <button class="btn primary" id="exportGcBtn">Export JSON</button>
+        <button class="btn" id="resetGcBtn">Reset Default</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="grid g-2">
+        <div>
+          <div class="kpi-label" style="margin-bottom:6px">Nama Bisnis</div>
+          <input class="sc-input" id="gcBizName" value="Mazarin Digital (Internal)">
+        </div>
+        <div>
+          <div class="kpi-label" style="margin-bottom:6px">Target Besar 3 Bulanan (90-Day Goal)</div>
+          <input class="sc-input" id="gcMainGoal" value="Stabilisasi klien aktif, otomasi P1 & kesiapan delegasi Seat 3">
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:22px">
+      <table>
+        <thead>
+          <tr>
+            <th>Divisi</th>
+            <th>Target Divisi (90 Hari)</th>
+            <th>Individu (PIC)</th>
+            <th>Target Individu / Minggu</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="gc-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <h2>Checklist Harian Tiap Divisi &amp; Individu</h2>
+        <p class="small muted">Centang progres harian (Sen–Min). Persentase selesai terhitung otomatis &amp; tersimpan di browser.</p>
+      </div>
+      <span class="pill ok" id="gc-daily-pct">0% Selesai Minggu Ini</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Divisi</th>
+            <th>Individu (PIC)</th>
+            <th>Aktivitas Wajib Harian</th>
+            <th class="num">Sen</th><th class="num">Sel</th><th class="num">Rab</th><th class="num">Kam</th><th class="num">Jum</th><th class="num">Sab</th><th class="num">Min</th>
+            <th class="num">%</th>
+          </tr>
+        </thead>
+        <tbody id="dc-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= MARKETING IMPACT & LTV ================= -->
+  <section id="panel-impact" class="panel">
+    <div class="callout" style="margin-bottom:18px">
+      <strong>Prinsip Perhitungan Dampak Marketing:</strong> Marketing tidak hanya dinilai dari <em>leads baru</em>, tetapi dari <strong>3 jalur dampak nyata</strong>: (1) <strong>New Leads &amp; New Sales</strong>, (2) <strong>Repeat Order &amp; LTV Existing Customer</strong>, dan (3) <strong>Dampak ke Existing Customer &amp; Mitra</strong> (referral, reaktivasi, order mitra, hingga efek samping kapasitas/komplain). Kosongkan input jika data belum tersedia (<strong>bukan 0</strong>).
+    </div>
+
+    <div class="sec-head">
+      <div class="filters" id="impScopeBtns">
+        <button class="chip-btn active" data-impscope="mazarin">Mazarin Digital (Internal)</button>
+        <button class="chip-btn" data-impscope="klien">Template Klien (Contoh Hitung)</button>
+      </div>
+      <div class="top-actions no-print">
+        <button class="btn primary" id="exportImpBtn">Export JSON</button>
+        <button class="btn" id="resetImpBtn">Reset</button>
+      </div>
+    </div>
+
+    <!-- Live KPI Output Cards -->
+    <div class="grid g-4" style="margin-bottom:18px">
+      <div class="card">
+        <div class="kpi-label">CPL (Biaya / Lead Baru)</div>
+        <div class="kpi-val" id="imp-cpl">TBD</div>
+        <div class="small muted">Leading &middot; Spend &divide; Leads Baru</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">CAC (Biaya / Buyer Baru)</div>
+        <div class="kpi-val" id="imp-cac">TBD</div>
+        <div class="small muted">Lagging &middot; Spend &divide; Customer Baru</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">LTV Estimasi (Gross)</div>
+        <div class="kpi-val" id="imp-ltv">TBD</div>
+        <div class="small muted" id="imp-ltv-ratio">LTV : CAC = TBD (target &ge; 3x)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Total ROAS (Blended)</div>
+        <div class="kpi-val" id="imp-roas">TBD</div>
+        <div class="small muted" id="imp-rev-mix">New + Repeat + Mitra</div>
+      </div>
+    </div>
+
+    <div class="grid g-2">
+      <!-- Left: Inputs -->
+      <div class="card">
+        <h3 style="margin-bottom:10px">1. Input Data Aktual (Periode Mingguan / Bulanan)</h3>
+        <table>
+          <thead><tr><th>Metrik Input</th><th>Tipe</th><th class="num">Nilai</th></tr></thead>
+          <tbody id="imp-inputs-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Right: Calculated Results -->
+      <div class="card">
+        <h3 style="margin-bottom:10px">2. Hasil Hitung Otomatis (Marketing &rarr; Sales &amp; LTV)</h3>
+        <table>
+          <thead><tr><th>Metrik Turunan</th><th>Tipe</th><th class="num">Hasil</th></tr></thead>
+          <tbody id="imp-results-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Section 3: Secondary Impact on Existing Customers & Partners -->
+    <div class="sec">
+      <div class="sec-head">
+        <h2>3. Dampak Lain ke Existing Customer &amp; Mitra (Partner / Reseller / Affiliate)</h2>
+        <span class="small muted">Catat efek positif maupun risiko efek samping yang muncul akibat aktivitas marketing</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pihak Terdampak</th>
+              <th>Jenis Dampak</th>
+              <th>Tipe</th>
+              <th>Apa yang Diukur / Dipantau</th>
+              <th>Risiko / Catatan Tindakan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Existing Customer</strong></td>
+              <td><span class="pill ok">Repeat Order &amp; Reaktivasi</span></td>
+              <td><span class="pill s3">Lagging</span></td>
+              <td class="small">Jumlah customer lama yang beli ulang setelah melihat konten organik/iklan retargeting atau menerima follow-up D20+.</td>
+              <td class="small muted">Pastikan penawaran tidak merusak harga lama; beri apresiasi/jalur prioritas agar loyalitas naik.</td>
+            </tr>
+            <tr>
+              <td><strong>Existing Customer</strong></td>
+              <td><span class="pill s1">Referral / Word of Mouth</span></td>
+              <td><span class="pill s1">Leading</span></td>
+              <td class="small">Jumlah leads/closing baru dari rekomendasi pelanggan lama (kode sumber referral di CRM).</td>
+              <td class="small muted">Minta testimoni/ulasan asli secara sopan; jangan memakai testimoni rekayasa.</td>
+            </tr>
+            <tr>
+              <td><strong>Existing Customer</strong></td>
+              <td><span class="pill warn">Efek Kapasitas / SLA</span></td>
+              <td><span class="pill s3">Lagging</span></td>
+              <td class="small">Kenaikan komplain, keterlambatan balasan CS (&gt;5 menit), atau slot penuh saat volume iklan dinaikkan.</td>
+              <td class="small muted">Wajib kunci <em>daily capacity limit</em> sebelum scaling iklan agar pengalaman pelanggan lama tidak turun.</td>
+            </tr>
+            <tr>
+              <td><strong>Mitra / Reseller / Affiliate</strong></td>
+              <td><span class="pill ok">Permintaan &amp; Order Mitra</span></td>
+              <td><span class="pill s3">Lagging</span></td>
+              <td class="small">Jumlah leads yang diteruskan ke mitra atau kenaikan omzet belanja mitra karena brand makin dikenal.</td>
+              <td class="small muted">Siapkan kit konten &amp; aturan harga jual yang jelas agar iklan pusat membantu mitra, bukan mematikan margin mitra.</td>
+            </tr>
+            <tr>
+              <td><strong>Mitra / Reseller / Affiliate</strong></td>
+              <td><span class="pill warn">Risiko Kanibalisasi / Konflik Harga</span></td>
+              <td><span class="pill s3">Lagging</span></td>
+              <td class="small">Selisih harga promo pusat vs harga mitra; keluhan mitra jika promo langsung mengambil pelanggan binaan mitra.</td>
+              <td class="small muted">Pisahkan kode promo/jalur produk atau arahkan leads area tertentu ke mitra aktif terdekat.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FUNNEL & ORG CHECKLIST ================= -->
+  <section id="panel-funnel" class="panel">
+    <div class="callout" style="margin-bottom:18px">
+      <strong>Peta Lengkap 9 Fungsi (TOFU – MOFU – BOFU):</strong> Memetakan secara jelas siapa mengerjakan apa dari hulu ke hilir — mulai dari <strong>Campaign &amp; Promo</strong>, <strong>Lead Magnet &amp; Produk Digital</strong>, <strong>Content</strong>, <strong>Ads Testing</strong>, <strong>Ads Scaling</strong>, <strong>Activation / Giveaway / Mitra</strong>, <strong>Organic &amp; Community</strong>, <strong>Sales / CS &amp; Retention</strong>, hingga <strong>Tracking, Data &amp; Finance/POS</strong>.
+    </div>
+
+    <div class="grid g-3" style="margin-bottom:18px">
+      <div class="card" style="border-top:3px solid var(--s1)">
+        <div class="kpi-label">TOFU &middot; Tahu</div>
+        <div style="font-weight:700;font-size:15px;margin:4px 0">Tarik Perhatian &amp; Kesadaran</div>
+        <div class="small muted">Reach, View, CTR, klik profil, peserta kolaborasi/giveaway. Dipegang: Content, Ads Testing, Activation, Organic.</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--s2)">
+        <div class="kpi-label">MOFU &middot; Mau</div>
+        <div style="font-weight:700;font-size:15px;margin:4px 0">Bangun Percaya &amp; Tangkap Leads</div>
+        <div class="small muted">Leads/DM/WA masuk, download lead magnet, CPL, HQL. Dipegang: Lead Magnet, Content, Ads Testing/Scaling, Organic, CS.</div>
+      </div>
+      <div class="card" style="border-top:3px solid var(--s3)">
+        <div class="kpi-label">BOFU &middot; Beli (+ Repeat &amp; LTV)</div>
+        <div style="font-weight:700;font-size:15px;margin:4px 0">Closing, Repeat Order &amp; Mitra</div>
+        <div class="small muted">Omzet lunas, CAC, ROAS, Repeat Rate, LTV:CAC. Dipegang: Ads Scaling, CS/Retention, Finance/POS, Tracking.</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-bottom:18px;border-left-color:var(--s2)">
+      <strong>Aturan Wajib Utas Pemancing (Interaksi / Giveaway / Promo):</strong> Setiap thread yang memancing interaksi, giveaway, atau promo <strong>wajib menyertakan selipan utas penjelas value lengkap produk/layanan</strong> (seperti pola penawaran lengkap di Self Photo). Tujuannya agar orang yang masuk lewat utas pemancing tetap mengenal value inti dan punya jalur menjadi <strong>pembeli reguler</strong> tanpa harus ikut promo atau giveaway.
+    </div>
+
+    <div class="card" style="margin-bottom:18px">
+      <div class="kpi-label" style="margin-bottom:8px">Alur Serah Terima (End-to-End Handoff)</div>
+      <p class="small" style="line-height:1.7">
+        <strong>1. Campaign &amp; Promo Strategist</strong> (tetapkan target, offer, HPP) &rarr;
+        <strong>2. Lead Magnet &amp; Produk Digital</strong> (umpan pintu kecil) &rarr;
+        <strong>3. Content</strong> + <strong>4. Ads Testing</strong> (uji murah) + <strong>5. Activation / Giveaway / Mitra</strong> + <strong>6. Organic &amp; Community</strong> &rarr;
+        <strong>7. Ads Scaling</strong> (perbesar pemenang + jaga kapasitas) &rarr;
+        <strong>8. Sales &amp; CS / Retention</strong> (closing, FU D0–D7, Repeat D20+, Referral) &rarr;
+        <strong>9. Tracking, Data &amp; Finance/POS</strong> (validasi omzet riil, CPL, CAC, LTV, atribusi).
+      </p>
+    </div>
+
+    <div class="sec-head">
+      <div class="filters" id="fnFilterBtns">
+        <button class="chip-btn active" data-fnf="all">Semua Fungsi (9)</button>
+        <button class="chip-btn" data-fnf="TOFU">Fokus TOFU</button>
+        <button class="chip-btn" data-fnf="MOFU">Fokus MOFU</button>
+        <button class="chip-btn" data-fnf="BOFU">Fokus BOFU</button>
+        <button class="chip-btn" data-fnf="Lintas">Lintas Funnel</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Divisi / Sub-Divisi</th>
+            <th>Level Funnel</th>
+            <th>Peran / Staff (PIC)</th>
+            <th>Leading Indicator (Penggerak)</th>
+            <th>Lagging Indicator (Hasil)</th>
+            <th>Checklist Harian</th>
+            <th>Checklist Mingguan</th>
+            <th>Handoff Ke</th>
+          </tr>
+        </thead>
+        <tbody id="fn-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2>Playbook Pola Thread Penghasil Leads Kemitraan (Acuan Bento For Kids)</h2>
+        <span class="small muted">4 pola terverifikasi untuk menarik calon reseller/agen tanpa mengandalkan 1 jenis konten</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Pola Thread</th>
+              <th>Struktur Hook &amp; Selipan Value</th>
+              <th>Peran Funnel &amp; Bukti</th>
+              <th>Pagar Wajib</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>1</strong></td>
+              <td><strong>Polling Kota + Gimik Interaksi</strong></td>
+              <td class="small">Polling angka (1/2/3/4) atau sebut kota/kecamatan, lalu selipkan utas value lengkap (Non MSG/Pengawet/UPF, Halal &amp; BPOM) + ajakan <code>AGEN</code> / <code>MAU PAKET</code>.</td>
+              <td class="small"><span class="pill s1">TOFU &rarr; MOFU</span><br>Terbukti 6–78 balasan di Threads BFK.</td>
+              <td class="small muted">Wajib selipan value lengkap agar pembaca non-promo tetap berpotensi beli reguler.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>2</strong></td>
+              <td><strong>Edukasi Bisnis + Umpan E-Book</strong></td>
+              <td class="small">Rumus nyata pemilik toko (target jual/hari, liter freezer, pilih maklon/reseller, hitung upah owner) &rarr; Reply: klaim gratis Buku 1 dari 12 E-Book via WA berkode (<code>THR-BFK-EBOOK</code>).</td>
+              <td class="small"><span class="pill s2">MOFU</span><br>Menyaring calon mitra serius lewat lead magnet.</td>
+              <td class="small muted">Tag kode sumber umpan masuk CRM &amp; ukur % yg lanjut ke BOFU.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>3</strong></td>
+              <td><strong>Curhat Jujur Owner (Cerita Dapur)</strong></td>
+              <td class="small">2–4 kalimat sudut pandang owner (stok vs freezer, jaga Non-MSG, alasan 1 kecamatan 1 reseller anti perang harga, kirim cold-chain) + pertanyaan ringan.</td>
+              <td class="small"><span class="pill s1">TOFU &rarr; MOFU</span><br>Bangun trust sesama UMKM/IRT (<code>THR-BFK-OWNER</code>).</td>
+              <td class="small muted">Balas komentar <em>Value-First</em> tanpa link dulu; kirim WA berkode jika diminta.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>4</strong></td>
+              <td><strong>Penawaran Kemitraan + Pintu Masuk Ringan</strong></td>
+              <td class="small">Hook modal/tanpa freezer &rarr; solusi kirim (Cargo untuk Kremesan / Paxel untuk Frozen) &rarr; skema bertingkat (50 pack Kremesan / Reseller 50 pack / Agen 300 pack) &rarr; cek slot wilayah.</td>
+              <td class="small"><span class="pill s3">BOFU</span><br>Konversi langsung ke WA berkode (<code>THR-BFK-MITRA</code>).</td>
+              <td class="small muted">Dilarang buka harga downsell ritel di publik &amp; jangan janji wilayah kosong sebelum dicek admin.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2>Audit Lintas Klien: Thread Interaksi / Leads Tertinggi &amp; Status Klik Link</h2>
+        <span class="pill warn">Data Klik Link Per Thread: Belum Terukur</span>
+      </div>
+      <div class="callout warn" style="margin-bottom:12px">
+        <strong>Kejujuran Data:</strong> Angka <em>klik link per thread</em> belum tersedia di seluruh klien karena <code>performance_log.py</code> hanya punya kolom <code>views, likes, replies, reposts, dms, leads</code> (CSV Bento masih kosong), API Repliz di laporan baru menarik jadwal &amp; komentar, dan parameter klik (<code>?src=thr_*</code> Elfatih / <code>THR-GA-*</code> Arutara) baru dipasang 18–22 Des. Di bawah ini adalah data tertinggi yang <strong>terbukti tercatat di arsip</strong>.
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Klien</th><th>Thread / Format Tertinggi</th><th>Bukti Tercatat</th><th>Pola Utama</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Bento for Kids</strong></td><td class="small">5 Des 08.01 (78 balasan) &middot; 7 Des (21) &middot; 6 Des (14) &middot; 4 Des (10) &middot; 3 Des (6)</td><td class="small">129 balasan dari 5 utas (94,9% total interaksi); utas 5 Des 11.00 memicu komentar <code>AGEN</code> &amp; chat WA</td><td class="small">Panggilan kota + polling <code>A/B/C</code> atau <code>1–4</code> + pengandaian tester di jam 08.00 WIB; CTA 1 kata <code>AGEN</code></td></tr>
+            <tr><td><strong>Elfatih Farm</strong></td><td class="small">Utas pasca-USG &amp; Nasi Kotak + 35 utas E-Book &amp; 70 utas Quiz (<code>?src=thr_*</code>)</td><td class="small">Komentar keberatan dana &amp; tanya prasmanan (7–8 Des); 70 utas terjadwal 19–25 Des</td><td class="small">Panggilan 5 kecamatan + Lead Magnet E-Book/Quiz; post utama bebas link, link <code>?src=</code> di Balasan #1</td></tr>
+            <tr><td><strong>Arutara / Self Photo</strong></td><td class="small">Giveaway Voucher Self Photo (diperluas ke 10 slot/hari pada 22 Des)</td><td class="small">Terbukti menarik leads WA sehingga di-scale ke 4 segmen halal (<code>THR-GA-*</code>)</td><td class="small">Post utama panggil micro-niche + <code>GIVEAWAY</code> &rarr; Balasan #1 Value Lengkap Studio &rarr; Balasan #2 Link Maps + WA berkode</td></tr>
+            <tr><td><strong>Asiyah Baby Spa</strong></td><td class="small">Topik Hiperlaktasi / ASI deras (<code>THR-ASY-BOOKING</code>)</td><td class="small">Konten Threads hiperlaktasi memicu testimoni asli &amp; komentar</td><td class="small">Masalah menyusui spesifik + edukasi lembut + CTA <code>BOOKING</code> ke WA berkode di Balasan #1</td></tr>
+            <tr><td><strong>Mazarin &amp; Klien Lain</strong></td><td class="small">MAZARIN 1 draf (<code>KANVAS</code>); DBU, BM, GN, IIBF, NAAMA</td><td class="small">Belum terukur / 0 data</td><td class="small">Wajib tambahkan tracking <code>?src=</code> &amp; kolom klik link di rekap mingguan</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROCESS (20/80) & GWC ================= -->
+  <section id="panel-process" class="panel">
+    <div class="callout" style="margin-bottom:18px">
+      <strong>Prinsip Process di EOS / <em>Traction</em> (20/80 + FBA) — Otomasi vs Manual:</strong> Sistem AI &amp; skrip Mazarin mengerjakan hal berulang (*tarik data, validasi pagar, penjadwalan draf, pengingat*), sedangkan <strong>keputusan bisnis, kualitas rasa/konteks lokal, izin budget, &amp; percakapan sensitif WAJIB tetap manual (Human-in-the-Loop)</strong>.
+    </div>
+
+    <!-- VISUAL DIAGRAM VIEWER PER PROCESS -->
+    <div class="card" id="proc-diagram-card" style="margin-bottom:20px">
+      <div class="sec-head" style="margin-bottom:10px">
+        <div>
+          <h3>Diagram Visual Cara Kerja Process (Otomasi &harr; Manual &rarr; Bukti)</h3>
+          <p class="small muted">Klik salah satu proses di bawah untuk melihat gambar alur kerjanya lengkap dengan pembagian tool otomasi vs tugas manual.</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px">
+          <span class="pill s1">Biru = Otomasi / Tool</span>
+          <span class="pill s4">Kuning = Wajib Manual</span>
+          <span class="pill s3">Ungu = Pengawas / Gate</span>
+          <span class="pill s2">Hijau = Output / Bukti</span>
+        </div>
+      </div>
+      <div class="filters" id="procDiagBtns" style="margin-bottom:14px"></div>
+      <div style="overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:12px" id="proc-svg-wrap"></div>
+      <div class="grid g-3" style="margin-top:14px" id="proc-detail-boxes"></div>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <h2>9 Core Processes per Staff — Dikategorikan per Divisi</h2>
+        <p class="small muted">Setiap staff memegang 1 Core Process (20/80) lengkap dengan tool otomasi, tugas wajib manual, pengawas, dan bukti auditnya.</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <a class="btn" href="PANDUAN-SOP-GAMBAR-SALAH-VS-BENAR.html" target="_blank">Buka Contoh Gambar Asli (Salah vs Benar) &rarr;</a>
+        <span class="pill ok" id="fba-badge">0 / 9 FBA Aktif</span>
+      </div>
+    </div>
+
+    <div class="filters" id="procCatBtns" style="margin-bottom:14px">
+      <button class="chip-btn active" data-pcat="all">Semua Kategori (9)</button>
+      <button class="chip-btn" data-pcat="Leadership &amp; Strategy">Leadership &amp; Strategy</button>
+      <button class="chip-btn" data-pcat="Growth, Content &amp; Organic">Growth, Content &amp; Organic</button>
+      <button class="chip-btn" data-pcat="Performance Ads">Performance Ads</button>
+      <button class="chip-btn" data-pcat="Sales, CS &amp; Retention">Sales, CS &amp; Retention</button>
+      <button class="chip-btn" data-pcat="Tracking &amp; Finance">Tracking &amp; Finance</button>
+    </div>
+
+    <div class="grid g-2" id="core-process-grid"></div>
+
+    <div class="sec">
+      <div class="sec-head">
+        <div>
+          <h2>Cek People &amp; GWC per Kursi (Right Person, Right Seat)</h2>
+          <p class="small muted">Saat Scorecard merah padahal proses sudah jelas, cek apakah pemegang kursi memenuhi <strong>Get it</strong> (paham), <strong>Want it</strong> (mau), dan <strong>Capacity</strong> (cukup waktu &amp; skill).</p>
+        </div>
+        <button class="btn" id="resetProcBtn">Reset Process &amp; GWC</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Kursi / Fungsi</th>
+              <th>Pemegang (PIC)</th>
+              <th>Right Person (Core Values)</th>
+              <th>Get it (Paham)</th>
+              <th>Want it (Mau)</th>
+              <th>Capacity (Mampu)</th>
+              <th>Catatan Tindakan</th>
+            </tr>
+          </thead>
+          <tbody id="gwc-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KOLABORASI VOUCHER TERKONTROL ================= -->
+  <section id="panel-collab" class="panel">
+    <div class="callout" style="margin-bottom:18px">
+      <strong>Prinsip Kolaborasi Terkontrol (Cross-Business Voucher di Web Katalog):</strong> Bisnis saling bertukar traffic bernilai tinggi lewat <strong>slot voucher partner di web katalog / halaman quiz / halaman terima kasih</strong>. <strong>Tanpa pernah menukar atau membocorkan database/nomor HP pelanggan antar-klien (patuh UU PDP)</strong>, dan kedua Owner memegang kendali penuh (ON/OFF, kuota, masa berlaku, syarat, serta pelacakan omzet lunas).
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="sec-head" style="margin-bottom:10px">
+        <div>
+          <h3>Gambar Alur Kolaborasi Voucher Web Katalog &amp; Tracking End-to-End</h3>
+          <p class="small muted">Contoh: Pelanggan selesai cek katalog/quiz di Bisnis A &rarr; melihat voucher partner Bisnis B &rarr; klik link berparameter &rarr; masuk WA &amp; Kasir Bisnis B dengan atribusi penuh.</p>
+        </div>
+        <span class="pill ok">Patuh UU PDP (Zero PII Transfer)</span>
+      </div>
+      <div style="overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);padding:12px" id="collab-svg-wrap"></div>
+    </div>
+
+    <div class="grid g-2" style="margin-bottom:20px">
+      <div class="card">
+        <h3 style="margin-bottom:10px">5 Mekanisme Kontrol Agar Kolaborasi Aman</h3>
+        <ol style="margin:0;padding-left:18px;font-size:13.3px;display:grid;gap:6px">
+          <li><strong>Kill-Switch ON/OFF &amp; Kuota Maksimal:</strong> Tiap slot voucher di web katalog dikontrol status aktifnya (`ON/OFF`), tanggal kadaluarsa, dan batas kuota klaim/minggu. Begitu kapasitas partner penuh, cukup matikan 1 baris status.</li>
+          <li><strong>1 Pasangan = 1 Kode Unik + UTM `?src=`:</strong> Format baku link: <code>?src=collab_&lt;pengirim&gt;_&lt;penerima&gt;&amp;v=&lt;KODE&gt;</code> dan teks awal WA otomatis berkode <code>[Kode: COL-&lt;A&gt;-&lt;B&gt;]</code>.</li>
+          <li><strong>Syarat Penukaran Anti-Bocor Margin:</strong> Voucher wajib mencantumkan minimal transaksi, jadwal berlaku (mis. Senin–Kamis), dan tidak bisa digabung dengan promo lain/downsell.</li>
+          <li><strong>Isolasi Data Mutlak (UU PDP):</strong> Bisnis A <strong>tidak boleh</strong> mengirim nomor HP atau data pelanggan ke Bisnis B. Pelanggan sendiri yang memilih klik &amp; mengirim pesan ke Bisnis B.</li>
+          <li><strong>Model Nilai Tukar Jelas:</strong> Pilih salah satu per kontrak: <em>(a) Barter traffic/voucher seimbang</em>, <em>(b) Fee per order lunas</em> (dihitung dari kasir Bisnis B), atau <em>(c) Paket bundling resmi</em>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">Pembagian Otomasi vs Wajib Manual di Kolaborasi</h3>
+        <table>
+          <thead><tr><th>Bagian Kerja</th><th>Otomasi / Tool</th><th>Wajib Manual (Human)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Slot Web Katalog</strong></td><td class="small">Komponen banner/kartu voucher di web katalog/quiz dengan parameter <code>?src=</code> &amp; <code>v=</code></td><td class="small">Owner menyetujui desain, nilai voucher &amp; syarat penukaran</td></tr>
+            <tr><td><strong>Penangkapan Lead</strong></td><td class="small">Pesan awal WA berkode <code>COL-*</code> otomatis tercatat di CRM Bisnis B</td><td class="small">CS memverifikasi kode voucher valid &amp; belum kedaluwarsa saat balas chat</td></tr>
+            <tr><td><strong>Validasi &amp; Bagi Hasil</strong></td><td class="small">Rekap mingguan jumlah chat &amp; order lunas per kode <code>COL-*</code></td><td class="small">Kedua Owner review bulanan &amp; putuskan lanjut / ubah kuota / matikan</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <div>
+        <h2>Tracker Slot Kolaborasi Voucher (Contoh Ekosistem &amp; Siap Pakai)</h2>
+        <p class="small muted">Baris awal adalah contoh skema komplementer (belum aktif sebelum persetujuan kedua Owner). Ubah status, kuota, klik, chat &amp; closing langsung di tabel.</p>
+      </div>
+      <div class="top-actions no-print">
+        <button class="btn primary" id="addCollabBtn">+ Tambah Slot</button>
+        <button class="btn" id="exportCollabBtn">Export JSON</button>
+        <button class="btn" id="resetCollabBtn">Reset</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Web Pengirim (A)</th>
+            <th>Partner Voucher (B)</th>
+            <th>Kode &amp; Parameter `?src=`</th>
+            <th>Syarat &amp; Kuota</th>
+            <th>Status</th>
+            <th class="num">Klik</th>
+            <th class="num">Chat Masuk</th>
+            <th class="num">Closing</th>
+            <th class="num">Omzet (Rp)</th>
+          </tr>
+        </thead>
+        <tbody id="collab-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= L10, ISSUES (IDS) & 7-DAY TO-DO ================= -->
+  <section id="panel-l10" class="panel">
+    <div class="grid g-4" style="margin-bottom:18px">
+      <div class="card">
+        <div class="kpi-label">Durasi Rapat L10</div>
+        <div class="kpi-val">90 mnt</div>
+        <div class="small muted">Hari &amp; jam tetap tiap minggu</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Issues Terbuka (IDS)</div>
+        <div class="kpi-val" id="l10-open-iss" style="color:var(--bad)">0</div>
+        <div class="small muted">Urutkan top 3 paling berdampak dulu</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">7-Day To-Do Selesai</div>
+        <div class="kpi-val" id="l10-todo-pct" style="color:var(--ok)">0%</div>
+        <div class="small muted" id="l10-todo-sub">Target EOS: &ge; 80% selesai</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Skor Rapat (1–10)</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
+          <input class="sc-input" id="l10ScoreInput" style="max-width:80px;font-size:20px;font-weight:700;text-align:center" placeholder="8" value="">
+          <span class="small muted">Target: &ge; 8</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="sec-head" style="margin-bottom:8px">
+        <h3>Agenda Tetap Weekly L10 Meeting (90 Menit)</h3>
+        <div class="top-actions no-print">
+          <button class="btn primary" id="exportL10Btn">Export L10 JSON</button>
+          <button class="btn" id="resetL10Btn">Reset L10</button>
+        </div>
+      </div>
+      <div class="grid g-4 small">
+        <div><strong>1. Segue (5m):</strong> 1 kabar baik pribadi &amp; bisnis.</div>
+        <div><strong>2. Scorecard (5m):</strong> Baca angka; merah turun ke Issues.</div>
+        <div><strong>3. Rock Review (5m):</strong> On Track / Off Track saja.</div>
+        <div><strong>4. Headlines (5m):</strong> Kabar pelanggan &amp; tim (singkat).</div>
+        <div><strong>5. To-Do List (5m):</strong> Cek selesai/belum minggu lalu (&ge;80%).</div>
+        <div style="grid-column:span 2"><strong>6. IDS Issues (60m):</strong> <em>Identify</em> akar masalah (People/Process/Data) &rarr; <em>Discuss</em> &rarr; <em>Solve</em> jadi To-Do 7 hari.</div>
+        <div><strong>7. Conclude (5m):</strong> Ulang To-Do, pesan ke tim, &amp; skor 1–10.</div>
+      </div>
+    </div>
+
+    <div class="grid g-2">
+      <!-- Issues List (IDS) -->
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:10px">
+          <h3>Daftar Masalah (Issues — IDS)</h3>
+          <button class="btn" id="addIssueBtn">+ Tambah Issue</button>
+        </div>
+        <div class="table-wrap" style="box-shadow:none">
+          <table>
+            <thead><tr><th>Prio</th><th>Masalah / KPI Merah</th><th>Akar (P/P/D)</th><th>Status</th></tr></thead>
+            <tbody id="iss-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 7-Day To-Do -->
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:10px">
+          <h3>7-Day To-Do Tracker (PIC + Tenggat)</h3>
+          <button class="btn" id="addTodoBtn">+ Tambah To-Do</button>
+        </div>
+        <div class="table-wrap" style="box-shadow:none">
+          <table>
+            <thead><tr><th>Done</th><th>Tugas (7 Hari)</th><th>PIC</th><th>Tenggat</th></tr></thead>
+            <tbody id="todo-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLIENT ROLLOUT ================= -->
+  <section id="panel-client" class="panel">
+    <div class="callout" style="margin-bottom:20px">
+      <strong>Tujuan Tab Client Rollout:</strong> Ini adalah <strong>template standar implementasi</strong> untuk memasang sistem <em>People, Data, dan Scorecard</em> di bisnis klien Mazarin (mulai dari onboarding sampai Weekly L10 Meeting berjalan rutin). Saat diserahkan ke klien, gunakan bahasa yang mudah dipahami owner klien dan hapus catatan internal agensi.
+    </div>
+
+    <!-- Step 1: 4-Week Implementation Roadmap -->
+    <div class="sec" style="margin-top:0">
+      <div class="sec-head">
+        <h2>Roadmap Implementasi di Klien (4 Minggu)</h2>
+        <span class="pill gray" id="cr-progress">0 / 12 Selesai</span>
+      </div>
+      <div class="grid g-4" id="cr-roadmap"></div>
+    </div>
+
+    <!-- Step 2: Client Accountability Chart Template -->
+    <div class="sec">
+      <div class="sec-head">
+        <h2>Template Accountability Chart untuk Klien</h2>
+        <span class="small muted">Disesuaikan per ukuran tim klien (tim kecil boleh merangkap kursi)</span>
+      </div>
+
+      <div class="card org-top">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3 style="font-size:17px">Owner / Pemilik Bisnis (Visionary)</h3>
+          <span class="pill ok">Pemegang Keputusan Akhir</span>
+        </div>
+        <p class="small muted" style="margin-top:6px">Menentukan visi bisnis, penawaran &amp; harga, persetujuan anggaran iklan, dan keputusan besar. Di akhir sesi onboarding, nama penanggung jawab tiap kursi di bawah harus tertulis jelas (satu orang = satu tanggung jawab utama).</p>
+      </div>
+
+      <div class="org-line-v"></div>
+      <div class="org-branch cols-4">
+        <div class="seat-card">
+          <span class="pill s1">Operations / Integrator</span>
+          <h4>Koordinator Harian</h4>
+          <ul>
+            <li>Memimpin Weekly L10 Meeting &amp; mencatat To-Do</li>
+            <li>Menjaga target omzet &amp; kapasitas harian tercapai</li>
+            <li>Menyelesaikan hambatan operasional lintas tim</li>
+          </ul>
+          <p class="small muted"><strong>KPI:</strong> % To-Do selesai &middot; Kapasitas terpakai</p>
+        </div>
+
+        <div class="seat-card">
+          <span class="pill s2">Sales &amp; CS (Closing)</span>
+          <h4>Admin WhatsApp / Kasir</h4>
+          <ul>
+            <li>Membalas chat masuk sesuai SLA (&lt; 5 menit)</li>
+            <li>Menjalankan kualifikasi &amp; follow-up (D0–D7 / repeat order)</li>
+            <li>Mencatat status prospek &amp; kecamatan di CRM</li>
+          </ul>
+          <p class="small muted"><strong>KPI:</strong> SLA balas &middot; Conversion Rate &middot; Follow-up</p>
+        </div>
+
+        <div class="seat-card">
+          <span class="pill s3">Growth &amp; Content</span>
+          <h4>Tim Konten / Mazarin</h4>
+          <ul>
+            <li>Menyiapkan stok konten harian (Reels, VO, Carousel)</li>
+            <li>Menjaga jadwal tayang IG/FB/Threads tidak putus</li>
+            <li>Mengaudit iklan &amp; menyiapkan draf eksperimen</li>
+          </ul>
+          <p class="small muted"><strong>KPI:</strong> CPL / ROAS &middot; Chat berkualitas &middot; Stok konten</p>
+        </div>
+
+        <div class="seat-card">
+          <span class="pill s4">Finance &amp; POS</span>
+          <h4>Admin Keuangan / Kasir</h4>
+          <ul>
+            <li>Mengunggah ekspor transaksi kasir/POS sesuai jadwal</li>
+            <li>Mencatat DP, pelunasan, refund &amp; HPP produk</li>
+            <li>Menjaga data omzet sinkron sebelum rapat mingguan</li>
+          </ul>
+          <p class="small muted"><strong>KPI:</strong> Omzet riil &middot; Gross Margin &middot; Lag POS = 0 hari</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Client Data Integrity Checklist -->
+    <div class="sec">
+      <div class="sec-head">
+        <h2>Checklist Data Integrity Wajib Sebelum Rapat Mingguan Klien</h2>
+        <span class="small muted">Kalau salah satu belum beres, masukkan sebagai Issue pertama</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Pilar Data</th><th>Sumber Data Standar</th><th>Aturan Kualitas (Definition of Clean)</th><th>Penanggung Jawab</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Iklan / Akuisisi</strong></td><td class="small">Meta Ads / TikTok Ads / CPAS</td><td class="small">Akun terhubung ke laporan otomatis, spending limit aman, tanpa <em>Ad errors</em>, atribusi kode sumber terpasang di pesan WA.</td><td><span class="pill s3">Mazarin</span></td></tr>
+            <tr><td><strong>CRM / Chat WA</strong></td><td class="small">Spreadsheet CRM / Sistem CRM Klien</td><td class="small">Format tanggal seragam (hindari salah DD/MM vs MM/DD), tidak ada chat menggantung tanpa status, kolom <em>kecamatan/area</em> terstandar.</td><td><span class="pill s2">CS Klien</span></td></tr>
+            <tr><td><strong>POS / Kasir (Omzet Riil)</strong></td><td class="small">Ekspor kasir (Luna POS / Moka / Manual)</td><td class="small">Jika kasir belum punya API, wajib ada jadwal rutin siapa yang mengunggah ekspor dan jam berapa (misal tiap Senin pagi sebelum rapat).</td><td><span class="pill s4">Finance Klien</span></td></tr>
+            <tr><td><strong>Konten &amp; Distribusi</strong></td><td class="small">Meta Business Suite / Repliz</td><td class="small">Stok konten H+1 s/d H+3 sudah terjadwal (bukan masih di folder draf). Rasio publikasi vs rencana terbaca.</td><td><span class="pill s3">Konten / Mazarin</span></td></tr>
+            <tr><td><strong>Kapasitas &amp; Margin</strong></td><td class="small">Lembar Produk / HPP Klien</td><td class="small">Batas layanan harian (<em>daily capacity limit</em>) dan HPP produk utama sudah terkunci sebelum menaikkan budget iklan.</td><td><span class="pill s1">Owner Klien</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Step 4: Plug-and-Play Client Scorecard Template -->
+    <div class="sec">
+      <div class="sec-head">
+        <div>
+          <h2>Template Scorecard Klien (Siap Diisi Saat Onboarding)</h2>
+          <p class="small muted">Pilih arketipe bisnis klien agar daftar KPI otomatis menyesuaikan kebutuhan bisnisnya.</p>
+        </div>
+        <div class="top-actions no-print">
+          <button class="btn primary" id="exportClientScBtn">Export JSON Klien</button>
+          <button class="btn" id="resetClientScBtn">Reset Template</button>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="grid g-3" style="align-items:end">
+          <div>
+            <div class="kpi-label" style="margin-bottom:6px">Nama Bisnis Klien</div>
+            <input class="sc-input" id="clientNameInput" placeholder="Contoh: Bento for Kids / Elfatih Farm">
+          </div>
+          <div style="grid-column:span 2">
+            <div class="kpi-label" style="margin-bottom:6px">Pilih Arketipe Bisnis</div>
+            <div class="filters" id="archetypeBtns">
+              <button class="chip-btn active" data-arch="lokal_wa">Lokal / WA-First (F&amp;B, Aqiqah, Spa, B2B)</button>
+              <button class="chip-btn" data-arch="marketplace">Marketplace / Omnichannel (CPAS, Shopee)</button>
+              <button class="chip-btn" data-arch="jasa_booking">Jasa / Booking (Studio, Klinik, Event)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pilar</th>
+              <th>Tipe</th>
+              <th>KPI Mingguan Klien</th>
+              <th>Arah</th>
+              <th>Owner (PIC)</th>
+              <th>Target</th>
+              <th>Aktual</th>
+              <th>Status</th>
+              <th>Sumber Data</th>
+            </tr>
+          </thead>
+          <tbody id="client-sc-tbody"></tbody>
+        </table>
+      </div>
+      <p class="small muted" style="margin-top:8px">Semua isian nama klien, progres checklist 4 minggu, dan Scorecard klien otomatis tersimpan di browser (<span class="mono">localStorage</span>). Gunakan tombol <strong>Print / PDF</strong> di kanan atas untuk mencetak paket onboarding klien.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Mazarin Digital &middot; Internal Management &amp; Client Implementation Blueprint (Tanpa PII / Tanpa Kredensial)</span>
+    <span>File: <span class="mono">00_PUSAT_AGENSI/docs/MAZARIN-PEOPLE-DATA-SCORECARD.html</span></span>
+  </footer>
+</main>
+
+<script>
+(function(){
+  // ---- THEME ----
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem('mz_theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('mz_theme', next);
+  });
+
+  // ---- TABS ----
+  function switchTab(name){
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.jump)));
+
+  function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+  const rp = n => n == null ? 'TBD' : 'Rp' + Math.round(n).toLocaleString('id-ID');
+
+  // ---- DATA SNAPSHOT (2026-12-03 18:40 WIB, tanpa PII) ----
+  const CLIENTS = [
+    {code:'BFK', brand:'Bento for Kids', health:'MERAH', safeScore:1, metaOk:true, crmOk:true, posLast:'2026-11-30', posLag:3, spend7d:0, cpl:15528, unreplied:26, fu:30, igTmrw:0, addrPct:14.4,
+      issues:['Input pembayaran/closing kasir terakhir 2026-11-30 (terlambat 3 hari)','26 chat WA belum dibalas + 30 antrean follow-up D0–D7 terlambat','Jadwal tayang IG/FB untuk besok = 0 konten','Hanya 14,4% pelanggan CRM punya alamat (192 dari 1.331)','Adset Jabodetabek memakai radius 80 km (terlalu lebar)']},
+    {code:'ELF', brand:'Elfatih Farm', health:'KUNING', safeScore:3, metaOk:true, crmOk:true, posLast:'2026-11-29', posLag:4, spend7d:764705, cpl:50981, unreplied:3, fu:15, igTmrw:0, addrPct:0.4,
+      issues:['Input pembayaran/closing kasir terakhir 2026-11-29 (terlambat 4 hari)','Ada 5 baris tanggal chat masa depan di sheet Leads (DD/MM vs MM/DD)','Meta API mencatat spend 7hr Rp764.705 tetapi Data_Ads di CRM tertulis Rp0','3 chat WA belum dibalas + 15 antrean follow-up terlambat','Hanya 0,4% pelanggan CRM punya alamat (2 dari 497)']},
+    {code:'ASY', brand:'Asiyah Mom & Baby Care', health:'KUNING', safeScore:1, metaOk:false, crmOk:false, posLast:null, posLag:null, spend7d:null, cpl:null, unreplied:null, fu:null, igTmrw:0, addrPct:null,
+      issues:['META_ACCOUNT / META_TOKEN belum ada di .env','CRM gagal dibaca (RuntimeError)','Jadwal IG/FB besok = 0 (padahal 69 gambar siap belum diantrekan)','9 utas Threads sudah ditulis tetapi belum dijadwalkan']},
+    {code:'BM', brand:'Bidan Motret', health:'KUNING', safeScore:0, metaOk:false, crmOk:false, posLast:null, posLag:null, spend7d:null, cpl:null, unreplied:null, fu:null, igTmrw:0, addrPct:null,
+      issues:['META_ACCOUNT / META_TOKEN belum ada di .env','CRM_URL belum dikonfigurasi','Jadwal IG/FB besok = 0 konten','Threads baru 1 postingan/hari (di bawah minimal 3/hari)']},
+    {code:'DBU', brand:'Depo Bina Usaha', health:'KUNING', safeScore:0, metaOk:false, crmOk:false, posLast:null, posLag:null, spend7d:null, cpl:null, unreplied:null, fu:null, igTmrw:0, addrPct:null,
+      issues:['META_ACCOUNT / META_TOKEN belum ada di .env','CRM_URL belum dikonfigurasi','Jadwal IG/FB dan Threads = 0 (belum ada aset siap tayang)']},
+    {code:'GN', brand:"Hotel Granny's Nest", health:'KUNING', safeScore:0, metaOk:false, crmOk:false, posLast:null, posLag:null, spend7d:null, cpl:null, unreplied:null, fu:null, igTmrw:0, addrPct:null,
+      issues:['META_ACCOUNT / META_TOKEN belum ada di .env','CRM_URL belum dikonfigurasi','Jadwal IG/FB dan Threads = 0 (belum ada aset siap tayang)']},
+    {code:'IIBF_BDL', brand:'IIBF Bandar Lampung', health:'KUNING', safeScore:0, metaOk:false, crmOk:false, posLast:null, posLag:null, spend7d:null, cpl:null, unreplied:null, fu:null, igTmrw:0, addrPct:null,
+      issues:['META_ACCOUNT / META_TOKEN belum ada di .env','CRM_URL belum dikonfigurasi','Jadwal IG/FB dan Threads = 0 (9 gambar siap belum diantrekan)']},
+    {code:'NAAMA', brand:'naama.id', health:'KUNING', safeScore:0, metaOk:false, crmOk:false, posLast:null, posLag:null, spend7d:null, cpl:null, unreplied:null, fu:null, igTmrw:0, addrPct:null,
+      issues:['META_ACCOUNT / META_TOKEN belum ada di .env','CRM_URL belum dikonfigurasi','Jadwal IG/FB dan Threads = 0 (belum ada aset siap tayang)']}
+  ];
+
+  function renderData(filter){
+    const tbody = document.getElementById('data-tbody');
+    const rows = CLIENTS.filter(c => {
+      if (filter === 'all') return true;
+      if (filter === 'connected') return c.metaOk || c.crmOk;
+      return c.health === filter;
+    });
+    tbody.innerHTML = rows.map(c => {
+      const hp = c.health === 'MERAH' ? '<span class="pill bad">Merah</span>' : '<span class="pill warn">Kuning</span>';
+      const meta = c.metaOk ? '<span class="pill ok">Terhubung</span>' : '<span class="pill gray">Belum</span>';
+      const crm = c.crmOk ? '<span class="pill ok">Terhubung</span>' : '<span class="pill gray">Belum</span>';
+      const pos = c.posLast ? `<span class="mono small">${c.posLast}</span><br><span class="small muted">lag ${c.posLag} hr</span>` : '<span class="muted small">TBD</span>';
+      const cs = c.unreplied == null ? '<span class="muted">TBD</span>' : `${c.unreplied} / ${c.fu}`;
+      const addr = c.addrPct == null ? '<span class="muted">TBD</span>' : `<span class="pill ${c.addrPct < 20 ? 'bad' : 'ok'}">${String(c.addrPct).replace('.',',')}%</span>`;
+      const issuesHtml = `<details><summary>${c.issues.length} temuan</summary><ul style="margin:6px 0 0;padding-left:16px;font-size:12px;color:var(--muted)">${c.issues.map(i => `<li>${i}</li>`).join('')}</ul></details>`;
+      return `<tr>
+        <td><strong>${c.brand}</strong><br><span class="mono muted small">${c.code}</span></td>
+        <td>${hp}</td>
+        <td><span class="mono">${c.safeScore}/5</span></td>
+        <td>${meta}</td>
+        <td>${crm}</td>
+        <td>${pos}</td>
+        <td class="num mono">${rp(c.spend7d)}</td>
+        <td class="num mono">${rp(c.cpl)}</td>
+        <td class="num mono">${cs}</td>
+        <td class="num mono">${c.igTmrw}</td>
+        <td class="num">${addr}</td>
+        <td>${issuesHtml}</td>
+      </tr>`;
+    }).join('');
+  }
+  renderData('all');
+  document.querySelectorAll('[data-dfilter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-dfilter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderData(btn.dataset.dfilter);
+    });
+  });
+
+  // ---- HIRING CHECKLIST (INTERNAL) ----
+  const HIRE_ITEMS = [
+    'Scorecard internal terisi rutin minimal 3 minggu berturut-turut',
+    'Jam kerja harian Owner untuk operasi sudah terukur nyata (bukan perkiraan)',
+    'Runbook harian untuk tugas yang didelegasikan sudah tertulis & bisa diikuti tanpa bertanya ke Owner',
+    'Batas kapasitas jumlah klien per kursi & skema imbalan sudah ditetapkan Owner'
+  ];
+  const hireState = JSON.parse(localStorage.getItem('mz_hire_chk') || '{}');
+  function renderHire(){
+    const el = document.getElementById('hire-checklist');
+    let done = 0;
+    el.innerHTML = HIRE_ITEMS.map((txt, i) => {
+      const checked = !!hireState[i];
+      if (checked) done++;
+      return `<label class="check-item"><input type="checkbox" data-hi="${i}" ${checked ? 'checked' : ''}><span>${txt}</span></label>`;
+    }).join('');
+    document.getElementById('hire-progress').textContent = `${done} / ${HIRE_ITEMS.length} Siap`;
+    document.getElementById('hire-progress').className = 'pill ' + (done === HIRE_ITEMS.length ? 'ok' : done > 0 ? 'warn' : 'gray');
+    el.querySelectorAll('input').forEach(inp => inp.addEventListener('change', e => {
+      hireState[e.target.dataset.hi] = e.target.checked;
+      localStorage.setItem('mz_hire_chk', JSON.stringify(hireState));
+      renderHire();
+    }));
+  }
+  renderHire();
+
+  // ---- INTERNAL SCORECARD ----
+  const DEFAULT_SC = [
+    {id:'s1_hrs', seat:'Seat 1', kind:'Leading', kpi:'Jam kerja Owner untuk operasi harian (jam/minggu)', dir:'Down', target:'TBD', actual:'', status:'tbd', source:'Catatan mingguan Owner', note:''},
+    {id:'s1_cli', seat:'Seat 1', kind:'Lagging', kpi:'Jumlah klien aktif (berbayar)', dir:'Up', target:'TBD', actual:'', status:'tbd', source:'Daftar klien aktif', note:''},
+    {id:'s1_lead', seat:'Seat 1', kind:'Leading', kpi:'Prospek / sesi audit baru Mazarin', dir:'Up', target:'TBD', actual:'', status:'tbd', source:'MAZARIN-DIGITAL / WA', note:''},
+    {id:'s1_mod', seat:'Seat 1', kind:'Leading', kpi:'Sistem / modul baru yang dirilis & diuji', dir:'Up', target:'TBD', actual:'', status:'tbd', source:'Log rilis 00_PUSAT_AGENSI', note:''},
+    {id:'s2_grn', seat:'Seat 2', kind:'Lagging', kpi:'% klien aktif dengan performa sesuai jalur (Hijau)', dir:'Up', target:'TBD', actual:'0%', status:'off', source:'Radar portofolio', note:'Snapshot 3 Des: 1 Merah, 7 Kuning'},
+    {id:'s2_l10', seat:'Seat 2', kind:'Leading', kpi:'Weekly L10 Meeting terlaksana vs rencana (%)', dir:'Up', target:'100%', actual:'', status:'tbd', source:'Ringkasan rapat klien', note:'Target adopsi: 3 minggu berturut-turut'},
+    {id:'s2_todo', seat:'Seat 2', kind:'Leading', kpi:'7-Day To-Do selesai tepat waktu (%)', dir:'Up', target:'>= 80%', actual:'', status:'tbd', source:'Pelacak To-Do MOS', note:''},
+    {id:'s2_ids', seat:'Seat 2', kind:'Lagging', kpi:'Masalah prioritas terselesaikan dibanding yang diangkat', dir:'Up', target:'TBD', actual:'', status:'tbd', source:'Daftar Masalah MOS', note:''},
+    {id:'s3_data', seat:'Seat 3', kind:'Leading', kpi:'Kelengkapan data pra-rapat (Iklan + CRM + POS %)', dir:'Up', target:'100%', actual:'25%', status:'off', source:'Cek radar mingguan', note:'2 dari 8 klien Meta+CRM terhubung (3 Des)'},
+    {id:'s3_cnt', seat:'Seat 3', kind:'Leading', kpi:'Konten terbit vs jadwal rencana lintas klien (%)', dir:'Up', target:'TBD', actual:'', status:'tbd', source:'status_sync.log / performance_log', note:''},
+    {id:'s3_inc', seat:'Seat 3', kind:'Lagging', kpi:'Insiden pagar aturan / galat yang terlihat klien', dir:'Down', target:'0', actual:'', status:'tbd', source:'Log guardrail & cek-kamus', note:''},
+    {id:'s3_rb', seat:'Seat 3', kind:'Leading', kpi:'% klien dengan runbook & konfigurasi bebas TBD kritikal', dir:'Up', target:'TBD', actual:'', status:'tbd', source:'Audit 01_Sumber_Kebenaran', note:''},
+    {id:'s3_thr', seat:'Seat 3', kind:'Leading', kpi:'Post Threads tayang per hari (4 TOFU + 4 MOFU + 2 BOFU)', dir:'Up', target:'10 / hari', actual:'', status:'tbd', source:'Repliz / Threads queue', note:'Batch 70 utas/minggu sesuai minat & campaign aktif'},
+    {id:'s2_test', seat:'Seat 2', kind:'Leading', kpi:'Batch kreatif/hook baru diuji di Ads Testing per minggu', dir:'Up', target:'TBD', actual:'', status:'tbd', source:'Ads Manager / Log Testing', note:'Status awal PAUSED, validasi CRM sebelum ke Scaling'},
+    {id:'s2_lm', seat:'Seat 2', kind:'Lagging', kpi:'Leads dari Lead Magnet / Produk Digital lanjut ke BOFU (%)', dir:'Up', target:'TBD', actual:'', status:'tbd', source:'CRM (kode sumber umpan)', note:'Pisahkan pemburu gratis vs prospek HQL'},
+    {id:'s2_ltv', seat:'Seat 2', kind:'Lagging', kpi:'Rasio LTV : CAC & Repeat Order portofolio klien', dir:'Up', target:'>= 3x', actual:'', status:'tbd', source:'Tab Impact & LTV / POS', note:'Diukur dari omzet lunas riil, bukan estimasi'}
+  ];
+  let scData = JSON.parse(localStorage.getItem('mz_scorecard_v4') || 'null') || DEFAULT_SC.map(x => ({...x}));
+  let scFilter = 'all';
+  let scTypeFilter = 'all';
+  function saveSc(){ localStorage.setItem('mz_scorecard_v4', JSON.stringify(scData)); updateScStats(); }
+  function updateScStats(){
+    const total = scData.length;
+    const on = scData.filter(x => x.status === 'on').length;
+    const risk = scData.filter(x => x.status === 'risk').length;
+    const off = scData.filter(x => x.status === 'off').length;
+    const tbd = scData.filter(x => x.status === 'tbd').length;
+    const filled = scData.filter(x => String(x.actual).trim() !== '').length;
+    document.getElementById('sc-lead-cnt').textContent = scData.filter(x => x.kind === 'Leading').length;
+    document.getElementById('sc-lag-cnt').textContent = scData.filter(x => x.kind === 'Lagging').length;
+    document.getElementById('sc-on').textContent = on;
+    document.getElementById('sc-risk').textContent = risk;
+    document.getElementById('sc-off').textContent = off;
+    document.getElementById('sc-tbd').textContent = tbd;
+    document.getElementById('sc-on-bar').style.width = (on/total*100) + '%';
+    document.getElementById('sc-risk-bar').style.width = (risk/total*100) + '%';
+    document.getElementById('sc-off-bar').style.width = (off/total*100) + '%';
+    document.getElementById('ov-sc-filled').textContent = `${filled} / ${total}`;
+    document.getElementById('ov-sc-sub').textContent = `${on} On Track · ${risk} At Risk · ${off} Off Track`;
+  }
+  function renderSc(){
+    const tbody = document.getElementById('sc-tbody');
+    const seatCls = s => s === 'Seat 1' ? 's1' : s === 'Seat 2' ? 's2' : 's3';
+    tbody.innerHTML = scData.filter(r => (scFilter === 'all' || r.seat === scFilter) && (scTypeFilter === 'all' || r.kind === scTypeFilter)).map(r => `
+      <tr data-id="${r.id}">
+        <td><span class="pill ${seatCls(r.seat)}">${r.seat}</span></td>
+        <td><span class="pill ${r.kind === 'Leading' ? 's1' : 's3'}">${r.kind}</span></td>
+        <td><strong>${r.kpi}</strong></td>
+        <td class="small muted">${r.dir === 'Up' ? '↑ Naik' : '↓ Turun'}</td>
+        <td><input class="sc-input" data-f="target" value="${esc(r.target)}"></td>
+        <td><input class="sc-input" data-f="actual" placeholder="TBD" value="${esc(r.actual)}"></td>
+        <td>
+          <select class="sc-select ${r.status}" data-f="status">
+            <option value="tbd" ${r.status==='tbd'?'selected':''}>TBD</option>
+            <option value="on" ${r.status==='on'?'selected':''}>On Track</option>
+            <option value="risk" ${r.status==='risk'?'selected':''}>At Risk</option>
+            <option value="off" ${r.status==='off'?'selected':''}>Off Track</option>
+          </select>
+        </td>
+        <td class="small muted">${r.source}</td>
+        <td><input class="sc-input" style="min-width:165px" data-f="note" placeholder="Tambah catatan..." value="${esc(r.note)}"></td>
+      </tr>
+    `).join('');
+    tbody.querySelectorAll('input,select').forEach(el => {
+      el.addEventListener('change', e => {
+        const id = e.target.closest('tr').dataset.id;
+        const row = scData.find(x => x.id === id);
+        if (!row) return;
+        row[e.target.dataset.f] = e.target.value;
+        if (e.target.dataset.f === 'status') e.target.className = 'sc-select ' + e.target.value;
+        saveSc();
+      });
+    });
+    updateScStats();
+  }
+  document.querySelectorAll('[data-sfilter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-sfilter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      scFilter = btn.dataset.sfilter;
+      renderSc();
+    });
+  });
+  document.querySelectorAll('[data-tfilter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-tfilter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      scTypeFilter = btn.dataset.tfilter;
+      renderSc();
+    });
+  });
+  document.getElementById('exportScBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({exported_at:new Date().toISOString(), scope:'mazarin_internal', scorecard:scData}, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mazarin-scorecard-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('resetScBtn').addEventListener('click', () => {
+    if (!confirm('Reset seluruh nilai Scorecard internal ke default?')) return;
+    scData = DEFAULT_SC.map(x => ({...x})); saveSc(); renderSc();
+  });
+  renderSc();
+
+  // ---- CLIENT ROLLOUT: 4-WEEK ROADMAP ----
+  const ROADMAP = [
+    {wk:'Minggu 1', title:'Audit & Accountability Chart', color:'s1', items:[
+      'Petakan siapa memegang tiap kursi (Owner, Integrator, CS, Konten, Finance/POS)',
+      'Kunci 1 nama penanggung jawab per KPI agar tidak saling lempar tugas',
+      'Catat kapasitas layanan harian & HPP produk utama bersama Owner klien'
+    ]},
+    {wk:'Minggu 2', title:'Rapikan Data & Penghubung', color:'s3', items:[
+      'Sambungkan sumber angka: Meta Ads, CRM/WA, dan ekspor kasir/POS',
+      'Seragamkan format tanggal CRM & tambahkan kolom kecamatan/area baku',
+      'Tetapkan jadwal rutin siapa unggah laporan kasir (bila belum ada API)'
+    ]},
+    {wk:'Minggu 3', title:'Pasang Scorecard & Konten', color:'s2', items:[
+      'Isi 8–10 KPI mingguan klien dengan target realistis (hindari tebak-tebakan)',
+      'Pastikan stok konten H+1 s/d H+3 terjadwal sebelum rapat perdana',
+      'Uji tarik data 1 minggu penuh tanpa angka fiktif (kosong = TBD)'
+    ]},
+    {wk:'Minggu 4', title:'Jalankan Weekly L10 Meeting', color:'s4', items:[
+      'Jalankan rapat mingguan 90 menit pertama memakai angka Scorecard aktual',
+      'Ubah setiap KPI merah menjadi Issue (IDS) lalu To-Do bernama & bertenggat',
+      'Evaluasi adopsi: target 3 minggu berturut-turut dengan To-Do >= 80%'
+    ]}
+  ];
+  const crState = JSON.parse(localStorage.getItem('mz_cr_chk') || '{}');
+  function renderRoadmap(){
+    const el = document.getElementById('cr-roadmap');
+    let done = 0, total = 0;
+    el.innerHTML = ROADMAP.map((p, pi) => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <span class="pill ${p.color}">${p.wk}</span>
+          <span class="small muted">Tahap ${pi+1}/4</span>
+        </div>
+        <h3 style="margin-bottom:8px">${p.title}</h3>
+        <div>${p.items.map((txt, ii) => {
+          total++;
+          const key = `${pi}_${ii}`;
+          const chk = !!crState[key];
+          if (chk) done++;
+          return `<label class="check-item"><input type="checkbox" data-cr="${key}" ${chk?'checked':''}><span class="small">${txt}</span></label>`;
+        }).join('')}</div>
+      </div>
+    `).join('');
+    const badge = document.getElementById('cr-progress');
+    badge.textContent = `${done} / ${total} Selesai`;
+    badge.className = 'pill ' + (done === total ? 'ok' : done > 0 ? 'warn' : 'gray');
+    el.querySelectorAll('input').forEach(inp => inp.addEventListener('change', e => {
+      crState[e.target.dataset.cr] = e.target.checked;
+      localStorage.setItem('mz_cr_chk', JSON.stringify(crState));
+      renderRoadmap();
+    }));
+  }
+  renderRoadmap();
+
+  // ---- CLIENT SCORECARD TEMPLATE (BY ARCHETYPE) ----
+  const ARCH_TEMPLATES = {
+    lokal_wa: [
+      {pilar:'Omzet / Kasir', kind:'Lagging', kpi:'Total omzet lunas mingguan (Rp)', dir:'Up', pic:'Finance / Owner', target:'TBD', actual:'', status:'tbd', source:'POS / Kasir'},
+      {pilar:'Omzet / Kasir', kind:'Lagging', kpi:'Jumlah transaksi closing (order lunas)', dir:'Up', pic:'CS / Kasir', target:'TBD', actual:'', status:'tbd', source:'POS / CRM'},
+      {pilar:'Iklan / Akuisisi', kind:'Leading', kpi:'Belanja iklan mingguan (Rp)', dir:'Down', pic:'Mazarin', target:'TBD', actual:'', status:'tbd', source:'Meta Ads'},
+      {pilar:'Iklan / Akuisisi', kind:'Leading', kpi:'Jumlah chat masuk dari iklan', dir:'Up', pic:'Mazarin', target:'100', actual:'', status:'tbd', source:'Meta Ads / CRM'},
+      {pilar:'Iklan / Akuisisi', kind:'Lagging', kpi:'Biaya per chat (CPL / CPR)', dir:'Down', pic:'Mazarin', target:'TBD', actual:'', status:'tbd', source:'Meta Ads'},
+      {pilar:'Konversi WA', kind:'Leading', kpi:'Median waktu balas CS pertama (menit)', dir:'Down', pic:'CS Klien', target:'<= 5', actual:'', status:'tbd', source:'CRM / WA'},
+      {pilar:'Konversi WA', kind:'Leading', kpi:'Chat belum dibalas / follow-up terlambat', dir:'Down', pic:'CS Klien', target:'0', actual:'', status:'tbd', source:'CRM / WA'},
+      {pilar:'Konversi WA', kind:'Leading', kpi:'% pelanggan CRM dengan data kecamatan', dir:'Up', pic:'CS Klien', target:'>= 80%', actual:'', status:'tbd', source:'CRM'},
+      {pilar:'Konten', kind:'Leading', kpi:'Stok konten IG/FB terjadwal H+1 s/d H+3', dir:'Up', pic:'Konten / Mazarin', target:'100%', actual:'', status:'tbd', source:'MBS / Repliz'},
+      {pilar:'Organic & Threads', kind:'Leading', kpi:'Post Threads tayang per hari (4 TOFU + 4 MOFU + 2 BOFU)', dir:'Up', pic:'Organic / Mazarin', target:'10 / hari', actual:'', status:'tbd', source:'Repliz / Threads'},
+      {pilar:'Ads Testing', kind:'Leading', kpi:'Kreatif/hook baru diuji per minggu (status PAUSED dulu)', dir:'Up', pic:'Ads Testing', target:'TBD', actual:'', status:'tbd', source:'Meta Ads'},
+      {pilar:'Lead Magnet', kind:'Lagging', kpi:'Klaim Lead Magnet & % lanjut ke chat / BOFU', dir:'Up', pic:'Product / CS', target:'TBD', actual:'', status:'tbd', source:'CRM (kode umpan)'},
+      {pilar:'Repeat & LTV', kind:'Lagging', kpi:'Repeat Order Rate (%) & rasio LTV : CAC', dir:'Up', pic:'Retention / Finance', target:'>= 3x', actual:'', status:'tbd', source:'POS / Impact & LTV'},
+      {pilar:'Activation & Mitra', kind:'Lagging', kpi:'Leads/order dari giveaway, KOL, referral & mitra', dir:'Up', pic:'Activation / CS', target:'TBD', actual:'', status:'tbd', source:'CRM (kode mitra)'}
+    ],
+    marketplace: [
+      {pilar:'Omzet', kind:'Lagging', kpi:'GMV / omzet mingguan Seller Center (Rp)', dir:'Up', pic:'Owner / Admin MP', target:'TBD', actual:'', status:'tbd', source:'Shopee / Tokopedia'},
+      {pilar:'Omzet', kind:'Lagging', kpi:'Jumlah pesanan selesai (orders)', dir:'Up', pic:'Admin MP', target:'TBD', actual:'', status:'tbd', source:'Seller Center'},
+      {pilar:'Iklan CPAS', kind:'Leading', kpi:'Belanja iklan CPAS / Marketplace Ads (Rp)', dir:'Down', pic:'Mazarin', target:'TBD', actual:'', status:'tbd', source:'Meta Ads / Ads MP'},
+      {pilar:'Iklan CPAS', kind:'Lagging', kpi:'ROAS terlacak (Purchase Value / Spend)', dir:'Up', pic:'Mazarin', target:'TBD', actual:'', status:'tbd', source:'Meta Ads & Seller Center'},
+      {pilar:'Iklan CPAS', kind:'Leading', kpi:'CTR outbound / biaya per klik (CPC)', dir:'Down', pic:'Mazarin', target:'TBD', actual:'', status:'tbd', source:'Meta Ads'},
+      {pilar:'Konversi Toko', kind:'Lagging', kpi:'Add-to-Cart (ATC) ke Checkout (%)', dir:'Up', pic:'Admin MP', target:'TBD', actual:'', status:'tbd', source:'Seller Center'},
+      {pilar:'Produk & Margin', kind:'Lagging', kpi:'Margin bersih SKU utama setelah diskon/biaya (%)', dir:'Up', pic:'Owner / Finance', target:'TBD', actual:'', status:'tbd', source:'Tabel HPP SKU'},
+      {pilar:'Konten', kind:'Leading', kpi:'Jumlah video produk / konten affiliate tayang', dir:'Up', pic:'Konten / Mazarin', target:'TBD', actual:'', status:'tbd', source:'Kalender Konten'}
+    ],
+    jasa_booking: [
+      {pilar:'Omzet', kind:'Lagging', kpi:'Total DP & pelunasan masuk mingguan (Rp)', dir:'Up', pic:'Finance / Admin', target:'TBD', actual:'', status:'tbd', source:'Buku Kas / POS'},
+      {pilar:'Booking', kind:'Lagging', kpi:'Jumlah jadwal booking / reservasi terkonfirmasi', dir:'Up', pic:'Admin WA', target:'TBD', actual:'', status:'tbd', source:'Kalender / CRM'},
+      {pilar:'Kapasitas', kind:'Lagging', kpi:'Tingkat keterisian slot layanan (%)', dir:'Up', pic:'Koordinator', target:'TBD', actual:'', status:'tbd', source:'Jadwal Terapis/Tim'},
+      {pilar:'Iklan / Akuisisi', kind:'Leading', kpi:'Jumlah chat / inquiry baru dari iklan', dir:'Up', pic:'Mazarin', target:'TBD', actual:'', status:'tbd', source:'Meta Ads'},
+      {pilar:'Iklan / Akuisisi', kind:'Lagging', kpi:'Biaya per inquiry berkualitas (CPQL)', dir:'Down', pic:'Mazarin', target:'TBD', actual:'', status:'tbd', source:'Meta Ads & CRM'},
+      {pilar:'Konversi WA', kind:'Lagging', kpi:'Rasio inquiry menjadi booking terkonfirmasi (%)', dir:'Up', pic:'Admin WA', target:'TBD', actual:'', status:'tbd', source:'CRM'},
+      {pilar:'Retensi', kind:'Lagging', kpi:'Jumlah repeat order / ulasan pelanggan baru', dir:'Up', pic:'Admin WA', target:'TBD', actual:'', status:'tbd', source:'CRM / Google Review'},
+      {pilar:'Konten', kind:'Leading', kpi:'Stok konten edukasi & testimoni terjadwal (%)', dir:'Up', pic:'Konten / Mazarin', target:'100%', actual:'', status:'tbd', source:'MBS / Repliz'}
+    ]
+  };
+
+  let curArch = localStorage.getItem('mz_client_arch') || 'lokal_wa';
+  let clientName = localStorage.getItem('mz_client_name') || '';
+  document.getElementById('clientNameInput').value = clientName;
+  document.getElementById('clientNameInput').addEventListener('input', e => {
+    clientName = e.target.value;
+    localStorage.setItem('mz_client_name', clientName);
+  });
+
+  function loadClientSc(arch){
+    const saved = JSON.parse(localStorage.getItem('mz_client_sc_v2_' + arch) || 'null');
+    return saved || ARCH_TEMPLATES[arch].map(x => ({...x}));
+  }
+  let clientSc = loadClientSc(curArch);
+  function saveClientSc(){ localStorage.setItem('mz_client_sc_v2_' + curArch, JSON.stringify(clientSc)); }
+
+  function renderClientSc(){
+    document.querySelectorAll('#archetypeBtns .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.arch === curArch));
+    const tbody = document.getElementById('client-sc-tbody');
+    tbody.innerHTML = clientSc.map((r, i) => `
+      <tr data-i="${i}">
+        <td><span class="pill gray">${r.pilar}</span></td>
+        <td><span class="pill ${r.kind === 'Leading' ? 's1' : 's3'}">${r.kind}</span></td>
+        <td><strong>${r.kpi}</strong></td>
+        <td class="small muted">${r.dir === 'Up' ? '↑ Naik' : '↓ Turun'}</td>
+        <td><input class="sc-input" data-cf="pic" value="${esc(r.pic)}"></td>
+        <td><input class="sc-input" data-cf="target" value="${esc(r.target)}"></td>
+        <td><input class="sc-input" data-cf="actual" placeholder="TBD" value="${esc(r.actual)}"></td>
+        <td>
+          <select class="sc-select ${r.status}" data-cf="status">
+            <option value="tbd" ${r.status==='tbd'?'selected':''}>TBD</option>
+            <option value="on" ${r.status==='on'?'selected':''}>On Track</option>
+            <option value="risk" ${r.status==='risk'?'selected':''}>At Risk</option>
+            <option value="off" ${r.status==='off'?'selected':''}>Off Track</option>
+          </select>
+        </td>
+        <td class="small muted">${r.source}</td>
+      </tr>
+    `).join('');
+    tbody.querySelectorAll('input,select').forEach(el => {
+      el.addEventListener('change', e => {
+        const idx = Number(e.target.closest('tr').dataset.i);
+        clientSc[idx][e.target.dataset.cf] = e.target.value;
+        if (e.target.dataset.cf === 'status') e.target.className = 'sc-select ' + e.target.value;
+        saveClientSc();
+      });
+    });
+  }
+  document.querySelectorAll('#archetypeBtns .chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      curArch = btn.dataset.arch;
+      localStorage.setItem('mz_client_arch', curArch);
+      clientSc = loadClientSc(curArch);
+      renderClientSc();
+    });
+  });
+  document.getElementById('exportClientScBtn').addEventListener('click', () => {
+    const slug = (clientName || curArch).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const blob = new Blob([JSON.stringify({exported_at:new Date().toISOString(), client:clientName || 'TBD', archetype:curArch, scorecard:clientSc}, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `client-scorecard-${slug}-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('resetClientScBtn').addEventListener('click', () => {
+    if (!confirm('Reset template Scorecard klien untuk arketipe ini?')) return;
+    clientSc = ARCH_TEMPLATES[curArch].map(x => ({...x}));
+    saveClientSc(); renderClientSc();
+  });
+  renderClientSc();
+
+  // ---- GOAL CASCADE (3-MONTH -> DIVISION -> INDIVIDUAL -> DAILY) ----
+  const DEFAULT_GC = {
+    mazarin: {
+      biz: 'Mazarin Digital (Internal)',
+      goal: 'Stabilisasi klien aktif, otomasi P1 & kesiapan delegasi Seat 3 (25 Nov 2026 – 24 Feb 2027)',
+      rows: [
+        {div:'Leadership & System (Seat 1)', divTarget:'Rilis mos-web multi-instance & reconcile_ads_pos.py', pic:'Owner', indTarget:'1 modul/perbaikan diuji & catat jam ops harian', status:'on'},
+        {div:'Performance & L10 (Seat 2)', divTarget:'Min. 2–3 klien jalan Weekly L10 Meeting 3 minggu berturut-turut', pic:'Owner / Calon Seat 2', indTarget:'Audit iklan harian & tagih To-Do (>= 80% selesai)', status:'risk'},
+        {div:'Ecosystem & Data (Seat 3)', divTarget:'100% klien terhubung Meta+CRM+POS & stok konten aman', pic:'Owner / Calon Seat 3', indTarget:'0 lag POS >2 hr & jadwal H+1 s/d H+3 terisi', status:'off'}
+      ],
+      daily: [
+        {div:'Seat 1 (Leadership)', pic:'Owner', task:'Review Meja Keputusan & prioritas 90-Day Rocks (15 mnt)', days:[0,0,0,0,0,0,0]},
+        {div:'Seat 1 (Leadership)', pic:'Owner', task:'Catat jam kerja operasi harian nyata (kesiapan rekrut)', days:[0,0,0,0,0,0,0]},
+        {div:'Seat 2 (Performance)', pic:'Owner / Seat 2', task:'Cek radar iklan pagi (CPL, spend limit, Ad errors)', days:[0,0,0,0,0,0,0]},
+        {div:'Seat 2 (Performance)', pic:'Owner / Seat 2', task:'Kirim tindak lanjut WA Integrator / tagih To-Do klien', days:[0,0,0,0,0,0,0]},
+        {div:'Seat 3 (Ecosystem)', pic:'Owner / Seat 3', task:'Cek kelengkapan data (Meta API, CRM, lag POS klien)', days:[0,0,0,0,0,0,0]},
+        {div:'Seat 3 (Ecosystem)', pic:'Owner / Seat 3', task:'Pastikan jadwal tayang IG/FB/Threads H+1 terisi', days:[0,0,0,0,0,0,0]}
+      ]
+    },
+    klien: {
+      biz: '[ISI NAMA BISNIS KLIEN]',
+      goal: '[ISI] Target Besar Omzet / Profit 3 Bulanan (90 Hari)',
+      rows: [
+        {div:'Management / Integrator', divTarget:'[ISI] Target pertumbuhan & kapasitas harian', pic:'[ISI] Koordinator', indTarget:'1x Weekly L10 Meeting & >=80% To-Do selesai', status:'tbd'},
+        {div:'Sales & CS (Closing)', divTarget:'[ISI] Target closing rate & repeat order 90 hari', pic:'[ISI] Admin WA', indTarget:'SLA balas <=5 mnt & 100% FU D0–D7 dieksekusi', status:'tbd'},
+        {div:'Growth & Content', divTarget:'[ISI] Target chat berkualitas / ROAS 90 hari', pic:'[ISI] Konten / Mazarin', indTarget:'100 chat iklan/mgg & stok konten H+1 s/d H+3', status:'tbd'},
+        {div:'Finance & POS', divTarget:'[ISI] Target margin bersih & akurasi kas 90 hari', pic:'[ISI] Admin Finance', indTarget:'Laporan kasir/POS sinkron 0 lag sebelum rapat', status:'tbd'}
+      ],
+      daily: [
+        {div:'Sales & CS', pic:'[ISI] Admin WA', task:'Balas semua chat masuk baru (SLA <= 5 menit)', days:[0,0,0,0,0,0,0]},
+        {div:'Sales & CS', pic:'[ISI] Admin WA', task:'Eksekusi antrean Follow-Up D0–D7 & repeat order', days:[0,0,0,0,0,0,0]},
+        {div:'Sales & CS', pic:'[ISI] Admin WA', task:'Isi status prospek & kolom kecamatan di CRM', days:[0,0,0,0,0,0,0]},
+        {div:'Growth & Content', pic:'[ISI] Konten', task:'Cek stok konten H+1 s/d H+3 sudah terjadwal', days:[0,0,0,0,0,0,0]},
+        {div:'Finance & POS', pic:'[ISI] Finance', task:'Input / unggah transaksi kasir (DP & pelunasan)', days:[0,0,0,0,0,0,0]},
+        {div:'Operations', pic:'[ISI] Koordinator', task:'Cek kapasitas layanan harian & eskalasi hambatan', days:[0,0,0,0,0,0,0]}
+      ]
+    }
+  };
+  let gcScope = 'mazarin';
+  let gcAll = JSON.parse(localStorage.getItem('mz_gc_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_GC));
+  function saveGc(){ localStorage.setItem('mz_gc_v1', JSON.stringify(gcAll)); }
+  function renderGc(){
+    document.querySelectorAll('#gcScopeBtns .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.gcscope === gcScope));
+    const d = gcAll[gcScope];
+    document.getElementById('gcBizName').value = d.biz;
+    document.getElementById('gcMainGoal').value = d.goal;
+    const tb = document.getElementById('gc-tbody');
+    tb.innerHTML = d.rows.map((r, i) => `
+      <tr data-i="${i}">
+        <td><strong>${esc(r.div)}</strong></td>
+        <td><input class="sc-input" data-gf="divTarget" value="${esc(r.divTarget)}"></td>
+        <td><input class="sc-input" data-gf="pic" value="${esc(r.pic)}"></td>
+        <td><input class="sc-input" data-gf="indTarget" value="${esc(r.indTarget)}"></td>
+        <td>
+          <select class="sc-select ${r.status}" data-gf="status">
+            <option value="tbd" ${r.status==='tbd'?'selected':''}>TBD</option>
+            <option value="on" ${r.status==='on'?'selected':''}>On Track</option>
+            <option value="risk" ${r.status==='risk'?'selected':''}>At Risk</option>
+            <option value="off" ${r.status==='off'?'selected':''}>Off Track</option>
+          </select>
+        </td>
+      </tr>
+    `).join('');
+    tb.querySelectorAll('input,select').forEach(el => {
+      el.addEventListener('change', e => {
+        const idx = Number(e.target.closest('tr').dataset.i);
+        d.rows[idx][e.target.dataset.gf] = e.target.value;
+        if (e.target.dataset.gf === 'status') e.target.className = 'sc-select ' + e.target.value;
+        saveGc();
+      });
+    });
+
+    const dtb = document.getElementById('dc-tbody');
+    let totDone = 0, totAll = 0;
+    dtb.innerHTML = d.daily.map((r, ri) => {
+      const done = r.days.reduce((a, b) => a + (b ? 1 : 0), 0);
+      totDone += done; totAll += 7;
+      const pct = Math.round(done / 7 * 100);
+      return `<tr data-ri="${ri}">
+        <td><span class="pill gray">${esc(r.div)}</span></td>
+        <td class="small"><strong>${esc(r.pic)}</strong></td>
+        <td class="small">${esc(r.task)}</td>
+        ${r.days.map((v, di) => `<td class="num"><input type="checkbox" data-di="${di}" ${v?'checked':''} style="accent-color:var(--accent);width:15px;height:15px;cursor:pointer"></td>`).join('')}
+        <td class="num mono"><strong>${pct}%</strong></td>
+      </tr>`;
+    }).join('');
+    dtb.querySelectorAll('input[type="checkbox"]').forEach(chk => {
+      chk.addEventListener('change', e => {
+        const ri = Number(e.target.closest('tr').dataset.ri);
+        const di = Number(e.target.dataset.di);
+        d.daily[ri].days[di] = e.target.checked ? 1 : 0;
+        saveGc(); renderGc();
+      });
+    });
+    const overall = totAll ? Math.round(totDone / totAll * 100) : 0;
+    const badge = document.getElementById('gc-daily-pct');
+    badge.textContent = `${overall}% Selesai (${totDone}/${totAll})`;
+    badge.className = 'pill ' + (overall >= 80 ? 'ok' : overall >= 40 ? 'warn' : 'gray');
+  }
+  document.getElementById('gcBizName').addEventListener('input', e => { gcAll[gcScope].biz = e.target.value; saveGc(); });
+  document.getElementById('gcMainGoal').addEventListener('input', e => { gcAll[gcScope].goal = e.target.value; saveGc(); });
+  document.querySelectorAll('#gcScopeBtns .chip-btn').forEach(btn => btn.addEventListener('click', () => { gcScope = btn.dataset.gcscope; renderGc(); }));
+  document.getElementById('exportGcBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({exported_at:new Date().toISOString(), scope:gcScope, data:gcAll[gcScope]}, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `goal-cascade-${gcScope}-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('resetGcBtn').addEventListener('click', () => {
+    if (!confirm('Reset Goal Cascade & Checklist Harian untuk scope ini?')) return;
+    gcAll[gcScope] = JSON.parse(JSON.stringify(DEFAULT_GC[gcScope]));
+    saveGc(); renderGc();
+  });
+  renderGc();
+
+  // ---- MARKETING IMPACT & LTV CALCULATOR ----
+  const DEFAULT_IMP = {
+    mazarin: {
+      spend:'', newLeads:'', newBuyers:'', newRev:'',
+      repeatBuyers:'', repeatRev:'', totalCustBase:'',
+      avgFreq:'1', retMonths:'6', refLeads:'', partnerOrders:'', partnerRev:''
+    },
+    klien: {
+      spend:'', newLeads:'', newBuyers:'', newRev:'',
+      repeatBuyers:'', repeatRev:'', totalCustBase:'',
+      avgFreq:'2', retMonths:'12', refLeads:'', partnerOrders:'', partnerRev:''
+    }
+  };
+  let impScope = 'mazarin';
+  let impAll = JSON.parse(localStorage.getItem('mz_imp_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_IMP));
+  function saveImp(){ localStorage.setItem('mz_imp_v1', JSON.stringify(impAll)); }
+
+  const IMP_FIELDS = [
+    {k:'spend', label:'Total Belanja Marketing / Ads (Rp)', kind:'Leading'},
+    {k:'newLeads', label:'Jumlah Leads Baru (total / dari iklan)', kind:'Leading'},
+    {k:'newBuyers', label:'Customer Baru (Closing Order Lunas)', kind:'Lagging'},
+    {k:'newRev', label:'Omzet dari Customer Baru (Rp)', kind:'Lagging'},
+    {k:'repeatBuyers', label:'Existing Customer yang Repeat Order', kind:'Lagging'},
+    {k:'repeatRev', label:'Omzet dari Repeat Order (Rp)', kind:'Lagging'},
+    {k:'totalCustBase', label:'Total Database Customer Aktif', kind:'Lagging'},
+    {k:'avgFreq', label:'Estimasi Frekuensi Beli / Tahun (x)', kind:'Lagging'},
+    {k:'retMonths', label:'Estimasi Masa Retensi (bulan)', kind:'Lagging'},
+    {k:'refLeads', label:'Leads Baru dari Referral Existing Cust', kind:'Leading'},
+    {k:'partnerOrders', label:'Order / Transaksi via Mitra / Reseller', kind:'Lagging'},
+    {k:'partnerRev', label:'Omzet Terdampak ke Mitra (Rp)', kind:'Lagging'}
+  ];
+
+  const numOrNull = v => {
+    const s = String(v ?? '').trim();
+    if (s === '') return null;
+    const n = Number(s.replace(/[^0-9.\-]/g,''));
+    return Number.isFinite(n) ? n : null;
+  };
+  const fmtRp = v => v == null ? 'TBD' : 'Rp' + Math.round(v).toLocaleString('id-ID');
+  const fmtPct = v => v == null ? 'TBD' : (v * 100).toFixed(1).replace('.',',') + '%';
+  const fmtX = v => v == null ? 'TBD' : v.toFixed(2).replace('.',',') + 'x';
+
+  function renderImp(){
+    document.querySelectorAll('#impScopeBtns .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.impscope === impScope));
+    const d = impAll[impScope];
+    const inBody = document.getElementById('imp-inputs-body');
+    inBody.innerHTML = IMP_FIELDS.map(f => `
+      <tr>
+        <td class="small"><strong>${f.label}</strong></td>
+        <td><span class="pill ${f.kind==='Leading'?'s1':'s3'}">${f.kind}</span></td>
+        <td class="num"><input class="sc-input" style="max-width:140px;text-align:right" data-ik="${f.k}" placeholder="TBD" value="${esc(d[f.k])}"></td>
+      </tr>
+    `).join('');
+    inBody.querySelectorAll('input').forEach(inp => {
+      inp.addEventListener('change', e => {
+        impAll[impScope][e.target.dataset.ik] = e.target.value;
+        saveImp();
+        calcImp();
+      });
+    });
+    calcImp();
+  }
+
+  function calcImp(){
+    const d = impAll[impScope];
+    const spend = numOrNull(d.spend);
+    const leads = numOrNull(d.newLeads);
+    const newB = numOrNull(d.newBuyers);
+    const newRev = numOrNull(d.newRev);
+    const repB = numOrNull(d.repeatBuyers);
+    const repRev = numOrNull(d.repeatRev);
+    const base = numOrNull(d.totalCustBase);
+    const freq = numOrNull(d.avgFreq);
+    const retM = numOrNull(d.retMonths);
+    const partRev = numOrNull(d.partnerRev);
+
+    const cpl = (spend != null && leads != null && leads > 0) ? spend / leads : null;
+    const cvr = (newB != null && leads != null && leads > 0) ? newB / leads : null;
+    const cac = (spend != null && newB != null && newB > 0) ? spend / newB : null;
+    const aovNew = (newRev != null && newB != null && newB > 0) ? newRev / newB : null;
+    const aovRep = (repRev != null && repB != null && repB > 0) ? repRev / repB : null;
+    const repRate = (repB != null && base != null && base > 0) ? repB / base : null;
+    const aovForLtv = aovRep ?? aovNew;
+    const ltv = (aovForLtv != null && freq != null && retM != null) ? aovForLtv * freq * (retM / 12) : null;
+    const ltvCac = (ltv != null && cac != null && cac > 0) ? ltv / cac : null;
+    const totalRev = (newRev != null || repRev != null || partRev != null) ? (newRev || 0) + (repRev || 0) + (partRev || 0) : null;
+    const roasNew = (newRev != null && spend != null && spend > 0) ? newRev / spend : null;
+    const roasBlend = (totalRev != null && spend != null && spend > 0) ? totalRev / spend : null;
+    const repShare = (repRev != null && totalRev != null && totalRev > 0) ? repRev / totalRev : null;
+    const partShare = (partRev != null && totalRev != null && totalRev > 0) ? partRev / totalRev : null;
+
+    document.getElementById('imp-cpl').textContent = fmtRp(cpl);
+    document.getElementById('imp-cac').textContent = fmtRp(cac);
+    document.getElementById('imp-ltv').textContent = fmtRp(ltv);
+    document.getElementById('imp-ltv-ratio').textContent = `LTV : CAC = ${fmtX(ltvCac)} (target sehat ≥ 3x)`;
+    document.getElementById('imp-roas').textContent = fmtX(roasBlend);
+    document.getElementById('imp-rev-mix').textContent = totalRev == null ? 'New + Repeat + Mitra' : `Total Omzet: ${fmtRp(totalRev)}`;
+
+    const rows = [
+      ['CPL (Biaya per Lead Baru)', 'Leading', fmtRp(cpl)],
+      ['Conversion Rate (Lead → Customer Baru)', 'Lagging', fmtPct(cvr)],
+      ['CAC (Biaya Akuisisi Customer Baru)', 'Lagging', fmtRp(cac)],
+      ['AOV Customer Baru', 'Lagging', fmtRp(aovNew)],
+      ['ROAS Akuisisi Baru (New Rev ÷ Spend)', 'Lagging', fmtX(roasNew)],
+      ['Repeat Order Rate (Repeat ÷ Database)', 'Lagging', fmtPct(repRate)],
+      ['AOV Repeat Order', 'Lagging', fmtRp(aovRep)],
+      ['Porsi Omzet Repeat Order', 'Lagging', fmtPct(repShare)],
+      ['Estimasi LTV Gross (AOV × Freq × Retensi)', 'Lagging', fmtRp(ltv)],
+      ['Rasio LTV : CAC', 'Lagging', fmtX(ltvCac)],
+      ['Total Omzet Terdampak (New + Repeat + Mitra)', 'Lagging', fmtRp(totalRev)],
+      ['Porsi Dampak Omzet ke Mitra', 'Lagging', fmtPct(partShare)],
+      ['ROAS Blended (Total Omzet ÷ Spend)', 'Lagging', fmtX(roasBlend)]
+    ];
+    document.getElementById('imp-results-body').innerHTML = rows.map(r => `
+      <tr>
+        <td class="small"><strong>${r[0]}</strong></td>
+        <td><span class="pill ${r[1]==='Leading'?'s1':'s3'}">${r[1]}</span></td>
+        <td class="num mono"><strong>${r[2]}</strong></td>
+      </tr>
+    `).join('');
+  }
+
+  document.querySelectorAll('#impScopeBtns .chip-btn').forEach(btn => btn.addEventListener('click', () => { impScope = btn.dataset.impscope; renderImp(); }));
+  document.getElementById('exportImpBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({exported_at:new Date().toISOString(), scope:impScope, inputs:impAll[impScope]}, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `marketing-impact-${impScope}-${new Date().toISOString().slice(0,10)}.json`; a.click(); URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('resetImpBtn').addEventListener('click', () => {
+    if (!confirm('Reset input Impact & LTV untuk scope ini?')) return;
+    impAll[impScope] = JSON.parse(JSON.stringify(DEFAULT_IMP[impScope]));
+    saveImp(); renderImp();
+  });
+  renderImp();
+
+  // ---- FUNNEL & ORG CHECKLIST (9 FUNCTIONS) ----
+  const FUNNEL_ORG = [
+    {no:1, div:'Campaign & Promo Strategy', funnel:'Lintas', label:'Lintas Funnel', pic:'Campaign Strategist / Owner',
+      lead:'Kalender campaign 30–90 hr terisi; brief promo selesai H-7; HPP & margin dicek',
+      lag:'Omzet per campaign; uplift transaksi; margin bersih promo',
+      daily:'Monitor progres campaign berjalan & jawab eskalasi penawaran dari CS/Ads',
+      weekly:'Susun tema promo, bundling, kuota & 1 lembar Campaign Brief ke semua divisi; evaluasi pasca-campaign',
+      handoff:'Content, Ads Testing, Lead Magnet, Activation, CS'},
+    {no:2, div:'Lead Magnet & Produk Digital', funnel:'MOFU', label:'TOFU → MOFU', pic:'Product Lab + Copy/Design + Automation',
+      lead:'Jumlah umpan aktif (ebook/checklist/template/mini-guide); pengiriman otomatis & tag CRM jalan',
+      lag:'Jumlah download/klaim; % pengambil umpan yg lanjut chat / beli produk utama (BOFU)',
+      daily:'Cek bot kirim otomatis / Comment-to-DM lancar & tag sumber lead masuk CRM',
+      weekly:'Evaluasi kualitas prospek dari umpan (bukan sekadar pemburu gratis); iterasi isi atau jembatan offer',
+      handoff:'Organic, Ads Testing, CS / Retention'},
+    {no:3, div:'Growth & Content Production', funnel:'TOFU', label:'TOFU – MOFU', pic:'Strategist, Video Editor, Designer, Social Admin',
+      lead:'Produksi aset harian; buffer stok H+1 s/d H+3 terjadwal; variasi hook baru',
+      lag:'Reach, ThruPlay/View 3s, Save/Share, Kunjungan Profil',
+      daily:'Produksi min. 1 aset; pastikan pos hari ini tayang & H+1 terjadwal; cek kualitas visual & aturan brand',
+      weekly:'Rapat tema konten mingguan (mix TOFU/MOFU/BOFU); audit stok 3 hari ke depan',
+      handoff:'Ads Testing (kreatif pemenang), Organic & Community'},
+    {no:4, div:'Performance Ads — Testing', funnel:'TOFU', label:'TOFU – MOFU', pic:'Creative & Testing Specialist',
+      lead:'Jumlah kreatif/hook/audiens baru diuji; draf status PAUSED siap; kode sumber CTWA terpasang',
+      lag:'Win-rate kreatif; CPL sementara; CTR; kualitas chat awal (HQL)',
+      daily:'Cek iklan uji 24–72 jam (tanpa Ad errors); tandai kandidat cut-loss; cek atribusi kode WA',
+      weekly:'Siapkan batch uji baru dari ide CS & konten ramai; serahkan Winning Ads ke Ads Scaling; arsipkan pelajaran',
+      handoff:'Ads Scaling (hanya pemenang yg lolos CRM)'},
+    {no:5, div:'Performance Ads — Scaling', funnel:'BOFU', label:'MOFU – BOFU', pic:'Scaling & Budget Controller',
+      lead:'Spending limit aman; frekuensi terjaga; kapasitas harian & SLA CS dicek sebelum naik budget',
+      lag:'Volume chat/mgg (>=100 target akun); CAC; ROAS; Omzet riil POS; LTV:CAC',
+      daily:'Cek spending limit akun, frekuensi, CPL harian, performa BOFU retargeting, & antrean CS',
+      weekly:'Rekonsiliasi Ads ↔ CRM ↔ POS; ajukan Scale-Up (+15–25% vertikal/horizontal) atas izin Owner; rotasi kreatif cadangan',
+      handoff:'Sales & CS, Tracking & Finance/POS'},
+    {no:6, div:'Activation, Giveaway & Mitra', funnel:'TOFU', label:'TOFU – BOFU', pic:'Activation & Partnership Specialist',
+      lead:'Jumlah KOL/mitra dihubungi & aktif; jumlah aktivasi/giveaway jalan; wajib ada selipan utas value lengkap di tiap thread promo/giveaway',
+      lag:'Leads baru dari aktivasi/event; order via kode/link mitra; pembeli reguler yg masuk dari utas giveaway/promo (tanpa ikut promo)',
+      daily:'Follow-up mitra/KOL/peserta aktivasi; pastikan link/kode promo unik aktif & selipan utas value lengkap terpasang di thread giveaway/promo',
+      weekly:'Jalankan/siapkan min. 1 aktivasi non-iklan (Giveaway, kolaborasi lokal, referral, event); evaluasi berapa peserta yg lanjut beli reguler',
+      handoff:'Sales & CS (follow-up peserta relevan), Tracking'},
+    {no:7, div:'Organic Leads & Community', funnel:'MOFU', label:'TOFU – MOFU', pic:'Organic Growth & Community Specialist (Seat 3)',
+      lead:'10 post Threads/hari (4 TOFU + 4 MOFU + 2 BOFU, batch 70/mgg); tiap thread pemancing interaksi/giveaway/promo wajib punya selipan utas value lengkap; Google Maps & ulasan asli',
+      lag:'Jumlah leads organik (DM/WA/Maps/bio); % leads dari selipan value lengkap (pembeli non-promo); rating Google Maps',
+      daily:'Pastikan 10 post Threads/hari terjadwal + tiap thread pemancing interaksi/promo/giveaway disertai selipan utas value lengkap (pola Self Photo); balas komentar/DM trigger',
+      weekly:'Siapkan batch 70 draf Threads/minggu; cek insight Google Maps; evaluasi thread pemancing mana yang paling banyak menghasilkan pembeli reguler',
+      handoff:'Sales & CS, Content (bahan ide baru)'},
+    {no:8, div:'Sales, CS & Retention', funnel:'BOFU', label:'MOFU → BOFU + LTV', pic:'CS Frontliner & Retention Specialist',
+      lead:'SLA balas <= 5 menit; % antrean FU D0–D7 dieksekusi; jumlah kontak reaktivasi D20+; input kecamatan CRM',
+      lag:'Conversion Rate; Customer Baru; Repeat Order Rate; Referral baru; Ulasan asli masuk',
+      daily:'Balas chat baru (<=5 mnt); label sumber & kecamatan di CRM; eksekusi FU D0–D7 & reaktivasi D20+; tindak lanjut mitra',
+      weekly:'Audit chat bocor/keberatan harga; kirim rangkuman keberatan & testimoni asli ke Content/Strategist',
+      handoff:'Finance/POS, Content (testimoni), Campaign Strategist'},
+    {no:9, div:'Tracking, Data & Finance/POS', funnel:'Lintas', label:'Lintas Funnel', pic:'Tracking Analyst & Admin Kasir/Finance',
+      lead:'% link/template berkode sumber; 0 error Pixel/CPAS/webhook; jadwal unggah POS tepat waktu',
+      lag:'% leads beratribusi jelas; selisih Ads↔CRM↔POS = 0; data pra-rapat 100%; Margin bersih',
+      daily:'Cek health Pixel/CPAS/webhook & format tanggal CRM; input DP/pelunasan (pisah Baru vs Repeat vs Mitra)',
+      weekly:'Rekonsiliasi penuh ke tab Marketing_Impact & Scorecard; kunci lag POS = 0 hari sebelum L10 Meeting',
+      handoff:'Overview / Weekly L10 Meeting (Owner & Integrator)'}
+  ];
+
+  function renderFunnel(filter){
+    const tb = document.getElementById('fn-tbody');
+    const rows = FUNNEL_ORG.filter(r => filter === 'all' || r.funnel === filter);
+    const pillCls = f => f === 'TOFU' ? 's1' : f === 'MOFU' ? 's2' : f === 'BOFU' ? 's3' : 'gray';
+    tb.innerHTML = rows.map(r => `
+      <tr>
+        <td class="mono"><strong>${r.no}</strong></td>
+        <td><strong>${r.div}</strong></td>
+        <td><span class="pill ${pillCls(r.funnel)}">${r.label}</span></td>
+        <td class="small">${r.pic}</td>
+        <td class="small">${r.lead}</td>
+        <td class="small">${r.lag}</td>
+        <td class="small">${r.daily}</td>
+        <td class="small">${r.weekly}</td>
+        <td class="small muted">${r.handoff}</td>
+      </tr>
+    `).join('');
+  }
+  renderFunnel('all');
+  document.querySelectorAll('#fnFilterBtns .chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#fnFilterBtns .chip-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFunnel(btn.dataset.fnf);
+    });
+  });
+
+  // ---- CORE PROCESSES (20/80) PER STAFF & KATEGORI + VISUAL DIAGRAM + GWC ----
+  const DEFAULT_PROCS = [
+    {id:'st_owner', cat:'Leadership & Strategy', staff:'Owner / Visionary & System Builder (Seat 1)', supervisor:'Self / Board Review',
+      title:'1. Weekly Decision & Capacity Gate', fba:'Sebagian',
+      tools:'mos_orchestrator_radar.py (Meja Keputusan) · titik_aman.py · mos-web (/kartu-skor, /level-10) · Telegram CEO Bot',
+      manual:'Review Meja Keputusan 15 mnt/hr · Izin Publish iklan & Scale budget · Kunci kapasitas harian & HPP · Catat jam kerja operasi nyata',
+      steps:[
+        'Review Meja Keputusan 15 mnt/hari & beri izin Publish / Scale budget (tidak diserahkan ke bot)',
+        'Kunci batas kapasitas layanan harian & HPP sebelum promo atau scaling dijalankan',
+        'Catat jam kerja operasi harian nyata (syarat kesiapan rekrut Seat 2 & 3)',
+        'Ikuti/pimpin Weekly L10 Meeting & putuskan Issues P1'
+      ],
+      nodes:[
+        {type:'auto', title:'Radar Harian (0 Token)', sub:'mos_orchestrator_radar.py + titik_aman.py'},
+        {type:'manual', title:'Meja Keputusan (15m)', sub:'Owner cek merah/kuning & kapasitas'},
+        {type:'gate', title:'Gate Pengawas (Owner)', sub:'Izin eksplisit Publish / Scale / Promo'},
+        {type:'manual', title:'Catat Jam Ops & L10', sub:'Isi log jam ops + pimpin IDS P1'},
+        {type:'out', title:'Bukti & Keputusan', sub:'0 aksi live liar + To-Do 7 hari'}
+      ],
+      proof:'Log jam ops mingguan terisi + 0 perubahan sistem live tanpa persetujuan'},
+    {id:'st_strat', cat:'Leadership & Strategy', staff:'Campaign, Promo & Lead Magnet Strategist', supervisor:'Owner / Integrator',
+      title:'2. 1-Page Brief & Jembatan Lead Magnet', fba:'Belum',
+      tools:'social_listening.py · knowledge_base.py · client_config_<kode>.json · Template 1-Page Brief & Product Lab',
+      manual:'Riset kebutuhan nyata & sudut penawaran · Hitung HPP/margin promo · Buat jembatan 1 langkah Lead Magnet -> produk utama · Jaga downsell privat',
+      steps:[
+        'Tetapkan target, penawaran utama, kuota & margin bersih promo di 1 lembar Brief H-7',
+        'Rancang Lead Magnet / Produk Digital dengan jembatan 1 langkah jelas ke produk utama',
+        'Serahkan brief ke Content, Ads Testing, Activation & CS sebelum aset diproduksi',
+        'Jaga pagar: promo pusat tidak merusak harga mitra & downsell tetap privat di CS'
+      ],
+      nodes:[
+        {type:'auto', title:'Input Riset & CRM', sub:'social_listening.py + keberatan CRM'},
+        {type:'manual', title:'Rancang Offer & HPP', sub:'Susun 1-Page Brief + jembatan produk'},
+        {type:'gate', title:'Cek Pagar & Margin', sub:'Tanpa bocor downsell + aman utk mitra'},
+        {type:'manual', title:'Distribusi Brief (H-7)', sub:'Serahkan ke Content, Ads, Activation, CS'},
+        {type:'out', title:'Bukti & Output', sub:'Brief H-7 + % klaim umpan lanjut BOFU'}
+      ],
+      proof:'Campaign Brief terbit H-7 + % pengambil Lead Magnet lanjut ke BOFU terukur'},
+    {id:'st_content', cat:'Growth, Content & Organic', staff:'Content Creator, Video Editor & Social Admin', supervisor:'Seat 3 / Ecosystem Ops',
+      title:'3. Batch Produksi & Buffer Stok H+1 s/d H+3', fba:'Belum',
+      tools:'terima_file_hp.py · raw_footage_organizer.py · content-editor (server.py/onetake.py) · hyperframes-studio · content_guardrails.py · mbs_bulk_uploader.py (--fill-only) · tiktok_studio_uploader.py',
+      manual:'Rekam/ambil footage asli · Pilih sudut cerita & hook · Cek visual/suara tidak kaku · Beri izin --live saat jadwal diupload',
+      steps:[
+        'Ambil bahan konten dari pertanyaan nyata CS, testimoni asli & data riset',
+        'Produksi batch mingguan (campuran TOFU, MOFU, BOFU sesuai brand guideline)',
+        'Loloskan cek pagar aturan (tanpa klaim palsu, tanpa istilah terlarang, tanpa downsell)',
+        'Jadwalkan buffer minimal H+1 s/d H+3 agar jadwal IG/FB besok tidak pernah 0'
+      ],
+      nodes:[
+        {type:'auto', title:'Terima & Rapikan Bahan', sub:'terima_file_hp.py + raw_footage_organizer'},
+        {type:'manual', title:'Produksi & Edit', sub:'content-editor / hyperframes + sentuhan manusia'},
+        {type:'auto', title:'Validasi Pagar & Antre', sub:'content_guardrails.py + mbs_bulk --fill-only'},
+        {type:'gate', title:'Cek Stok H+1 s/d H+3', sub:'Seat 3 + izin --live sebelum jadwal tayang'},
+        {type:'out', title:'Bukti Buffer Aman', sub:'Stok besok >= 3 aset/hari (0 kosong)'}
+      ],
+      proof:'Stok jadwal IG/FB besok >= 3 aset/hari (tidak pernah 0 di Data_Matrix)'},
+    {id:'st_organic', cat:'Growth, Content & Organic', staff:'Organic Growth & Threads Specialist', supervisor:'Seat 3 / Ecosystem Ops',
+      title:'4. 10 Utas/Hari + Selipan Value Lengkap', fba:'Sebagian',
+      tools:'halal_threads_engine.py · repliz_api_client.py · threads_content_planner.py · threads_outreach.py · status_sync.py · performance_log.py',
+      manual:'Validasi topik minat & campaign aktif · Tulis/edit selipan utas value lengkap (pola Self Photo) · Balas komentar & DM secara manusiawi (identitas asli) · Cek ulasan Google Maps',
+      steps:[
+        'Jadwalkan batch 70 utas/mgg (4 TOFU+4 MOFU+2 BOFU; slot 08.00 WIB pakai Polling A/B/C + kota)',
+        'Post pembuka bebas link agar jangkauan algoritma tetap maksimal',
+        'Tiap thread interaksi/giveaway/promo wajib sisipkan Balasan #1 Value Lengkap (pola Self Photo)',
+        'Pasang link WA/Quiz berkode (?src= / THR-*) di Balasan #1/#2 & balas komentar Value-First'
+      ],
+      nodes:[
+        {type:'manual', title:'Susun 70 Utas + Selipan', sub:'4 TOFU+4 MOFU+2 BOFU + Balasan #1 Value'},
+        {type:'auto', title:'Audit Syariah & Jadwal', sub:'halal_threads_engine + repliz_api_client'},
+        {type:'gate', title:'Cek Kuota & Etika', sub:'10/hr aman, bebas link di post #1, identitas asli'},
+        {type:'manual', title:'Balas Komentar & Maps', sub:'Value-First + arahkan ke link ?src=/THR-*'},
+        {type:'out', title:'Bukti & Output', sub:'10 utas/hr + leads non-promo terlacak'}
+      ],
+      proof:'10 utas/hari tayang + 100% utas pemancing punya selipan value + leads non-promo terlacak'},
+    {id:'st_activ', cat:'Growth, Content & Organic', staff:'Activation, Giveaway & Partnership Specialist', supervisor:'Seat 2 / Performance Lead',
+      title:'5. Aktivasi Non-Iklan & Filter Reguler', fba:'Belum',
+      tools:'Generator link ?src=collab_ / THR-GA-* · Kit Konten Mitra · CRM tag kode sumber · Slot Voucher Web Katalog',
+      manual:'Jalin komunikasi personal ke KOL/mitra lokal · Negosiasi voucher/kolaborasi antar-bisnis · Saring peserta giveaway (pisahkan pemburu hadiah vs prospek) · Kirim hadiah asli & dokumentasi UGC',
+      steps:[
+        'Jalankan min. 1 aktivasi/minggu (Giveaway terstruktur, KOL, event, mitra) berkode sumber unik',
+        'Pasang selipan value lengkap agar peserta tetap mengenal & tertarik beli produk reguler',
+        'Kirim kit konten, aturan harga, & materi promosi ke mitra/KOL aktif',
+        'Saring peserta aktivasi (pisahkan pemburu hadiah vs prospek relevan) ke antrean CS'
+      ],
+      nodes:[
+        {type:'manual', title:'Pilih Mitra / Aktivasi', sub:'KOL lokal, Giveaway, atau Partner Voucher'},
+        {type:'auto', title:'Pasang Kode & Slot Web', sub:'URL ?src=collab_* / THR-GA-* + kill-switch'},
+        {type:'gate', title:'Cek Kontrol & Margin', sub:'Kuota, expiry, & selipan value lengkap'},
+        {type:'manual', title:'Saring & Serah ke CS', sub:'Pisahkan pemburu hadiah -> antrean CS'},
+        {type:'out', title:'Bukti & Output', sub:'Leads mitra + pembeli reguler non-promo'}
+      ],
+      proof:'Leads/order berkode mitra & aktivasi tercatat + konversi peserta giveaway ke pembeli reguler'},
+    {id:'st_ads_test', cat:'Performance Ads', staff:'Ads Testing Specialist (Creative & Audience)', supervisor:'Seat 2 / Performance Lead',
+      title:'6. Micro-Testing 1 Variabel & Cut-Loss 24–72 Jam', fba:'Belum',
+      tools:'mos_ads.py · ads_campaign_scaffold.py · ads_creative_tester.py · ads_linter_guard.py · ads_verdict_engine.py',
+      manual:'Pilih sudut pesan & 3 kreatif komplementer · Pastikan pesan CTWA berkode cocok · Review keputusan Cut-Loss (cek dulu apakah ada closing besar di CRM sebelum matikan) · Izin Publish dari Owner',
+      steps:[
+        'Buat draf status PAUSED: 1 variabel uji, kode sumber CTWA terpasang, jam tayang ikut CS/bot',
+        'Jalankan modal uji terkontrol setelah disetujui Owner',
+        'Cut-loss wajib di 24j (0 chat / CTR link <0,4%) atau 48–72j (CPR >2x batas)',
+        'Serahkan hanya Winning Ads yang terbukti menghasilkan HQL/closing di CRM ke Scaling'
+      ],
+      nodes:[
+        {type:'manual', title:'Pilih 1 Variabel Uji', sub:'Hook/Sudut/Audiens + cek pesan CTWA'},
+        {type:'auto', title:'Pasang Draf PAUSED', sub:'ads_creative_tester.py + linter_guard'},
+        {type:'gate', title:'Izin Publish (Owner)', sub:'Tak ada iklan aktif tanpa persetujuan'},
+        {type:'auto', title:'Radar Cut-Loss 24–72j', sub:'ads_verdict_engine.py + cek HQL CRM'},
+        {type:'out', title:'Winning Ads ke Scaling', sub:'0 iklan boncos >72j + log belajar'}
+      ],
+      proof:'0 iklan boncos lolos >72 jam + catatan pelajaran testing mingguan terisi'},
+    {id:'st_ads_scale', cat:'Performance Ads', staff:'Ads Scaling & Budget Controller', supervisor:'Seat 2 / Owner',
+      title:'7. 5 Gerbang Scale-Up & Proteksi Akun Pemenang', fba:'Belum',
+      tools:'ads_winners.py · ads_scale_builder.py (draf PAUSED) · portfolio_ads_radar.py · meta_alarm.py · zonasi_wilayah.py',
+      manual:'Cek kondisi payment/spending limit bersama Owner · Konfirmasi kapasitas harian tim/produksi (<85%) · Validasi ROAS & margin riil bersama Finance · Eksekusi kenaikan budget +15–25% atas izin Owner',
+      steps:[
+        'Cek spending limit akun, Ad errors, & frekuensi harian (pemenang tidak boleh mati mendadak)',
+        'Cek kapasitas layanan (<85% slot) & SLA CS (<=5 mnt) sebelum ajukan tambah budget',
+        'Rekonsiliasi mingguan Ads <-> CRM <-> POS untuk pastikan ROAS & CAC riil untung',
+        'Ajukan Scale +15–25% (vertikal/horizontal) hanya jika 5 Gerbang hijau & atas izin Owner'
+      ],
+      nodes:[
+        {type:'auto', title:'Pantau Pemenang & Limit', sub:'ads_winners.py + meta_alarm.py'},
+        {type:'gate', title:'Cek 5 Gerbang Scale', sub:'CPR, Akun, CRM/POS, SLA CS, Kapasitas <85%'},
+        {type:'auto', title:'Siapkan Draf Scale', sub:'ads_scale_builder.py (status PAUSED)'},
+        {type:'manual', title:'Persetujuan Owner', sub:'Owner setujui +15–25% atau duplikasi'},
+        {type:'out', title:'Pertumbuhan Aman', sub:'0 pemenang mati limit + profit terjaga'}
+      ],
+      proof:'0 pemenang mati karena limit akun + semua scaling melewati 5 Gerbang hijau'},
+    {id:'st_cs', cat:'Sales, CS & Retention', staff:'CS Frontliner & Retention Specialist', supervisor:'Koordinator CS / Integrator',
+      title:'8. SLA <=5 Menit + Kualifikasi + FU D0–D7 & D20+', fba:'Sebagian',
+      tools:'Webhook Kirimdev (kirimdev-webhook.php/.js) · CRM Apps Script (antrean CS, label H4/H20) · Human Mode Auto-Pause',
+      manual:'Balas percakapan hangat & gali kebutuhan/HPL · Isi kolom kecamatan & status prospek di CRM · Tawarkan solusi pengunci / downsell privat · Hubungi database lama (D20+) & minta ulasan asli',
+      steps:[
+        'Balas semua chat baru <=5 menit; isi label sumber & kolom kecamatan baku di CRM',
+        'Gali kebutuhan & bangun value sebelum sebut harga; downsell rahasia hanya di jalur privat',
+        'Eksekusi antrean Follow-Up D0–D7 dengan pengunci tindakan (tahan slot/DP ringan)',
+        'Hubungi database lama (D20+) untuk repeat order, referral & minta ulasan Google Maps asli'
+      ],
+      nodes:[
+        {type:'auto', title:'Webhook Tangkap Lead', sub:'Kirimdev -> CRM + catat kode sumber'},
+        {type:'manual', title:'Balas <=5m & Kualifikasi', sub:'Human Mode aktif; gali kebutuhan + area'},
+        {type:'gate', title:'Pengunci & Pagar Privat', sub:'Booking Lock/Tahan Slot; downsell privat'},
+        {type:'auto', title:'Antrean FU D0–D7 & D20+', sub:'CRM tandai jadwal follow-up & reorder'},
+        {type:'out', title:'Closing, Repeat & Ulasan', sub:'Unreplied=0 + kontak D20+ tercatat'}
+      ],
+      proof:'Median SLA <=5 mnt; chat belum dibalas = 0; kontak database lama (D20+) tercatat'},
+    {id:'st_track', cat:'Tracking & Finance', staff:'Tracking Analyst & Admin Kasir/Finance', supervisor:'Integrator / Seat 2',
+      title:'9. Pra-Tayang Anti-Blind & Rekonsiliasi POS (Lag = 0)', fba:'Belum',
+      tools:'reconcile_ads_pos.py · luna_pos_sync.py · crm_ads_pull.py · meta_api_pull.py · KartuSkorImport.js (clasp-uji) · mos-web (/laporan-harian)',
+      manual:'Pasang & uji Pixel/CAPI/CPAS + kode di tombol web baru · Ekspor & unggah file kasir manual (jika POS tanpa API seperti Luna POS) · Koreksi salah tanggal DD/MM · Pisahkan transaksi Baru/Repeat/Mitra',
+      steps:[
+        'Pasang & uji Pixel/CAPI/CPAS + kode sumber (?src= / THR-) di semua tombol WA/bio/web sebelum tayang',
+        'Input/unggah ekspor kasir rutin (pisah Customer Baru vs Repeat Order vs Order Mitra)',
+        'Tarik data Ads + CRM + POS ke Marketing_Impact & Scorecard (kosong = TBD, bukan 0)',
+        'Pastikan lag POS = 0 hari & leads tanpa asal turun setiap minggu sebelum L10 Meeting'
+      ],
+      nodes:[
+        {type:'manual', title:'Pasang Kode & Ekspor POS', sub:'Uji Pixel/CAPI/WA + unggah ekspor kasir'},
+        {type:'auto', title:'Tarik & Rekonsiliasi', sub:'reconcile_ads_pos.py + luna_pos_sync.py'},
+        {type:'gate', title:'Audit Kejujuran Data', sub:'0 salah DD/MM, kosong=TBD (bukan 0)'},
+        {type:'auto', title:'Update Kartu Skor', sub:'KartuSkorImport.js -> Scorecard & Impact'},
+        {type:'out', title:'Siap Rapat L10', sub:'Lag POS = 0 hr + CAC & LTV terhitung'}
+      ],
+      proof:'0 error tracking; lag POS = 0 hari; kolom Order Lunas, Omzet, CAC & LTV:CAC terisi'}
+  ];
+  const DEFAULT_GWC = [
+    {seat:'Seat 1 · Visionary & System', pic:'Owner', rp:'Ya', g:'Ya', w:'Ya', c:'Terbatas', note:'Masih merangkap Seat 2 & 3; jam ops harian perlu diukur'},
+    {seat:'Seat 2 · Performance / Integrator', pic:'Belum ada (Owner)', rp:'TBD', g:'Ya', w:'Ya', c:'Tidak', note:'Kapasitas terpecah; perlu runbook & kandidat Seat 2'},
+    {seat:'Seat 3 · Ecosystem Ops', pic:'Belum ada (Owner)', rp:'TBD', g:'Ya', w:'Ya', c:'Tidak', note:'Prioritas rekrut pertama setelah Scorecard 3 mgg rutin'},
+    {seat:'CS & Finance Klien (Template)', pic:'Tim Klien', rp:'TBD', g:'TBD', w:'TBD', c:'TBD', note:'Evaluasi per klien saat minggu ke-1 onboarding'}
+  ];
+  let procCatFilter = 'all';
+  let activeDiagId = 'overview_all';
+  let procState = JSON.parse(localStorage.getItem('mz_proc_v4') || 'null') || {procs: DEFAULT_PROCS, gwc: DEFAULT_GWC};
+  function saveProc(){ localStorage.setItem('mz_proc_v4', JSON.stringify(procState)); }
+
+  function renderFlowSvg(nodes){
+    const w = 1040, h = 152, boxW = 178, boxH = 98, gap = 26, startX = 16, y = 26;
+    const colors = {
+      auto:  {bg:'#E6EEFF', stroke:'#2F6FED', badge:'#1F4FB8', lbl:'OTOMASI / TOOL'},
+      manual:{bg:'#FEF3C7', stroke:'#D97706', badge:'#92400E', lbl:'WAJIB MANUAL'},
+      gate:  {bg:'#EFE8FF', stroke:'#8B5CF6', badge:'#6A3FD6', lbl:'PENGAWAS / GATE'},
+      out:   {bg:'#E1F1E8', stroke:'#1D9E75', badge:'#0E7A58', lbl:'OUTPUT / BUKTI'}
+    };
+    let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" style="min-width:860px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">`;
+    svg += `<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#64748B"/></marker></defs>`;
+    nodes.forEach((n, idx) => {
+      const x = startX + idx * (boxW + gap);
+      const c = colors[n.type] || colors.auto;
+      svg += `<rect x="${x}" y="${y}" width="${boxW}" height="${boxH}" rx="12" fill="${c.bg}" stroke="${c.stroke}" stroke-width="2"/>`;
+      svg += `<rect x="${x+10}" y="${y+10}" width="${boxW-20}" height="18" rx="9" fill="${c.stroke}"/>`;
+      svg += `<text x="${x + boxW/2}" y="${y+22.5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">${c.lbl}</text>`;
+      svg += `<text x="${x + boxW/2}" y="${y+48}" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="12.5" font-weight="700" fill="#0F2A3D">${esc(n.title.slice(0,24))}</text>`;
+      const sub1 = n.sub.slice(0, 27), sub2 = n.sub.slice(27, 54);
+      svg += `<text x="${x + boxW/2}" y="${y+68}" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#334155">${esc(sub1)}</text>`;
+      if (sub2) svg += `<text x="${x + boxW/2}" y="${y+82}" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#334155">${esc(sub2)}</text>`;
+      if (idx < nodes.length - 1) {
+        const ax1 = x + boxW + 2, ax2 = x + boxW + gap - 4, ay = y + boxH/2;
+        svg += `<line x1="${ax1}" y1="${ay}" x2="${ax2}" y2="${ay}" stroke="#64748B" stroke-width="2.2" marker-end="url(#arr)"/>`;
+      }
+    });
+    svg += `</svg>`;
+    return svg;
+  }
+
+  function renderProcDiagram(){
+    const btnWrap = document.getElementById('procDiagBtns');
+    const btns = [{id:'overview_all', label:'Peta Besar (1 → 9)'}].concat(procState.procs.map((p,i)=>({id:p.id, label:`#${i+1} ${p.title.replace(/^\d+\.\s*/,'').slice(0,20)}`})));
+    btnWrap.innerHTML = btns.map(b => `<button class="chip-btn ${activeDiagId===b.id?'active':''}" data-diag="${b.id}">${esc(b.label)}</button>`).join('');
+    btnWrap.querySelectorAll('button').forEach(btn => btn.addEventListener('click', () => { activeDiagId = btn.dataset.diag; renderProcDiagram(); }));
+
+    const svgWrap = document.getElementById('proc-svg-wrap');
+    const boxes = document.getElementById('proc-detail-boxes');
+    if (activeDiagId === 'overview_all') {
+      svgWrap.innerHTML = renderFlowSvg([
+        {type:'manual', title:'1–2. Strategy & Brief', sub:'Owner + Strategist H-7 + Lead Magnet'},
+        {type:'auto', title:'3–5. Content & Threads', sub:'content-editor + Repliz + 10 Utas/hr'},
+        {type:'auto', title:'6–7. Ads Test -> Scale', sub:'mos_ads (PAUSED) + 5 Gerbang Scale'},
+        {type:'manual', title:'8. CS & Follow-Up', sub:'Webhook Kirimdev -> Balas <=5m + D20+'},
+        {type:'out', title:'9. Tracking & Kasir', sub:'reconcile_ads_pos -> Scorecard & L10'}
+      ]);
+      boxes.innerHTML = `
+        <div class="callout" style="border-left-color:var(--s1)"><strong>Mesin Otomasi Inti:</strong><br><span class="small">Radar (<code>mos_orchestrator_radar.py</code>, <code>titik_aman.py</code>), Iklan (<code>mos_ads.py</code>, <code>ads_verdict_engine.py</code>), Konten (<code>content-editor</code>, <code>mbs_bulk_uploader.py</code>, <code>halal_threads_engine.py</code>), CRM Webhook &amp; Rekonsiliasi (<code>reconcile_ads_pos.py</code>).</span></div>
+        <div class="callout" style="border-left-color:#D97706"><strong>Yang Wajib Manual (Manusia):</strong><br><span class="small">Keputusan Offer/HPP, izin <code>Publish</code> &amp; naik budget Ads, izin <code>--live</code> jadwal, balas chat sensitif &amp; downsell privat, unggah POS manual (Luna POS), cek kapasitas &amp; rapat L10.</span></div>
+        <div class="callout" style="border-left-color:var(--ok)"><strong>Cara Baca Gambar:</strong><br><span class="small">Klik tombol <strong>#1 sampai #9</strong> di atas (atau tombol <em>Lihat Gambar Alur</em> di tiap kartu) untuk membedah alur kerja, tool, &amp; tugas manual masing-masing staff.</span></div>
+      `;
+      return;
+    }
+    const p = procState.procs.find(x => x.id === activeDiagId) || procState.procs[0];
+    svgWrap.innerHTML = renderFlowSvg(p.nodes || []);
+    boxes.innerHTML = `
+      <div class="callout" style="border-left-color:var(--s1)"><strong>Tools &amp; Otomasi (${esc(p.staff)}):</strong><br><span class="small">${esc(p.tools)}</span></div>
+      <div class="callout" style="border-left-color:#D97706"><strong>Wajib Manual (Human-in-the-Loop):</strong><br><span class="small">${esc(p.manual)}</span></div>
+      <div class="callout" style="border-left-color:var(--ok)"><strong>Pengawas &amp; Bukti Audit:</strong><br><span class="small"><strong>Pengawas:</strong> ${esc(p.supervisor)}<br><strong>Bukti:</strong> ${esc(p.proof)}</span></div>
+    `;
+  }
+
+  function renderProc(){
+    renderProcDiagram();
+    document.querySelectorAll('#procCatBtns .chip-btn').forEach(b => b.classList.toggle('active', b.dataset.pcat === procCatFilter));
+    const fbaOk = procState.procs.filter(p => p.fba === 'Ya').length;
+    const b = document.getElementById('fba-badge');
+    b.textContent = `${fbaOk} / ${procState.procs.length} FBA Aktif`;
+    b.className = 'pill ' + (fbaOk === procState.procs.length ? 'ok' : fbaOk > 0 ? 'warn' : 'gray');
+
+    const catCls = c => c.startsWith('Leadership') ? 's1' : c.startsWith('Growth') ? 's2' : c.startsWith('Performance') ? 's3' : c.startsWith('Sales') ? 's4' : 'gray';
+    document.getElementById('core-process-grid').innerHTML = procState.procs
+      .map((p, i) => ({p, i}))
+      .filter(({p}) => procCatFilter === 'all' || p.cat === procCatFilter)
+      .map(({p, i}) => `
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px">
+          <div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px">
+              <span class="pill ${catCls(p.cat)}">${esc(p.cat)}</span>
+              <span class="pill gray">Pengawas: ${esc(p.supervisor)}</span>
+            </div>
+            <h3>${esc(p.title)}</h3>
+            <span class="small muted">Staff / PIC: <strong>${esc(p.staff)}</strong></span>
+          </div>
+          <select class="sc-select ${p.fba==='Ya'?'on':p.fba==='Sebagian'?'risk':'off'}" data-pi="${i}">
+            <option value="Belum" ${p.fba==='Belum'?'selected':''}>FBA: Belum</option>
+            <option value="Sebagian" ${p.fba==='Sebagian'?'selected':''}>FBA: Sebagian</option>
+            <option value="Ya" ${p.fba==='Ya'?'selected':''}>FBA: Ya (Aktif)</option>
+          </select>
+        </div>
+        <ol style="margin:0 0 10px;padding-left:18px;font-size:13.2px;display:grid;gap:4px">
+          ${p.steps.map(s => `<li>${esc(s)}</li>`).join('')}
+        </ol>
+        <div class="grid g-2" style="gap:8px;margin-bottom:8px">
+          <div style="background:var(--s1-soft);padding:8px 10px;border-radius:8px;font-size:12px"><strong>Tools / Otomasi:</strong><br>${esc(p.tools)}</div>
+          <div style="background:var(--warn-bg);padding:8px 10px;border-radius:8px;font-size:12px"><strong>Wajib Manual:</strong><br>${esc(p.manual)}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="small muted"><strong>Bukti:</strong> ${esc(p.proof)}</span>
+          <button class="btn" data-showdiag="${p.id}" style="padding:5px 10px;font-size:11.5px">Lihat Gambar Alur &uarr;</button>
+        </div>
+      </div>
+    `).join('');
+    document.querySelectorAll('#core-process-grid select').forEach(sel => {
+      sel.addEventListener('change', e => {
+        procState.procs[Number(e.target.dataset.pi)].fba = e.target.value;
+        saveProc(); renderProc();
+      });
+    });
+    document.querySelectorAll('[data-showdiag]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeDiagId = btn.dataset.showdiag;
+        renderProcDiagram();
+        document.getElementById('proc-diagram-card').scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+
+    const gtb = document.getElementById('gwc-tbody');
+    const opts = ['TBD','Ya','Tidak','Terbatas'];
+    const mkSel = (ri, field, val) => `<select class="sc-select ${val==='Ya'?'on':(val==='Tidak'?'off':val==='Terbatas'?'risk':'')}" data-gri="${ri}" data-gf="${field}">${opts.map(o => `<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join('')}</select>`;
+    gtb.innerHTML = procState.gwc.map((r, ri) => `
+      <tr>
+        <td><strong>${esc(r.seat)}</strong></td>
+        <td><input class="sc-input" data-gri="${ri}" data-gf="pic" value="${esc(r.pic)}"></td>
+        <td>${mkSel(ri,'rp',r.rp)}</td>
+        <td>${mkSel(ri,'g',r.g)}</td>
+        <td>${mkSel(ri,'w',r.w)}</td>
+        <td>${mkSel(ri,'c',r.c)}</td>
+        <td><input class="sc-input" style="min-width:170px" data-gri="${ri}" data-gf="note" value="${esc(r.note)}"></td>
+      </tr>
+    `).join('');
+    gtb.querySelectorAll('input,select').forEach(el => {
+      el.addEventListener('change', e => {
+        const ri = Number(e.target.dataset.gri);
+        procState.gwc[ri][e.target.dataset.gf] = e.target.value;
+        saveProc();
+        if (e.target.tagName === 'SELECT') renderProc();
+      });
+    });
+  }
+  document.querySelectorAll('#procCatBtns .chip-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      procCatFilter = btn.dataset.pcat;
+      renderProc();
+    });
+  });
+  document.getElementById('resetProcBtn').addEventListener('click', () => {
+    if (!confirm('Reset Core Process & GWC ke default?')) return;
+    procState = {procs: JSON.parse(JSON.stringify(DEFAULT_PROCS)), gwc: JSON.parse(JSON.stringify(DEFAULT_GWC))};
+    saveProc(); renderProc();
+  });
+  renderProc();
+
+  // ---- KOLABORASI VOUCHER TERKONTROL ----
+  document.getElementById('collab-svg-wrap').innerHTML = renderFlowSvg([
+    {type:'auto', title:'Web Katalog Bisnis A', sub:'Slot Voucher Partner di quiz / thank-you'},
+    {type:'gate', title:'Kontrol & Kill-Switch', sub:'ON/OFF + Kuota + Expiry + Nol transfer PII'},
+    {type:'auto', title:'Link Berkode Unik', sub:'?src=collab_A_B&v=KODE -> WA [COL-A-B]'},
+    {type:'manual', title:'CS & Kasir Bisnis B', sub:'Verifikasi kode + balas <=5m + catat lunas'},
+    {type:'out', title:'Rekonsiliasi 2 Arah', sub:'Hitung klik, chat, closing & bagi hasil/barter'}
+  ]);
+
+  const DEFAULT_COLLAB = [
+    {from:'Elfatih Farm (Web/Quiz)', to:'Studio Foto (Contoh)', code:'COL-ELF-FOTO (?src=collab_elf_foto)', rules:'Contoh skema: Voucher foto aqiqah, maks 20/bln, Sen–Kam', status:'Draft (Izin Owner)', clicks:'', chats:'', orders:'', rev:''},
+    {from:'Asiyah Baby Spa (Katalog)', to:'Elfatih Farm (Contoh)', code:'COL-ASY-ELF (?src=collab_asy_elf)', rules:'Contoh skema: Voucher aqiqah untuk ibu hamil/melahirkan', status:'Draft (Izin Owner)', clicks:'', chats:'', orders:'', rev:''},
+    {from:'Bento for Kids (Katalog)', to:'Partner Lokal (Contoh)', code:'COL-BFK-PARTNER (?src=collab_bfk)', rules:'Contoh skema: Silang promo produk anak non-kompetitor', status:'Draft (Izin Owner)', clicks:'', chats:'', orders:'', rev:''}
+  ];
+  let collabData = JSON.parse(localStorage.getItem('mz_collab_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_COLLAB));
+  function saveCollab(){ localStorage.setItem('mz_collab_v1', JSON.stringify(collabData)); }
+  function renderCollab(){
+    const tb = document.getElementById('collab-tbody');
+    tb.innerHTML = collabData.map((r, i) => `
+      <tr data-ci="${i}">
+        <td><input class="sc-input" data-cf="from" value="${esc(r.from)}"></td>
+        <td><input class="sc-input" data-cf="to" value="${esc(r.to)}"></td>
+        <td><input class="sc-input mono" data-cf="code" value="${esc(r.code)}"></td>
+        <td><input class="sc-input" data-cf="rules" value="${esc(r.rules)}"></td>
+        <td>
+          <select class="sc-select ${r.status==='ON (Aktif)'?'on':r.status==='OFF'?'off':'risk'}" data-cf="status">
+            <option ${r.status==='Draft (Izin Owner)'?'selected':''}>Draft (Izin Owner)</option>
+            <option ${r.status==='ON (Aktif)'?'selected':''}>ON (Aktif)</option>
+            <option ${r.status==='OFF'?'selected':''}>OFF</option>
+          </select>
+        </td>
+        <td class="num"><input class="sc-input" style="max-width:65px;text-align:right" data-cf="clicks" placeholder="TBD" value="${esc(r.clicks)}"></td>
+        <td class="num"><input class="sc-input" style="max-width:65px;text-align:right" data-cf="chats" placeholder="TBD" value="${esc(r.chats)}"></td>
+        <td class="num"><input class="sc-input" style="max-width:65px;text-align:right" data-cf="orders" placeholder="TBD" value="${esc(r.orders)}"></td>
+        <td class="num"><input class="sc-input" style="max-width:95px;text-align:right" data-cf="rev" placeholder="TBD" value="${esc(r.rev)}"></td>
+      </tr>
+    `).join('');
+    tb.querySelectorAll('input,select').forEach(el => {
+      el.addEventListener('change', e => {
+        const i = Number(e.target.closest('tr').dataset.ci);
+        collabData[i][e.target.dataset.cf] = e.target.value;
+        saveCollab();
+        if (e.target.tagName === 'SELECT') renderCollab();
+      });
+    });
+  }
+  document.getElementById('addCollabBtn').addEventListener('click', () => {
+    collabData.unshift({from:'[ISI Web Pengirim]', to:'[ISI Partner]', code:'COL-A-B (?src=collab_a_b)', rules:'Kuota & expiry [ISI]', status:'Draft (Izin Owner)', clicks:'', chats:'', orders:'', rev:''});
+    saveCollab(); renderCollab();
+  });
+  document.getElementById('exportCollabBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({exported_at:new Date().toISOString(), collab:collabData}, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mazarin-kolaborasi-voucher-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('resetCollabBtn').addEventListener('click', () => {
+    if (!confirm('Reset tracker kolaborasi voucher?')) return;
+    collabData = JSON.parse(JSON.stringify(DEFAULT_COLLAB)); saveCollab(); renderCollab();
+  });
+  renderCollab();
+
+  // ---- L10, ISSUES (IDS) & 7-DAY TO-DO ----
+  const DEFAULT_L10 = {
+    score: '',
+    issues: [
+      {prio:'P1', title:'Metrik hilir (Order Lunas, Omzet, Repeat Order, CAC) masih belum diukur', root:'Data / Process', status:'Open'},
+      {prio:'P1', title:'555 dari 602 leads Elfatih tanpa asal sumber + web/katalog BFK/ASY tanpa pixel/kode', root:'Process (Tracking)', status:'Open'},
+      {prio:'P1', title:'Stok konten IG/FB H+1 di BFK & ELF = 0; iklan pemenang BFK & DBU sempat mati', root:'Process / Capacity', status:'Open'},
+      {prio:'P2', title:'9 Kotak Kanvas Penawaran (S3) & config Mazarin (Threads/WA/kapasitas) masih [ISI]', root:'People (Owner)', status:'Open'},
+      {prio:'P2', title:'6 dari 8 klien belum terhubung Meta API/CRM di .env; Seat 2 & Seat 3 masih kosong', root:'People / Data', status:'Open'}
+    ],
+    todos: [
+      {done:false, task:'Pasang kode sumber tombol WA & uji masuk CRM pada 1 klien prioritas', pic:'Owner / Seat 3', due:'H+3'},
+      {done:false, task:'Hidupkan ulang / audit pemenang BFK (48 chat) & DBU (69 chat) atas izin owner', pic:'Owner / Seat 2', due:'H+2'},
+      {done:false, task:'Isi angka aktual Order Lunas, Omzet & Repeat Order minggu ini di Marketing_Impact', pic:'Finance / Owner', due:'H+5'},
+      {done:false, task:'Lengkapi 9 Kotak Kanvas Penawaran (S3) & Threads ID di client_config_mazarin.json', pic:'Owner', due:'H+4'},
+      {done:false, task:'Isi stok konten IG/FB H+1 s/d H+3 + 10 post Threads/hari (batch)', pic:'Seat 3 / Content', due:'H+2'}
+    ]
+  };
+  let l10State = JSON.parse(localStorage.getItem('mz_l10_v1') || 'null') || JSON.parse(JSON.stringify(DEFAULT_L10));
+  function saveL10(){ localStorage.setItem('mz_l10_v1', JSON.stringify(l10State)); }
+  function renderL10(){
+    document.getElementById('l10ScoreInput').value = l10State.score || '';
+    const openCnt = l10State.issues.filter(i => i.status !== 'Solved').length;
+    document.getElementById('l10-open-iss').textContent = openCnt;
+
+    const doneCnt = l10State.todos.filter(t => t.done).length;
+    const totTodo = l10State.todos.length;
+    const pct = totTodo ? Math.round(doneCnt / totTodo * 100) : 0;
+    const pctEl = document.getElementById('l10-todo-pct');
+    pctEl.textContent = pct + '%';
+    pctEl.style.color = pct >= 80 ? 'var(--ok)' : pct >= 50 ? 'var(--warn)' : 'var(--bad)';
+    document.getElementById('l10-todo-sub').textContent = `${doneCnt} / ${totTodo} selesai (target >= 80%)`;
+
+    const itb = document.getElementById('iss-tbody');
+    itb.innerHTML = l10State.issues.map((r, i) => `
+      <tr data-ii="${i}">
+        <td><select class="sc-select ${r.prio==='P1'?'off':r.prio==='P2'?'risk':''}" data-if="prio"><option ${r.prio==='P1'?'selected':''}>P1</option><option ${r.prio==='P2'?'selected':''}>P2</option><option ${r.prio==='P3'?'selected':''}>P3</option></select></td>
+        <td><input class="sc-input" data-if="title" value="${esc(r.title)}"></td>
+        <td><input class="sc-input" style="min-width:105px" data-if="root" value="${esc(r.root)}"></td>
+        <td><select class="sc-select ${r.status==='Solved'?'on':'off'}" data-if="status"><option ${r.status==='Open'?'selected':''}>Open</option><option ${r.status==='In IDS'?'selected':''}>In IDS</option><option ${r.status==='Solved'?'selected':''}>Solved</option></select></td>
+      </tr>
+    `).join('');
+    itb.querySelectorAll('input,select').forEach(el => {
+      el.addEventListener('change', e => {
+        const i = Number(e.target.closest('tr').dataset.ii);
+        l10State.issues[i][e.target.dataset.if] = e.target.value;
+        saveL10(); renderL10();
+      });
+    });
+
+    const ttb = document.getElementById('todo-tbody');
+    ttb.innerHTML = l10State.todos.map((r, i) => `
+      <tr data-ti="${i}">
+        <td class="num"><input type="checkbox" ${r.done?'checked':''} style="accent-color:var(--accent);width:16px;height:16px;cursor:pointer"></td>
+        <td><input class="sc-input" style="${r.done?'text-decoration:line-through;opacity:.65':''}" data-tf="task" value="${esc(r.task)}"></td>
+        <td><input class="sc-input" style="min-width:95px" data-tf="pic" value="${esc(r.pic)}"></td>
+        <td><input class="sc-input" style="min-width:64px" data-tf="due" value="${esc(r.due)}"></td>
+      </tr>
+    `).join('');
+    ttb.querySelectorAll('input').forEach(el => {
+      el.addEventListener('change', e => {
+        const i = Number(e.target.closest('tr').dataset.ti);
+        if (e.target.type === 'checkbox') l10State.todos[i].done = e.target.checked;
+        else l10State.todos[i][e.target.dataset.tf] = e.target.value;
+        saveL10(); renderL10();
+      });
+    });
+  }
+  document.getElementById('l10ScoreInput').addEventListener('input', e => { l10State.score = e.target.value; saveL10(); });
+  document.getElementById('addIssueBtn').addEventListener('click', () => {
+    l10State.issues.unshift({prio:'P1', title:'[ISI Masalah baru]', root:'Process / Data', status:'Open'});
+    saveL10(); renderL10();
+  });
+  document.getElementById('addTodoBtn').addEventListener('click', () => {
+    l10State.todos.unshift({done:false, task:'[ISI Tugas 7 Hari]', pic:'Owner', due:'H+7'});
+    saveL10(); renderL10();
+  });
+  document.getElementById('exportL10Btn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify({exported_at:new Date().toISOString(), l10:l10State}, null, 2)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mazarin-l10-issues-todo-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); URL.revokeObjectURL(a.href);
+  });
+  document.getElementById('resetL10Btn').addEventListener('click', () => {
+    if (!confirm('Reset L10, Issues & To-Do ke default?')) return;
+    l10State = JSON.parse(JSON.stringify(DEFAULT_L10));
+    saveL10(); renderL10();
+  });
+  renderL10();
+})();
+</script>
+</body>
+</html>
