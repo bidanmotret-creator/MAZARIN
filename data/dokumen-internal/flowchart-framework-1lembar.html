@@ -228,8 +228,8 @@
       font-size: .68rem; color: var(--muted); padding-top: 2px;
     }
 
-    /* Responsive Mobile */
-    @media (max-width: 980px) {
+    /* Responsive Mobile (Screen Only — jangan aktif saat cetak PDF!) */
+    @media screen and (max-width: 980px) {
       .row-1, .row-2, .row-3 { grid-template-columns: 1fr; }
       .arrow-h { transform: rotate(90deg); height: 22px; }
       .arrow-v-bar { grid-template-columns: 1fr; gap: 4px; }
@@ -238,22 +238,55 @@
       .j-arr { transform: rotate(90deg); }
     }
 
-    /* Print 1 Lembar Landscape A4 */
+    /* Print PAS 1 Lembar Landscape A4 */
     @media print {
-      @page { size: A4 landscape; margin: 6mm; }
+      @page { size: A4 landscape; margin: 5mm; }
       .no-print { display: none !important; }
-      body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      html, body { background: #fff; padding: 0; margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .sheet-outer { max-width: 100%; margin: 0; padding: 0; }
       .sheet {
-        border: 1.5px solid var(--navy); border-radius: 10px; padding: 10px 12px 8px;
-        box-shadow: none; gap: 7px;
+        border: 1.5px solid var(--navy); border-radius: 10px; padding: 8px 10px 7px;
+        box-shadow: none; gap: 5px;
       }
-      .sheet-head { padding-bottom: 6px; }
-      .sheet-head h1 { font-size: 16px; }
-      .node { padding: 7px 9px; gap: 4px; }
-      .node h2 { font-size: 12px; }
-      .kv-mini, .bdm-strip, .qm, .j-box, .pos-card, .ks-box, .loop-item { font-size: 9.5px; line-height: 1.25; }
-      .loop-strip { padding: 7px 9px; gap: 5px; }
+      .sheet-head { padding-bottom: 5px; gap: 6px; }
+      .sheet-kicker { font-size: 7.5px; }
+      .sheet-head h1 { font-size: 14.5px; }
+      .sheet-sub { font-size: 8.5px; }
+      .legend { gap: 5px; font-size: 8px; }
+      .legend span { padding: 2px 6px; }
+      .flow-row { gap: 5px; }
+      .row-1 { grid-template-columns: 1.08fr 18px 1.15fr 18px 1.02fr !important; }
+      .row-2 { grid-template-columns: 1.12fr 18px 1.38fr !important; }
+      .row-3 { grid-template-columns: 1.35fr 18px 1.15fr !important; }
+      .arrow-h svg { width: 16px; height: 16px; }
+      .arrow-v-bar { margin: -2px 0; }
+      .arrow-v-pill { font-size: 7.5px; padding: 1px 8px; }
+      .node { padding: 6px 8px; gap: 4px; border-top-width: 3.5px; border-radius: 8px; }
+      .node-code { font-size: 7px; }
+      .tag-num { font-size: 8px; padding: 0 5px; }
+      .node h2 { font-size: 10.5px; }
+      .kv-mini { gap: 3px; font-size: 8.2px; }
+      .kv-mini div { padding: 3px 5px; }
+      .switch-pair, .gate-branches, .quad-mini { gap: 4px; }
+      .sw-chip, .g-no, .g-yes, .qm, .pos-card, .ks-box, .j-box { font-size: 7.8px; padding: 4px 5px; line-height: 1.22; }
+      .sw-chip strong, .g-no strong, .g-yes strong, .qm strong, .pos-card strong, .j-box strong { font-size: 8.2px; }
+      .bdm-strip { padding: 5px 7px; font-size: 8px; }
+      .gate-q { padding: 4px 6px; font-size: 8.2px; }
+      .role-strip { font-size: 7.6px; }
+      .j-track { gap: 3px; }
+      .j-label { font-size: 7px; }
+      .j-chain { grid-template-columns: 1fr 12px 1fr 12px 1fr !important; gap: 2px; }
+      .j-arr { font-size: 9px; }
+      .j-bridge { font-size: 7.6px; padding: 2.5px 6px; }
+      .pos-grid, .ks-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 4px; }
+      .ks-box strong { font-size: 8px; }
+      .loop-strip { padding: 6px 8px; gap: 4px; border-radius: 8px; }
+      .loop-head strong { font-size: 9px; }
+      .loop-head span { font-size: 7.6px; }
+      .loop-grid { grid-template-columns: repeat(4, 1fr) !important; gap: 5px; }
+      .loop-item { padding: 4px 6px; font-size: 7.8px; line-height: 1.2; }
+      .loop-item b { font-size: 8px; }
+      .sheet-foot { font-size: 7.5px; padding-top: 1px; }
     }
   </style>
 </head>

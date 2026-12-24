@@ -5,10 +5,16 @@ import { currentUser } from "@/lib/auth";
 
 const DOKUMEN_INTERNAL = [
   {
-    judul: "Flowchart 1 Lembar — Master Framework Winning Marketing Mazarin",
+    judul: "Flowchart 1 Lembar (PDF Siap Cetak A4 Landscape) — Master Framework Mazarin",
+    desk: "Berkas PDF 1 halaman penuh A4 Landscape siap langsung cetak atau kirim ke WhatsApp.",
+    href: "/api/dokumen-internal/flowchart-framework-1lembar.pdf",
+    tag: "PDF Siap Cetak",
+  },
+  {
+    judul: "Flowchart 1 Lembar (Versi HTML Web) — Master Framework Winning Marketing Mazarin",
     desk: "Diagram alur visual utuh dalam 1 lembar (siap cetak PDF A4 Landscape): 5W+1H, Gerbang Margin, Matriks 2×2, Customer Journey, 3 Posisi Mazarin, Kartu Skor, & Loop Jika → Maka.",
     href: "/api/dokumen-internal/flowchart-framework-1lembar.html",
-    tag: "Diagram 1 Lembar Baru",
+    tag: "Diagram 1 Lembar",
   },
   {
     judul: "Master Kartu Skor Staf — Kolom Tanggal di Tiap Baris Metrik (Harian · Mingguan · Bulanan)",
