@@ -3,191 +3,176 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Master Kartu Skor Staf — Mazarin Digital (Kolom Tanggal Filterable)</title>
+  <title>Master Kartu Skor Staf — Spreadsheet Evaluatif Padat (Mazarin Digital)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F1EFE8; --surface: #FFFFFF; --ink: #0F2A3D; --muted: #5B6F7D; --line: #DDD9CC;
-      --navy: #0F2A3D; --emerald: #1D9E75; --ok: #0E7A59; --ok-soft: #DDF2EA;
-      --warn: #8A5A10; --warn-soft: #FCEBCF; --bad: #A8321F; --bad-soft: #F7DAD6;
-      --teal: #0E7490; --teal-soft: #E0F2FE; --purple: #7C3AED; --purple-soft: #F3E8FF;
-      --blue-soft: #DBEAFE; --gray-soft: #EDF2F7; --input-bg: #FFFDF2;
-      --radius: 12px;
+      --bg: #F3F2EC; --surface: #FFFFFF; --ink: #0F2A3D; --muted: #526776; --grid: #CBD5E1; --grid-soft: #E2E8F0;
+      --navy: #0F2A3D; --navy-2: #183C56; --emerald: #1D9E75;
+      --ok: #065F46; --ok-bg: #DCFCE7; --warn: #92400E; --warn-bg: #FEF3C7;
+      --bad: #991B1B; --bad-bg: #FEE2E2; --na: #475569; --na-bg: #F1F5F9;
+      --teal: #075985; --teal-bg: #E0F2FE; --blue: #1E40AF; --blue-bg: #DBEAFE;
+      --purple: #5B21B6; --purple-bg: #F3E8FF;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; line-height: 1.42; }
-    h1, h2, h3, .num { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; letter-spacing: -.01em; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; font-size: 12.5px; line-height: 1.3; }
+    h1, h2, .num { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; }
     a { color: inherit; text-decoration: none; }
 
-    .topbar { position: sticky; top: 0; z-index: 40; background: var(--navy); border-bottom: 3px solid var(--emerald); color: #F1EFE8; }
-    .topbar-in { max-width: 1420px; margin: 0 auto; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .dot { width: 11px; height: 11px; border-radius: 99px; background: var(--emerald); box-shadow: 0 0 0 4px rgba(29,158,117,.25); }
-    .brand strong { display: block; font-size: .96rem; line-height: 1.15; }
-    .brand span { display: block; font-size: .72rem; opacity: .78; }
-    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; font-size: .8rem; padding: 7px 12px; border-radius: 99px; display: inline-flex; align-items: center; gap: 6px; min-height: 35px; }
+    /* Compact Top Bar */
+    .topbar { position: sticky; top: 0; z-index: 50; background: var(--navy); border-bottom: 2.5px solid var(--emerald); color: #F1EFE8; }
+    .topbar-in { max-width: 1520px; margin: 0 auto; padding: 7px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 9px; height: 9px; border-radius: 99px; background: var(--emerald); box-shadow: 0 0 0 3px rgba(29,158,117,.25); }
+    .brand strong { font-size: 13.5px; letter-spacing: -.01em; }
+    .brand span { font-size: 11px; opacity: .78; margin-left: 6px; }
+    .actions { display: flex; gap: 5px; flex-wrap: wrap; }
+    .btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 11.5px; padding: 5px 10px; border-radius: 6px; display: inline-flex; align-items: center; gap: 5px; }
     .btn.primary { background: var(--emerald); color: #fff; }
-    .btn.ghost { background: transparent; color: #F1EFE8; border: 1px solid rgba(241,239,232,.35); }
-    .btn.ghost-dark { background: #fff; color: var(--ink); border: 1px solid var(--line); }
-    .btn:hover { filter: brightness(1.06); }
+    .btn.ghost { background: rgba(255,255,255,.1); color: #F1EFE8; border: 1px solid rgba(255,255,255,.22); }
+    .btn.light { background: #fff; color: var(--ink); border: 1px solid var(--grid); }
+    .btn:hover { filter: brightness(1.07); }
 
-    .wrap { max-width: 1420px; margin: 0 auto; padding: 16px 12px 64px; display: grid; gap: 14px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px; }
-    .hero { border-left: 6px solid var(--emerald); background: linear-gradient(135deg, #ffffff 0%, #f5faf7 100%); }
-    .kicker { font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--emerald); }
-    .hero h1 { margin: 4px 0 6px; font-size: 1.5rem; }
-    .hero p { margin: 0; color: var(--muted); font-size: .9rem; max-width: 86ch; }
+    .wrap { max-width: 1520px; margin: 0 auto; padding: 10px 10px 40px; display: grid; gap: 8px; }
 
-    /* Summary Tiles */
-    .tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
-    .tile { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 10px; padding: 11px 14px; }
-    .tile.ok { border-top-color: var(--ok); background: #f4fbf7; }
-    .tile.warn { border-top-color: #D97706; background: #fffbf2; }
-    .tile.bad { border-top-color: #DC2626; background: #fef5f5; }
-    .tile.teal { border-top-color: var(--teal); }
-    .tile .num { font-size: 1.55rem; font-weight: 800; line-height: 1.1; }
-    .tile .lbl { font-size: .75rem; color: var(--muted); margin-top: 2px; }
+    /* Executive Summary Strip (Ultra-Compact) */
+    .exec-bar {
+      background: #fff; border: 1px solid var(--grid); border-left: 5px solid var(--emerald);
+      border-radius: 8px; padding: 8px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .exec-kpis { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .ek { display: flex; align-items: baseline; gap: 5px; }
+    .ek b { font-size: 17px; font-family: "Bricolage Grotesque", sans-serif; font-variant-numeric: tabular-nums; }
+    .ek span { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .ek.ok b { color: var(--ok); }
+    .ek.warn b { color: var(--warn); }
+    .ek.bad b { color: var(--bad); }
+    .exec-right { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; max-width: 380px; }
+    .split-bar { flex: 1; height: 9px; border-radius: 99px; overflow: hidden; display: flex; background: var(--grid-soft); }
+    .split-bar i { display: block; height: 100%; transition: width .25s ease; }
 
-    /* Filters + Date Bar */
-    .filters { display: grid; gap: 11px; }
-    .top-bar-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .ritme-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .pill { border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; font-size: .8rem; padding: 6px 13px; border-radius: 99px; cursor: pointer; min-height: 36px; }
+    /* Compact Filter Ribbon */
+    .ribbon {
+      background: #fff; border: 1px solid var(--grid); border-radius: 8px; padding: 8px 10px;
+      display: grid; gap: 7px;
+    }
+    .rib-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pills { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .pill { border: 1px solid var(--grid); background: #F8FAFC; color: var(--ink); font: inherit; font-weight: 700; font-size: 11px; padding: 4px 10px; border-radius: 99px; cursor: pointer; }
     .pill.on { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .pill.date-on { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .pill.don { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+    .dnav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; background: #EFFAF5; border: 1px solid #B6E3D0; border-radius: 6px; padding: 3px 6px; }
+    .dnav input[type=date] { border: 1px solid #86CFB2; border-radius: 5px; padding: 3px 6px; font: inherit; font-size: 11.5px; font-weight: 700; background: #fff; color: var(--ink); }
+    .dnav button { border: 1px solid #86CFB2; background: #fff; color: var(--navy); border-radius: 5px; padding: 3px 7px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .dnav button:hover { background: var(--ok-bg); }
+    .fgrid { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
+    .fgrid select, .fgrid input { font: inherit; font-size: 11.5px; color: var(--ink); background: #fff; border: 1px solid var(--grid); border-radius: 6px; padding: 4px 7px; width: 100%; }
 
-    .date-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      background: #F4FAF7; border: 1px solid #BFE6D6; border-radius: 10px; padding: 10px 12px;
+    /* Spreadsheet Table (Ultra-Dense, Crisp Gridlines, Evaluative Columns) */
+    .sheet-wrap {
+      overflow-x: auto; border: 1.5px solid #94A3B8; border-radius: 7px; background: #fff;
+      box-shadow: 0 2px 8px rgba(15,42,61,.06);
     }
-    .date-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .date-label { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--ok); margin-right: 4px; }
-    .date-inp { font: inherit; font-size: .83rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid #9AD3BC; border-radius: 8px; padding: 6px 9px; min-height: 34px; }
-    .nav-btn { border: 1px solid #9AD3BC; background: #fff; color: var(--navy); font: inherit; font-size: .78rem; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer; min-height: 34px; }
-    .nav-btn:hover { background: var(--ok-soft); }
-
-    .filter-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); }
-    .f { display: grid; gap: 4px; font-size: .75rem; font-weight: 700; color: var(--muted); }
-    .f select, .f input { font: inherit; font-weight: 500; font-size: .84rem; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; width: 100%; min-height: 36px; }
-
-    /* Visual Bar */
-    .split-bar { height: 11px; border-radius: 99px; overflow: hidden; display: flex; background: var(--line); margin-top: 8px; }
-    .split-bar i { display: block; height: 100%; transition: width .3s ease; }
-
-    /* Table View (Desktop) */
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: 0 2px 10px rgba(15,42,61,.05); }
-    table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .8rem; min-width: 1240px; }
-    thead th {
-      position: sticky; top: 0; z-index: 6;
+    table.sheet {
+      width: 100%; border-collapse: collapse; font-size: 11.5px;
+      font-variant-numeric: tabular-nums; min-width: 1160px;
+    }
+    table.sheet thead th {
+      position: sticky; top: 0; z-index: 10;
       background: var(--navy); color: #fff;
-      padding: 9px 7px; text-align: left; font-size: .73rem; letter-spacing: .02em;
-      border-bottom: 2px solid #091B28; border-right: 1px solid rgba(255,255,255,.1);
-      vertical-align: middle;
+      padding: 6px 5px; text-align: left; font-size: 10.5px; font-weight: 700;
+      border: 1px solid #1E3A52; white-space: nowrap;
     }
-    thead th.sticky-col { left: 0; z-index: 9; min-width: 245px; max-width: 280px; box-shadow: 2px 0 6px rgba(15,42,61,.15); }
-    thead th.score-col { background: #135A45; text-align: center; }
-    thead th.date-col { background: #176950; text-align: center; min-width: 78px; padding: 7px 4px; }
-    thead th.date-col.today { background: var(--emerald); box-shadow: inset 0 -3px 0 #F2A33A; }
-    .th-day { display: block; font-size: .64rem; font-weight: 600; opacity: .85; text-transform: uppercase; letter-spacing: .05em; }
-    .th-date { display: block; font-size: .78rem; font-weight: 800; white-space: nowrap; }
-    .th-today-tag { display: inline-block; margin-top: 2px; font-size: .58rem; font-weight: 800; background: #F2A33A; color: #0F2A3D; padding: 1px 5px; border-radius: 99px; }
+    table.sheet thead th.st-l { left: 0; z-index: 15; min-width: 240px; max-width: 280px; box-shadow: 2px 0 5px rgba(15,42,61,.18); }
+    table.sheet thead th.c-tgt { background: #14533E; text-align: center; min-width: 82px; }
+    table.sheet thead th.c-dt { background: #186A50; text-align: center; min-width: 60px; padding: 4px 3px; }
+    table.sheet thead th.c-dt.today { background: var(--emerald); box-shadow: inset 0 -2.5px 0 #F2B84B; }
+    table.sheet thead th.c-ev { background: #1E3A5F; text-align: center; min-width: 96px; }
+    .th-d { display: block; font-size: 9px; opacity: .82; text-transform: uppercase; font-weight: 600; }
+    .th-n { display: block; font-size: 10.8px; font-weight: 800; }
 
-    tbody td {
-      padding: 8px 7px; border-bottom: 1px solid var(--line); border-right: 1px solid #EFECE3;
-      vertical-align: middle; background: #fff;
+    /* Group Divider Row */
+    tr.grp-row td {
+      background: #EBF1F6 !important; color: var(--navy); font-weight: 800; font-size: 10.8px;
+      padding: 4px 8px; border: 1px solid #B8C7D6; letter-spacing: .02em;
     }
-    tbody tr:nth-child(even) td { background: #FAFBF9; }
-    tbody td.sticky-col {
-      position: sticky; left: 0; z-index: 4;
-      min-width: 245px; max-width: 280px;
-      box-shadow: 2px 0 6px rgba(15,42,61,.07);
+    tr.grp-row.f1 td { background: #E0F2FE !important; color: #075985; }
+    tr.grp-row.f2 td { background: #DBEAFE !important; color: #1E40AF; }
+    tr.grp-row.f3 td { background: #F3E8FF !important; color: #5B21B6; }
+    tr.grp-row.f4 td { background: #DCFCE7 !important; color: #065F46; }
+    tr.grp-row.f5 td { background: #E2E8F0 !important; color: #1E293B; }
+    .grp-stat { float: right; font-weight: 700; font-size: 10px; opacity: .9; }
+
+    table.sheet tbody td {
+      padding: 3.5px 5px; border: 1px solid var(--grid-soft); vertical-align: middle; background: #fff;
     }
-    tbody td.date-cell { padding: 5px 4px; text-align: center; }
-    tbody td.date-cell.today { background: #EEF9F4 !important; }
-
-    .metrik-name { font-weight: 700; color: var(--ink); font-size: .82rem; line-height: 1.3; margin-bottom: 4px; }
-    .metrik-sub { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
-    .meta-cell { font-size: .75rem; color: var(--muted); line-height: 1.35; }
-    .meta-cell strong { color: var(--ink); display: block; font-size: .79rem; }
-
-    .chip { display: inline-block; font-size: .66rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
-    .f-tofu { background: var(--teal-soft); color: #075985; }
-    .f-mofu { background: var(--blue-soft); color: #1E40AF; }
-    .f-bofu { background: var(--purple-soft); color: #5B21B6; }
-    .f-repeat { background: var(--ok-soft); color: #065F46; }
-    .f-fondasi { background: var(--gray-soft); color: #334155; }
-    .r-harian { background: #FEF3C7; color: #92400E; }
-    .r-mingguan { background: #E0F2FE; color: #075985; }
-    .r-bulanan { background: #EDE9FE; color: #5B21B6; }
-    .b-pill { background: #0F2A3D; color: #fff; }
-
-    .inp-date-val {
-      width: 68px; font: inherit; font-size: .78rem; font-weight: 600;
-      padding: 5px 4px; border-radius: 7px; border: 1px solid #E5D9B6;
-      background: var(--input-bg); text-align: center; color: var(--ink);
-      transition: border-color .15s, background .15s;
+    table.sheet tbody tr.data-row:nth-child(even) td { background: #FAFBF9; }
+    table.sheet tbody tr.data-row:hover td { background: #F0F9FF !important; }
+    table.sheet tbody td.st-l {
+      position: sticky; left: 0; z-index: 5; min-width: 240px; max-width: 280px;
+      box-shadow: 2px 0 5px rgba(15,42,61,.06);
     }
-    .inp-date-val:focus { outline: none; border-color: var(--emerald); background: #fff; box-shadow: 0 0 0 2px rgba(29,158,117,.2); }
-    .inp-date-val.filled { background: #E9F8F1; border-color: #6CC5A6; color: #094D38; }
 
-    .last-val { font-size: .76rem; text-align: center; }
-    .last-val strong { display: block; color: var(--navy); font-size: .82rem; }
-    .last-val span { font-size: .66rem; color: var(--muted); }
+    .m-title { font-weight: 700; color: var(--ink); font-size: 11.4px; line-height: 1.22; }
+    .m-sub { font-size: 9.8px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .b-tag { display: inline-block; font-size: 9px; font-weight: 800; padding: 0.5px 5px; border-radius: 4px; margin-right: 3px; vertical-align: middle; }
+    .b-bis { background: #0F2A3D; color: #fff; }
+    .b-hr { background: #FEF3C7; color: #92400E; }
+    .b-mg { background: #E0F2FE; color: #075985; }
+    .b-bl { background: #EDE9FE; color: #5B21B6; }
 
-    .sel-status { font: inherit; font-size: .74rem; font-weight: 700; padding: 5px 6px; border-radius: 8px; border: 1px solid var(--line); cursor: pointer; min-width: 92px; }
-    .st-ok { background: var(--ok-soft); color: var(--ok); border-color: #86EFAC; }
-    .st-risk { background: var(--warn-soft); color: var(--warn); border-color: #FCD34D; }
-    .st-off { background: var(--bad-soft); color: var(--bad); border-color: #FCA5A5; }
-    .st-tbd { background: var(--gray-soft); color: #475569; }
-
-    /* Mobile Cards View */
-    .cards-view { display: none; gap: 10px; }
-    .m-card { background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--navy); border-radius: 11px; padding: 12px 13px; display: grid; gap: 8px; }
-    .m-card.tofu { border-left-color: #0E7490; }
-    .m-card.mofu { border-left-color: #2563EB; }
-    .m-card.bofu { border-left-color: #7C3AED; }
-    .m-card.repeat { border-left-color: #1D9E75; }
-    .m-card.fondasi { border-left-color: #0F2A3D; }
-    .m-top { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-    .m-title { font-weight: 700; font-size: .92rem; }
-    .m-meta { font-size: .77rem; color: var(--muted); }
-    .m-head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px solid var(--line); }
-    .m-target { font-size: .75rem; color: var(--muted); }
-    .m-target strong { color: var(--ink); font-size: .82rem; }
-
-    .m-dates-strip {
-      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(76px, 1fr); gap: 6px;
-      overflow-x: auto; padding: 6px 2px 4px;
-      -webkit-overflow-scrolling: touch;
+    /* Spreadsheet Cell Input */
+    td.dcell { padding: 0 !important; text-align: center; width: 62px; }
+    td.dcell.today { background: #F0FDF7 !important; }
+    td.dcell.eval-ok { background: #E3F9EC !important; }
+    td.dcell.eval-warn { background: #FEF7DC !important; }
+    td.dcell.eval-bad { background: #FDE8E8 !important; }
+    .cell-inp {
+      width: 100%; height: 28px; border: 0; background: transparent;
+      font: inherit; font-size: 11.2px; font-weight: 600; color: var(--ink);
+      text-align: center; padding: 2px 3px; outline: none;
     }
-    .m-date-box {
-      border: 1px solid var(--line); border-radius: 8px; padding: 5px 4px; background: #FAFBF9;
-      display: grid; gap: 4px; text-align: center;
+    .cell-inp:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--emerald); }
+    .cell-inp::placeholder { color: #CBD5E1; font-weight: 400; }
+
+    /* Evaluative Columns */
+    .ev-cell { text-align: center; white-space: nowrap; font-size: 10.6px; }
+    .ev-delta { display: inline-block; font-weight: 800; font-size: 10.5px; }
+    .ev-delta.good { color: var(--ok); }
+    .ev-delta.bad { color: var(--bad); }
+    .ev-delta.flat { color: var(--muted); }
+    .ev-hit { display: block; font-size: 9.8px; font-weight: 700; color: var(--navy); }
+    .ev-hint { display: block; font-size: 9.2px; color: var(--muted); }
+    .spark-svg { display: block; margin: 0 auto 1px; }
+
+    .sel-st {
+      width: 100%; font: inherit; font-size: 10.4px; font-weight: 800; padding: 3px 4px;
+      border-radius: 5px; border: 1px solid var(--grid); cursor: pointer; text-align: center;
     }
-    .m-date-box.today { border-color: var(--emerald); background: #EEF9F4; }
-    .m-date-lbl { font-size: .66rem; font-weight: 700; color: var(--muted); line-height: 1.15; }
-    .m-date-box.today .m-date-lbl { color: var(--ok); }
-    .m-date-box .inp-date-val { width: 100%; font-size: .78rem; padding: 5px 3px; }
+    .st-ok { background: var(--ok-bg); color: var(--ok); border-color: #86EFAC; }
+    .st-risk { background: var(--warn-bg); color: var(--warn); border-color: #FCD34D; }
+    .st-off { background: var(--bad-bg); color: var(--bad); border-color: #FCA5A5; }
+    .st-tbd { background: var(--na-bg); color: var(--na); }
 
-    .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 99px; font-size: .84rem; font-weight: 600; z-index: 60; display: none; box-shadow: 0 6px 20px rgba(15,42,61,.25); }
+    .foot-note { font-size: 10.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .toast { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; z-index: 60; display: none; }
 
-    @media (max-width: 860px) {
-      .table-wrap { display: none; }
-      .cards-view { display: grid; }
-      .hero h1 { font-size: 1.28rem; }
+    @media (max-width: 820px) {
+      .brand span { display: none; }
+      table.sheet thead th.st-l, table.sheet tbody td.st-l { min-width: 175px; max-width: 195px; }
     }
     @media print {
-      @page { size: A4 landscape; margin: 7mm; }
+      @page { size: A4 landscape; margin: 5mm; }
       .no-print { display: none !important; }
-      .table-wrap { display: block !important; overflow: visible; border: 0; box-shadow: none; }
-      .cards-view { display: none !important; }
-      table { min-width: 0 !important; font-size: 9px; }
-      tbody td.sticky-col, thead th.sticky-col { position: static; box-shadow: none; }
-      .inp-date-val { width: 46px; font-size: 9px; border: 1px solid #cbd5e1; background: #fff !important; }
       body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .wrap { padding: 0; }
+      .sheet-wrap { overflow: visible; border: 1px solid #64748B; box-shadow: none; }
+      table.sheet { min-width: 0 !important; font-size: 8.5px; }
+      table.sheet thead th.st-l, table.sheet tbody td.st-l { position: static; box-shadow: none; }
+      .cell-inp { height: 20px; font-size: 8.5px; }
     }
   </style>
 </head>
@@ -196,14 +181,12 @@
     <div class="topbar-in">
       <div class="brand">
         <span class="dot"></span>
-        <div>
-          <strong>Master Kartu Skor Staf (Kolom Tanggal)</strong>
-          <span>Mazarin Digital · 43 Metrik · Harian · Mingguan · Bulanan</span>
-        </div>
+        <strong>Master Kartu Skor Staf</strong>
+        <span>Format Spreadsheet Evaluatif Padat · 43 Metrik · TOFU → FONDASI</span>
       </div>
       <div class="actions">
-        <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1JikWc6T4yOjSjokl9QEG7rhe2Bah8cmgAclpJLaeZ0U/edit?gid=1293486310#gid=1293486310" target="_blank" rel="noopener noreferrer">Buka Google Sheet</a>
-        <a class="btn ghost" href="/api/dokumen-internal/flowchart-framework-1lembar.html">Diagram Framework 1 Lembar</a>
+        <a class="btn primary" href="https://docs.google.com/spreadsheets/d/1JikWc6T4yOjSjokl9QEG7rhe2Bah8cmgAclpJLaeZ0U/edit?gid=1293486310#gid=1293486310" target="_blank" rel="noopener noreferrer">Google Sheet</a>
+        <a class="btn ghost" href="/api/dokumen-internal/flowchart-framework-1lembar.pdf" target="_blank" rel="noopener noreferrer">Flowchart PDF</a>
         <button class="btn ghost" type="button" onclick="salinRingkasan()">Salin WA</button>
         <button class="btn ghost" type="button" onclick="unduhCsv()">Export CSV</button>
         <button class="btn ghost" type="button" onclick="window.print()">Cetak PDF</button>
@@ -212,89 +195,74 @@
   </header>
 
   <main class="wrap">
-    <section class="card hero">
-      <div class="kicker">Internal Mazarin · Funnel Atas ke Bawah · Histori Tersimpan Otomatis per Tanggal</div>
-      <h1>Kartu Skor Terpadu Staf &amp; Channel — Tampil Kolom Tanggal di Setiap Baris Metrik</h1>
-      <p>
-        Setiap baris metrik langsung menampilkan <strong>deretan kolom tanggal aktif</strong> (7 Tanggal, 14 Tanggal, 8 Minggu, atau 6 Bulan) sehingga perkembangan angka terlihat runtut dari kiri ke kanan. Filter cepat per <strong>Bisnis/Klien</strong>, <strong>Ritme</strong>, <strong>Channel</strong>, <strong>Funnel</strong>, dan <strong>PIC</strong>.
-      </p>
-      <div class="split-bar" id="statusBar" aria-label="Proporsi status kartu skor"></div>
+    <!-- Bar Ringkasan Evaluatif Padat -->
+    <section class="exec-bar">
+      <div class="exec-kpis" id="execKpis"></div>
+      <div class="exec-right">
+        <div class="split-bar" id="statusBar"></div>
+        <span style="font-size:11px;font-weight:800;color:var(--navy);white-space:nowrap" id="healthPct">0% Sehat</span>
+      </div>
     </section>
 
-    <section class="tiles" id="summaryTiles"></section>
-
-    <section class="card filters no-print">
-      <div class="top-bar-row">
-        <div class="ritme-pills" id="ritmePills">
-          <button type="button" class="pill on" data-ritme="ALL">Semua Ritme</button>
+    <!-- Ribbon Filter & Navigasi Kolom Tanggal -->
+    <section class="ribbon no-print">
+      <div class="rib-row">
+        <div class="pills" id="ritmePills">
+          <button type="button" class="pill on" data-ritme="ALL">Semua</button>
           <button type="button" class="pill" data-ritme="Harian">Harian</button>
           <button type="button" class="pill" data-ritme="Mingguan">Mingguan</button>
           <button type="button" class="pill" data-ritme="Bulanan">Bulanan</button>
         </div>
 
-        <div class="ritme-pills" id="dateModePills" aria-label="Mode kolom tanggal">
-          <button type="button" class="pill date-on" data-dmode="D7">7 Tanggal</button>
-          <button type="button" class="pill" data-dmode="D14">14 Tanggal</button>
-          <button type="button" class="pill" data-dmode="W8">8 Minggu</button>
-          <button type="button" class="pill" data-dmode="M6">6 Bulan</button>
+        <div class="pills" id="dateModePills">
+          <button type="button" class="pill don" data-dmode="D7">7 Tgl</button>
+          <button type="button" class="pill" data-dmode="D14">14 Tgl</button>
+          <button type="button" class="pill" data-dmode="W8">8 Mgg</button>
+          <button type="button" class="pill" data-dmode="M6">6 Bln</button>
+        </div>
+
+        <div class="dnav">
+          <button type="button" onclick="geserPeriode(-1)">◀</button>
+          <input id="fAnchorDate" type="date" aria-label="Tanggal akhir" />
+          <button type="button" onclick="keHariIni()">Hari Ini</button>
+          <button type="button" onclick="geserPeriode(1)">▶</button>
+        </div>
+
+        <div class="pills">
+          <button type="button" class="btn light" onclick="resetFilter()">Reset Filter</button>
+          <button type="button" class="btn light" onclick="resetIsian()">Kosongkan Angka</button>
         </div>
       </div>
 
-      <div class="date-bar">
-        <div class="date-group">
-          <span class="date-label">Kolom Tanggal:</span>
-          <button type="button" class="nav-btn" onclick="geserPeriode(-1)">◀ Mundur</button>
-          <input id="fAnchorDate" class="date-inp" type="date" aria-label="Tanggal akhir periode" />
-          <button type="button" class="nav-btn" onclick="keHariIni()">Hari Ini</button>
-          <button type="button" class="nav-btn" onclick="geserPeriode(1)">Maju ▶</button>
-        </div>
-        <span style="font-size:.78rem;color:var(--ok);font-weight:700" id="periodeInfo">Periode aktif</span>
-      </div>
-
-      <div class="filter-grid">
-        <label class="f">
-          Bisnis / Klien
-          <select id="fBisnis"></select>
-        </label>
-        <label class="f">
-          Level Funnel
-          <select id="fFunnel"></select>
-        </label>
-        <label class="f">
-          Channel / Kategori
-          <select id="fChannel"></select>
-        </label>
-        <label class="f">
-          Pemegang (PIC)
-          <select id="fPic"></select>
-        </label>
-        <label class="f">
-          Posisi Mazarin
-          <select id="fPosisi"></select>
-        </label>
-        <label class="f">
-          Cari Metrik / Kata Kunci
-          <input id="fCari" type="text" placeholder="cth. ROAS, Shopee, SLA, Mitra..." />
-        </label>
-      </div>
-
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
-        <span style="font-size:.77rem;color:var(--muted)" id="filterInfo">Menampilkan semua baris.</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn ghost-dark" onclick="resetFilter()">Reset Filter</button>
-          <button type="button" class="btn ghost-dark" onclick="resetIsian()">Kosongkan Isian Tanggal</button>
-        </div>
+      <div class="fgrid">
+        <select id="fBisnis" aria-label="Filter Bisnis"></select>
+        <select id="fFunnel" aria-label="Filter Level Funnel"></select>
+        <select id="fChannel" aria-label="Filter Channel"></select>
+        <select id="fPic" aria-label="Filter PIC"></select>
+        <select id="fPosisi" aria-label="Filter Posisi Mazarin"></select>
+        <select id="fStatus" aria-label="Filter Status">
+          <option value="ALL">Semua Status</option>
+          <option value="Off Track">Hanya Merah (Off Track)</option>
+          <option value="At Risk">Hanya Kuning (At Risk)</option>
+          <option value="On Track">Hanya Hijau (On Track)</option>
+          <option value="TBD">Hanya Belum Diisi (TBD)</option>
+        </select>
+        <input id="fCari" type="text" placeholder="Cari metrik / channel / PIC..." />
       </div>
     </section>
 
-    <section class="table-wrap">
-      <table>
+    <!-- Tabel Spreadsheet Evaluatif Padat -->
+    <section class="sheet-wrap">
+      <table class="sheet">
         <thead id="tableHead"></thead>
         <tbody id="tableBody"></tbody>
       </table>
     </section>
 
-    <section class="cards-view" id="cardsBody"></section>
+    <div class="foot-note">
+      <span id="filterInfo">Memuat tabel...</span>
+      <span>Tip: Isi angka langsung seperti spreadsheet — warna sel (hijau/kuning/merah), mini grafik tren, &amp; hit rate otomatis dihitung bila target berupa angka.</span>
+    </div>
   </main>
 
   <div class="toast" id="toast"></div>
@@ -302,17 +270,16 @@
   <script>
     const STORAGE_KEY_V2 = "mos_master_scorecard_staf_v2";
     const STORAGE_KEY_V1 = "mos_master_scorecard_staf_v1";
-
     const HARI = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
     const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
     const DATA = [
       // 1. TOFU
-      { id: "r01", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Cek stok konten terjadwal H+1 s/d H+3 (anti kosong)", arah: "Naik", target: "100% siap" },
-      { id: "r02", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah konten tayang (IG/FB/TikTok) berbasis bahan mentah", arah: "Naik", target: "15–20 konten" },
-      { id: "r03", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Pertumbuhan jangkauan non-followers & profil visit 30 hari", arah: "Naik", target: "Naik >= 20%" },
-      { id: "r04", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Threads", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Jumlah utas Threads tayang (post utama value, link di balasan 2/2)", arah: "Naik", target: "3–5 utas/hr" },
-      { id: "r05", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Threads", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah balasan radar kata kunci & interaksi diskusi", arah: "Naik", target: ">= 15 interaksi" },
+      { id: "r01", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Cek stok konten terjadwal H+1 s/d H+3 (anti kosong)", arah: "Naik", target: "100% siap", numTarget: 100 },
+      { id: "r02", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah konten tayang (IG/FB/TikTok) berbasis bahan mentah", arah: "Naik", target: "15–20 konten", numTarget: 15 },
+      { id: "r03", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Pertumbuhan jangkauan non-followers & profil visit 30 hari", arah: "Naik", target: "Naik >= 20%", numTarget: 20 },
+      { id: "r04", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Threads", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Jumlah utas Threads tayang (post utama value, link balasan 2/2)", arah: "Naik", target: "3–5 utas/hr", numTarget: 3 },
+      { id: "r05", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Threads", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah balasan radar kata kunci & interaksi diskusi", arah: "Naik", target: ">= 15 interaksi", numTarget: 15 },
       { id: "r06", bisnis: "ELF (Elfatih Farm)", funnel: "1. TOFU (Kenalkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Klaim Lead Magnet Undangan Aqiqah Digital (kode UNDANGAN)", arah: "Naik", target: "TBD" },
       { id: "r07", bisnis: "NAAMA (naama.id)", funnel: "1. TOFU (Kenalkan)", channel: "Shopee Ads", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Harian", metrik: "Impresi & Klik iklan Shopee (cek produk utama & saldo iklan)", arah: "Naik", target: "Stabil / Naik" },
       { id: "r08", bisnis: "NAAMA (naama.id)", funnel: "1. TOFU (Kenalkan)", channel: "Meta Ads (CPAS)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Jangkauan katalog & biaya per kunjungan produk (CPV)", arah: "Turun", target: "TBD" },
@@ -320,68 +287,58 @@
       // 2. MOFU
       { id: "r09", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Chat masuk dari Comment-to-DM kata pemicu (berkode sumber)", arah: "Naik", target: "Bertumbuh" },
       { id: "r10", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Harian", metrik: "Monitor spend harian & biaya per chat (cut-loss 24–72 jam)", arah: "Turun", target: "Sesuai batas" },
-      { id: "r11", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Total chat masuk dari iklan per minggu (Titik Aman akun stabil)", arah: "Naik", target: ">= 100 chat" },
+      { id: "r11", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Total chat masuk dari iklan per minggu (Titik Aman akun stabil)", arah: "Naik", target: ">= 100 chat", numTarget: 100 },
       { id: "r12", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Biaya per chat berkualitas (CPQL) lintas eksperimen sudut pesan", arah: "Turun", target: "Sesuai target" },
-      { id: "r13", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Bulanan", metrik: "Jumlah materi iklan pemenang baru hasil uji 1 variabel", arah: "Naik", target: ">= 2 pemenang" },
+      { id: "r13", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Bulanan", metrik: "Jumlah materi iklan pemenang baru hasil uji 1 variabel", arah: "Naik", target: ">= 2 pemenang", numTarget: 2 },
       { id: "r14", bisnis: "NAAMA (naama.id)", funnel: "2. MOFU (Yakinkan)", channel: "Shopee Ads", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "CTR & biaya per klik (CPC) + Add to Cart per SKU unggulan", arah: "Turun", target: "TBD" },
       { id: "r15", bisnis: "NAAMA (naama.id)", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CPAS)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Rasio klik ke tambah keranjang (ATC) katalog CPAS", arah: "Naik", target: "TBD" },
-      { id: "r16", bisnis: "ELF (Elfatih Farm)", funnel: "2. MOFU (Yakinkan)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien (Mimin)", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Pendaftar Free Test Food (maks 5/mgg) & simulasi Tabungan Aqiqah", arah: "Naik", target: "5 slot terisi" },
+      { id: "r16", bisnis: "ELF (Elfatih Farm)", funnel: "2. MOFU (Yakinkan)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien (Mimin)", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Pendaftar Free Test Food (maks 5/mgg) & simulasi Tabungan Aqiqah", arah: "Naik", target: "5 slot terisi", numTarget: 5 },
       { id: "r17", bisnis: "ARU (Arutara Studio)", funnel: "2. MOFU (Yakinkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Chat masuk & simpan konten per segmen Syariah (Self Photo/Family)", arah: "Naik", target: "TBD" },
 
       // 3. BOFU
-      { id: "r18", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Median kecepatan balas chat pertama (SLA jam kerja, menit)", arah: "Turun", target: "<= 5–10 mnt" },
-      { id: "r19", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Jumlah chat belum dibalas & follow-up terlambat (unreplied)", arah: "Turun", target: "0 chat" },
-      { id: "r20", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Rasio chat berkualitas (HQL / lolos pertanyaan kualifikasi)", arah: "Naik", target: ">= 40–50%" },
-      { id: "r21", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Eksekusi follow-up lead menggantung (H+1 & H+4 sesuai skrip)", arah: "Naik", target: "100% jadwal" },
+      { id: "r18", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Median kecepatan balas chat pertama (SLA jam kerja, menit)", arah: "Turun", target: "<= 10 mnt", numTarget: 10 },
+      { id: "r19", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Jumlah chat belum dibalas & follow-up terlambat (unreplied)", arah: "Turun", target: "0 chat", numTarget: 0 },
+      { id: "r20", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Rasio chat berkualitas (HQL / lolos pertanyaan kualifikasi)", arah: "Naik", target: ">= 40%", numTarget: 40 },
+      { id: "r21", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Eksekusi follow-up lead menggantung (H+1 & H+4 sesuai skrip)", arah: "Naik", target: "100% jadwal", numTarget: 100 },
       { id: "r22", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Kasir Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah transaksi closing (order lunas) & tingkat closing (%)", arah: "Naik", target: "Sesuai target" },
       { id: "r23", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Kasir Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Total omzet lunas terlacak & nilai rata-rata pesanan (AOV)", arah: "Naik", target: "Sesuai target" },
       { id: "r24", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Bulanan", metrik: "ROAS aktual berdasarkan rekonsiliasi kasir (bukan hanya dashboard)", arah: "Naik", target: "Margin positif" },
       { id: "r25", bisnis: "NAAMA (naama.id)", funnel: "3. BOFU (Tuai / Closing)", channel: "Shopee Ads", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "GMV, ROAS Shopee Ads, & % biaya iklan terhadap omzet (ACOS)", arah: "Naik", target: "Sesuai margin" },
       { id: "r26", bisnis: "NAAMA (naama.id)", funnel: "3. BOFU (Tuai / Closing)", channel: "Meta Ads (CPAS)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Bulanan", metrik: "ROAS bersih CPAS setelah potong HPP 5 SKU & biaya platform", arah: "Naik", target: "Profit positif" },
-      { id: "r27", bisnis: "ASY (Asiyah)", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "Admin Outlet / WA", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Keterisian slot hari kerja (Senin–Kamis) & Paket Newborn 3 Hari", arah: "Naik", target: ">= 70% slot" },
-      { id: "r28", bisnis: "ARU (Arutara Studio)", funnel: "3. BOFU (Tuai / Closing)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Studio", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Omzet BARU di luar wisuda (Self Photo, Family, Grup, Maternity)", arah: "Naik", target: "Rp 20.000.000" },
+      { id: "r27", bisnis: "ASY (Asiyah)", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "Admin Outlet / WA", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Keterisian slot hari kerja (Senin–Kamis) & Paket Newborn 3 Hari", arah: "Naik", target: ">= 70% slot", numTarget: 70 },
+      { id: "r28", bisnis: "ARU (Arutara Studio)", funnel: "3. BOFU (Tuai / Closing)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Studio", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Omzet BARU di luar wisuda (Self Photo, Family, Grup, Maternity)", arah: "Naik", target: "Rp 20.000.000", numTarget: 20000000 },
 
       // 4. REPEAT
-      { id: "r29", bisnis: "SEMUA", funnel: "4. REPEAT (Beli Ulang)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Kontak database pelanggan lama (H+20 / H+30) untuk repeat order", arah: "Naik", target: "100% jadwal" },
-      { id: "r30", bisnis: "SEMUA", funnel: "4. REPEAT (Beli Ulang)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah ulasan asli pelanggan baru terkumpul (dengan izin)", arah: "Naik", target: ">= 3 ulasan" },
+      { id: "r29", bisnis: "SEMUA", funnel: "4. REPEAT (Beli Ulang)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Kontak database pelanggan lama (H+20 / H+30) untuk repeat order", arah: "Naik", target: "100% jadwal", numTarget: 100 },
+      { id: "r30", bisnis: "SEMUA", funnel: "4. REPEAT (Beli Ulang)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah ulasan asli pelanggan baru terkumpul (dengan izin)", arah: "Naik", target: ">= 3 ulasan", numTarget: 3 },
       { id: "r31", bisnis: "SEMUA", funnel: "4. REPEAT (Beli Ulang)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Kasir / CRM", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Jumlah & persentase Repeat Order (biaya iklan Rp 0)", arah: "Naik", target: "Naik tiap bln" },
       { id: "r32", bisnis: "BFK (Bento for Kids)", funnel: "4. REPEAT (Beli Ulang)", channel: "Kemitraan & Affiliate", role: "Sales - Kemitraan", pic: "Admin Mitra / Owner", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Lead calon mitra masuk (kode AGEN: Reseller/Agen/Maklon/Affiliate)", arah: "Naik", target: "TBD" },
       { id: "r33", bisnis: "BFK (Bento for Kids)", funnel: "4. REPEAT (Beli Ulang)", channel: "Kemitraan & Affiliate", role: "Sales - Kemitraan", pic: "Admin Mitra / Owner", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Jumlah mitra aktif bertransaksi ulang & omzet jalur kemitraan", arah: "Naik", target: "TBD" },
       { id: "r34", bisnis: "SEMUA", funnel: "4. REPEAT (Beli Ulang)", channel: "Kemitraan & Affiliate", role: "Marketing - Collab", pic: "Koordinator / Seat 2", posisi: "Arsitek & Manager", ritme: "Bulanan", metrik: "Order lunas dari Kolaborasi Voucher (?src=collab_*) & Rujukan", arah: "Naik", target: "Bertumbuh" },
 
       // 5. FONDASI
-      { id: "r35", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "AI, Tracking & Sistem", role: "AI & IT", pic: "System Builder / Owner", posisi: "Eksekutor Spesialis", ritme: "Harian", metrik: "Cek status webhook Kirimdev/Repliz & log otomasi (0 error)", arah: "Turun", target: "0 error" },
-      { id: "r36", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "AI, Tracking & Sistem", role: "AI & IT", pic: "System Builder / Owner", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Persentase chat & order yang punya Kode Sumber valid sampai kasir", arah: "Naik", target: ">= 85%" },
-      { id: "r37", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Kasir Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Ketepatan waktu unggah ekspor kasir / Lag POS (hari)", arah: "Turun", target: "0 hari lag" },
-      { id: "r38", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Kelengkapan data profil CRM (kecamatan, kebutuhan, tanggal acara)", arah: "Naik", target: ">= 80–90%" },
+      { id: "r35", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "AI, Tracking & Sistem", role: "AI & IT", pic: "System Builder / Owner", posisi: "Eksekutor Spesialis", ritme: "Harian", metrik: "Cek status webhook Kirimdev/Repliz & log otomasi (0 error)", arah: "Turun", target: "0 error", numTarget: 0 },
+      { id: "r36", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "AI, Tracking & Sistem", role: "AI & IT", pic: "System Builder / Owner", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Persentase chat & order yang punya Kode Sumber valid sampai kasir", arah: "Naik", target: ">= 85%", numTarget: 85 },
+      { id: "r37", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Kasir Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Ketepatan waktu unggah ekspor kasir / Lag POS (hari)", arah: "Turun", target: "0 hari lag", numTarget: 0 },
+      { id: "r38", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Kelengkapan data profil CRM (kecamatan, kebutuhan, tanggal acara)", arah: "Naik", target: ">= 85%", numTarget: 85 },
       { id: "r39", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Product Dev", pic: "Pemilik Bisnis + Mazarin", posisi: "Arsitek & Manager", ritme: "Bulanan", metrik: "Audit HPP, margin kotor aktual/pesanan, & pembaruan paket penawaran", arah: "Naik", target: "Margin sehat" },
-      { id: "r40", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Performance Owner / Seat 2", posisi: "Arsitek & Manager", ritme: "Harian", metrik: "Laporan Harian 1 Layar terkirim ke pemilik klien sebelum 09.00 WIB", arah: "Naik", target: "100% tepat" },
-      { id: "r41", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Performance Owner / Seat 2", posisi: "Arsitek & Manager", ritme: "Mingguan", metrik: "Rapat Mingguan terlaksana & Tugas 7 Hari selesai tepat waktu (%)", arah: "Naik", target: ">= 80%" },
+      { id: "r40", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Performance Owner / Seat 2", posisi: "Arsitek & Manager", ritme: "Harian", metrik: "Laporan Harian 1 Layar terkirim ke pemilik klien sebelum 09.00 WIB", arah: "Naik", target: "100% tepat", numTarget: 100 },
+      { id: "r41", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Performance Owner / Seat 2", posisi: "Arsitek & Manager", ritme: "Mingguan", metrik: "Rapat Mingguan terlaksana & Tugas 7 Hari selesai tepat waktu (%)", arah: "Naik", target: ">= 80%", numTarget: 80 },
       { id: "r42", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Owner / Seat 1", posisi: "Arsitek & Manager", ritme: "Mingguan", metrik: "Jam kerja operasi harian Owner (untuk kesiapan delegasi tim)", arah: "Turun", target: "Tercatat nyata" },
       { id: "r43", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Owner / Seat 1", posisi: "Arsitek & Manager", ritme: "Bulanan", metrik: "Persentase klien aktif berstatus Hijau & 0 insiden pagar aturan", arah: "Naik", target: "Naik / 0 insiden" }
     ];
 
     function pad(n) { return String(n).padStart(2, "0"); }
     function toIso(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
-    function parseIso(s) {
-      const [y, m, day] = s.split("-").map(Number);
-      return new Date(y, (m || 1) - 1, day || 1);
-    }
-    function addDays(d, delta) {
-      const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + delta);
-      return x;
-    }
-    function fmtShort(d) { return `${pad(d.getDate())} ${BULAN[d.getMonth()]}`; }
+    function parseIso(s) { const [y, m, day] = s.split("-").map(Number); return new Date(y, (m || 1) - 1, day || 1); }
+    function addDays(d, delta) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + delta); }
 
     const TODAY_ISO = toIso(new Date());
-
-    // Load v2 state (migrate v1 if present)
     let saved = {};
     try {
       const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
-      if (rawV2) {
-        saved = JSON.parse(rawV2);
-      } else {
+      if (rawV2) saved = JSON.parse(rawV2);
+      else {
         const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
         if (rawV1) {
           const old = JSON.parse(rawV1);
@@ -394,17 +351,98 @@
     } catch {}
 
     let activeRitme = "ALL";
-    let dateMode = "D7"; // D7 | D14 | W8 | M6
+    let dateMode = "D7";
     let anchorIso = TODAY_ISO;
-
     const $ = (id) => document.getElementById(id);
 
     function unik(key) { return [...new Set(DATA.map((d) => d[key]))]; }
-
     function isiSelect(id, labelSemua, items) {
       const el = $(id);
       el.innerHTML = `<option value="ALL">${labelSemua}</option>` + items.map((x) => `<option value="${x}">${x}</option>`).join("");
       el.addEventListener("change", render);
+    }
+
+    function parseNum(raw) {
+      if (raw == null) return null;
+      const s = String(raw).trim().replace(/rp/ig, "").replace(/\s+/g, "");
+      if (!s) return null;
+      const mult = /jt$/i.test(s) ? 1000000 : /k$/i.test(s) ? 1000 : 1;
+      const cleaned = s.replace(/(jt|k|%|x|mnt|hr|h)$/i, "").replace(/\./g, "").replace(",", ".");
+      const n = Number(cleaned);
+      return Number.isFinite(n) ? n * mult : null;
+    }
+
+    function evalCell(d, raw) {
+      if (d.numTarget == null) return "";
+      const n = parseNum(raw);
+      if (n == null) return "";
+      const t = d.numTarget;
+      if (d.arah === "Naik") {
+        if (n >= t) return "eval-ok";
+        if (t > 0 && n >= t * 0.8) return "eval-warn";
+        return "eval-bad";
+      } else {
+        if (n <= t) return "eval-ok";
+        if (t === 0 ? n <= 2 : n <= t * 1.2) return "eval-warn";
+        return "eval-bad";
+      }
+    }
+
+    function buildSparkSvg(nums, goodUp) {
+      if (nums.length < 2) return "";
+      const w = 54, h = 15, min = Math.min(...nums), max = Math.max(...nums), rng = (max - min) || 1;
+      const pts = nums.map((v, i) => {
+        const x = 2 + (i / (nums.length - 1)) * (w - 4);
+        const y = h - 2 - ((v - min) / rng) * (h - 4);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(" ");
+      const diff = nums[nums.length - 1] - nums[nums.length - 2];
+      const col = diff === 0 ? "#64748B" : ((diff > 0) === goodUp ? "#1D9E75" : "#DC2626");
+      return `<svg class="spark-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
+    }
+
+    function computeEval(d, cols) {
+      const vals = getState(d.id).values;
+      const nums = [];
+      let hit = 0, totNum = 0, lastRaw = "", lastLbl = "";
+      cols.forEach((c) => {
+        const r = vals[c.key];
+        if (r !== undefined && String(r).trim() !== "") {
+          lastRaw = r; lastLbl = c.label;
+          const n = parseNum(r);
+          if (n !== null) {
+            nums.push(n);
+            if (d.numTarget != null) {
+              totNum++;
+              if (evalCell(d, r) === "eval-ok") hit++;
+            }
+          }
+        }
+      });
+      let deltaHtml = `<span class="ev-delta flat">—</span>`;
+      const goodUp = d.arah === "Naik";
+      if (nums.length >= 2) {
+        const prev = nums[nums.length - 2], cur = nums[nums.length - 1];
+        if (prev === 0 && cur === 0) deltaHtml = `<span class="ev-delta flat">→ 0%</span>`;
+        else if (prev === 0) deltaHtml = `<span class="ev-delta ${goodUp ? "good" : "bad"}">▲ baru</span>`;
+        else {
+          const pct = Math.round(((cur - prev) / Math.abs(prev)) * 100);
+          if (pct === 0) deltaHtml = `<span class="ev-delta flat">→ 0%</span>`;
+          else {
+            const up = pct > 0, cls = (up === goodUp) ? "good" : "bad";
+            deltaHtml = `<span class="ev-delta ${cls}">${up ? "▲ +" : "▼ "}${pct}%</span>`;
+          }
+        }
+      }
+      const spark = buildSparkSvg(nums, goodUp);
+      let capHtml = `<span class="ev-hint">Belum diisi</span>`;
+      if (totNum > 0) {
+        const hp = Math.round((hit / totNum) * 100);
+        capHtml = `<span class="ev-hit">${hit}/${totNum} (${hp}%)</span><span class="ev-hint">Akhir: ${esc(lastRaw)}</span>`;
+      } else if (lastRaw) {
+        capHtml = `<span class="ev-hit">${esc(lastRaw)}</span><span class="ev-hint">${esc(lastLbl)}</span>`;
+      }
+      return { spark, deltaHtml, capHtml };
     }
 
     function buildDateColumns() {
@@ -413,113 +451,47 @@
       if (dateMode === "D7" || dateMode === "D14") {
         const count = dateMode === "D7" ? 7 : 14;
         for (let i = count - 1; i >= 0; i--) {
-          const d = addDays(anchor, -i);
-          const iso = toIso(d);
-          cols.push({
-            key: iso,
-            sub: HARI[d.getDay()],
-            label: `${pad(d.getDate())} ${BULAN[d.getMonth()]}`,
-            csvLabel: iso,
-            isToday: iso === TODAY_ISO
-          });
+          const d = addDays(anchor, -i), iso = toIso(d);
+          cols.push({ key: iso, sub: HARI[d.getDay()], label: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`, csvLabel: iso, isToday: iso === TODAY_ISO });
         }
       } else if (dateMode === "W8") {
-        // 8 minggu berakhir pada tanggal acuan (tiap kolom = 7 hari)
         for (let i = 7; i >= 0; i--) {
-          const endD = addDays(anchor, -i * 7);
-          const startD = addDays(endD, -6);
-          const key = `W_${toIso(endD)}`;
-          cols.push({
-            key,
-            sub: i === 0 ? "Mgg Ini" : `M-${i}`,
-            label: `${pad(startD.getDate())}-${pad(endD.getDate())} ${BULAN[endD.getMonth()]}`,
-            csvLabel: `${toIso(startD)}..${toIso(endD)}`,
-            isToday: i === 0 && anchorIso === TODAY_ISO
-          });
+          const endD = addDays(anchor, -i * 7), startD = addDays(endD, -6);
+          cols.push({ key: `W_${toIso(endD)}`, sub: i === 0 ? "Mgg Ini" : `M-${i}`, label: `${pad(startD.getDate())}-${pad(endD.getDate())}/${pad(endD.getMonth() + 1)}`, csvLabel: `${toIso(startD)}..${toIso(endD)}`, isToday: i === 0 && anchorIso === TODAY_ISO });
         }
-      } else if (dateMode === "M6") {
+      } else {
+        const now = new Date();
         for (let i = 5; i >= 0; i--) {
           const d = new Date(anchor.getFullYear(), anchor.getMonth() - i, 1);
-          const key = `M_${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
-          const now = new Date();
-          cols.push({
-            key,
-            sub: String(d.getFullYear()),
-            label: `${BULAN[d.getMonth()]} ${String(d.getFullYear()).slice(-2)}`,
-            csvLabel: `${d.getFullYear()}-${pad(d.getMonth() + 1)}`,
-            isToday: d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth()
-          });
+          cols.push({ key: `M_${d.getFullYear()}-${pad(d.getMonth() + 1)}`, sub: String(d.getFullYear()), label: `${BULAN[d.getMonth()]} ${String(d.getFullYear()).slice(-2)}`, csvLabel: `${d.getFullYear()}-${pad(d.getMonth() + 1)}`, isToday: d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth() });
         }
       }
       return cols;
-    }
-
-    function funnelClass(f) {
-      if (f.startsWith("1.")) return "f-tofu";
-      if (f.startsWith("2.")) return "f-mofu";
-      if (f.startsWith("3.")) return "f-bofu";
-      if (f.startsWith("4.")) return "f-repeat";
-      return "f-fondasi";
-    }
-    function cardClass(f) {
-      if (f.startsWith("1.")) return "tofu";
-      if (f.startsWith("2.")) return "mofu";
-      if (f.startsWith("3.")) return "bofu";
-      if (f.startsWith("4.")) return "repeat";
-      return "fondasi";
-    }
-    function ritmeClass(r) {
-      return r === "Harian" ? "r-harian" : r === "Mingguan" ? "r-mingguan" : "r-bulanan";
-    }
-    function statusClass(s) {
-      return s === "On Track" ? "st-ok" : s === "At Risk" ? "st-risk" : s === "Off Track" ? "st-off" : "st-tbd";
     }
 
     function getState(id) {
       if (!saved[id]) return { status: "TBD", values: {} };
       return { status: saved[id].status || "TBD", values: saved[id].values || {} };
     }
+    function persist() { try { localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(saved)); } catch {} }
 
-    function persist() {
-      try { localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(saved)); } catch {}
+    function statusClass(s) {
+      return s === "On Track" ? "st-ok" : s === "At Risk" ? "st-risk" : s === "Off Track" ? "st-off" : "st-tbd";
     }
-
-    function setCellValue(id, colKey, val) {
-      const cur = getState(id);
-      const nextVals = { ...cur.values };
-      if (val.trim() === "") delete nextVals[colKey];
-      else nextVals[colKey] = val;
-      saved[id] = { status: cur.status, values: nextVals };
-      persist();
-      renderSummary(getFiltered(), buildDateColumns());
+    function ritmeBadge(r) {
+      return r === "Harian" ? "b-hr" : r === "Mingguan" ? "b-mg" : "b-bl";
     }
-
-    function setStatusValue(id, status) {
-      const cur = getState(id);
-      saved[id] = { status, values: cur.values };
-      persist();
-      renderSummary(getFiltered(), buildDateColumns());
+    function funnelKeyCls(f) {
+      if (f.startsWith("1.")) return "f1";
+      if (f.startsWith("2.")) return "f2";
+      if (f.startsWith("3.")) return "f3";
+      if (f.startsWith("4.")) return "f4";
+      return "f5";
     }
-
-    function latestInPeriod(id, cols) {
-      const vals = getState(id).values;
-      for (let i = cols.length - 1; i >= 0; i--) {
-        const v = vals[cols[i].key];
-        if (v !== undefined && String(v).trim() !== "") {
-          return { val: v, label: cols[i].label };
-        }
-      }
-      return null;
-    }
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
     function getFiltered() {
-      const b = $("fBisnis").value;
-      const fn = $("fFunnel").value;
-      const ch = $("fChannel").value;
-      const pc = $("fPic").value;
-      const ps = $("fPosisi").value;
-      const q = $("fCari").value.trim().toLowerCase();
-
+      const b = $("fBisnis").value, fn = $("fFunnel").value, ch = $("fChannel").value, pc = $("fPic").value, ps = $("fPosisi").value, stF = $("fStatus").value, q = $("fCari").value.trim().toLowerCase();
       return DATA.filter((d) => {
         if (activeRitme !== "ALL" && d.ritme !== activeRitme) return false;
         if (b !== "ALL" && d.bisnis !== b && d.bisnis !== "SEMUA") return false;
@@ -527,40 +499,33 @@
         if (ch !== "ALL" && d.channel !== ch) return false;
         if (pc !== "ALL" && d.pic !== pc) return false;
         if (ps !== "ALL" && d.posisi !== ps) return false;
+        if (stF !== "ALL" && getState(d.id).status !== stF) return false;
         if (q && !(d.metrik + " " + d.channel + " " + d.bisnis + " " + d.pic + " " + d.role).toLowerCase().includes(q)) return false;
         return true;
       });
     }
 
     function renderSummary(rows, cols) {
-      const tot = rows.length;
-      const har = rows.filter((r) => r.ritme === "Harian").length;
-      const mgg = rows.filter((r) => r.ritme === "Mingguan").length;
-      const bln = rows.filter((r) => r.ritme === "Bulanan").length;
-      let ok = 0, risk = 0, off = 0, tbd = 0, filledCells = 0;
-
+      let ok = 0, risk = 0, off = 0, tbd = 0, filled = 0;
       rows.forEach((r) => {
         const st = getState(r.id);
         if (st.status === "On Track") ok++;
         else if (st.status === "At Risk") risk++;
         else if (st.status === "Off Track") off++;
         else tbd++;
-        cols.forEach((c) => {
-          if (st.values[c.key] && String(st.values[c.key]).trim() !== "") filledCells++;
-        });
+        cols.forEach((c) => { if (st.values[c.key] && String(st.values[c.key]).trim() !== "") filled++; });
       });
+      const tot = rows.length, dinilai = ok + risk + off;
+      const health = dinilai ? Math.round((ok / dinilai) * 100) : 0;
 
-      const totalCells = tot * cols.length;
-
-      $("summaryTiles").innerHTML = `
-        <div class="tile teal"><div class="num">${tot}</div><div class="lbl">Metrik Tampil (${har} Hr · ${mgg} Mgg · ${bln} Bln)</div></div>
-        <div class="tile"><div class="num">${filledCells}/${totalCells}</div><div class="lbl">Sel Tanggal Terisi (${cols.length} kolom)</div></div>
-        <div class="tile ok"><div class="num">${ok}</div><div class="lbl">On Track (Hijau)</div></div>
-        <div class="tile warn"><div class="num">${risk}</div><div class="lbl">At Risk (Kuning)</div></div>
-        <div class="tile bad"><div class="num">${off}</div><div class="lbl">Off Track (Merah)</div></div>
-        <div class="tile"><div class="num">${tbd}</div><div class="lbl">Status Belum Diisi (TBD)</div></div>
+      $("execKpis").innerHTML = `
+        <div class="ek"><b>${tot}</b><span>Metrik</span></div>
+        <div class="ek ok"><b>${ok}</b><span>Hijau</span></div>
+        <div class="ek warn"><b>${risk}</b><span>Kuning</span></div>
+        <div class="ek bad"><b>${off}</b><span>Merah</span></div>
+        <div class="ek"><b>${tbd}</b><span>TBD</span></div>
+        <div class="ek"><b>${filled}/${tot * cols.length}</b><span>Sel Terisi</span></div>
       `;
-
       const p = (n) => (tot ? (n / tot) * 100 : 0);
       $("statusBar").innerHTML = `
         <i style="width:${p(ok)}%;background:#1D9E75"></i>
@@ -568,13 +533,8 @@
         <i style="width:${p(off)}%;background:#DC2626"></i>
         <i style="width:${p(tbd)}%;background:#CBD5E1"></i>
       `;
-
-      $("periodeInfo").textContent = `${cols[0].label} s/d ${cols[cols.length - 1].label} (${cols.length} kolom tanggal)`;
-      $("filterInfo").textContent = `Menampilkan ${tot} dari ${DATA.length} metrik · Klik langsung pada sel tanggal untuk mengisi angka (tersimpan otomatis per tanggal).`;
-    }
-
-    function esc(s) {
-      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      $("healthPct").textContent = dinilai ? `${health}% On Track` : "Belum Dinilai";
+      $("filterInfo").textContent = `Menampilkan ${tot}/${DATA.length} metrik · Rentang ${cols[0].label} s/d ${cols[cols.length - 1].label} (${cols.length} kolom tanggal).`;
     }
 
     function render() {
@@ -582,267 +542,186 @@
       const rows = getFiltered();
       renderSummary(rows, cols);
 
-      // Table Head
+      const totalColSpan = 7 + cols.length;
       $("tableHead").innerHTML = `
         <tr>
-          <th class="sticky-col">Metrik Kartu Skor &amp; Bisnis</th>
-          <th style="min-width:130px">Funnel &amp; Channel</th>
-          <th style="min-width:125px">PIC &amp; Posisi</th>
-          <th class="score-col" style="min-width:95px">Target</th>
+          <th class="st-l">Metrik Kartu Skor (Bisnis · Ritme · PIC)</th>
+          <th style="min-width:118px">Channel</th>
+          <th class="c-tgt">Target</th>
           ${cols.map((c) => `
-            <th class="date-col ${c.isToday ? "today" : ""}">
-              <span class="th-day">${esc(c.sub)}</span>
-              <span class="th-date">${esc(c.label)}</span>
-              ${c.isToday ? `<span class="th-today-tag">Hari Ini</span>` : ""}
+            <th class="c-dt ${c.isToday ? "today" : ""}">
+              <span class="th-d">${esc(c.sub)}</span>
+              <span class="th-n">${esc(c.label)}</span>
             </th>
           `).join("")}
-          <th class="score-col" style="min-width:86px">Terakhir</th>
-          <th class="score-col" style="min-width:102px">Status</th>
+          <th class="c-ev">Tren / Δ</th>
+          <th class="c-ev">Hit Rate</th>
+          <th class="c-tgt" style="min-width:86px">Status</th>
         </tr>
       `;
 
       if (rows.length === 0) {
-        const colSpan = 6 + cols.length;
-        $("tableBody").innerHTML = `<tr><td colspan="${colSpan}" style="text-align:center;padding:28px;color:var(--muted)">Tidak ada metrik yang cocok dengan filter saat ini.</td></tr>`;
-        $("cardsBody").innerHTML = `<div class="card" style="text-align:center;color:var(--muted)">Tidak ada metrik yang cocok dengan filter saat ini.</div>`;
+        $("tableBody").innerHTML = `<tr><td colspan="${totalColSpan}" style="text-align:center;padding:22px;color:var(--muted)">Tidak ada metrik yang cocok dengan filter saat ini.</td></tr>`;
         return;
       }
 
-      $("tableBody").innerHTML = rows.map((d) => {
-        const st = getState(d.id);
-        const lat = latestInPeriod(d.id, cols);
-        return `
-          <tr>
-            <td class="sticky-col">
-              <div class="metrik-name">${esc(d.metrik)}</div>
-              <div class="metrik-sub">
-                <span class="chip b-pill">${esc(d.bisnis)}</span>
-                <span class="chip ${ritmeClass(d.ritme)}">${esc(d.ritme)}</span>
-              </div>
-            </td>
-            <td class="meta-cell">
-              <span class="chip ${funnelClass(d.funnel)}" style="margin-bottom:3px">${esc(d.funnel)}</span>
-              <strong>${esc(d.channel)}</strong>
-              <span>${esc(d.role)}</span>
-            </td>
-            <td class="meta-cell">
-              <strong>${esc(d.pic)}</strong>
-              <span>${esc(d.posisi)}</span>
-            </td>
-            <td style="text-align:center;font-size:.78rem">
-              <strong>${esc(d.target)}</strong>
-              <div style="font-size:.68rem;color:var(--muted)">Arah: ${esc(d.arah)}</div>
-            </td>
-            ${cols.map((c) => {
-              const v = st.values[c.key] || "";
-              return `
-                <td class="date-cell ${c.isToday ? "today" : ""}">
-                  <input
-                    class="inp-date-val ${v ? "filled" : ""}"
-                    type="text"
-                    placeholder="-"
-                    aria-label="${esc(d.metrik)} tanggal ${esc(c.label)}"
-                    value="${esc(v)}"
-                    oninput="onCellInput('${d.id}', '${c.key}', this)"
-                  />
-                </td>
-              `;
-            }).join("")}
-            <td class="last-val" id="last_${d.id}">
-              ${lat ? `<strong>${esc(lat.val)}</strong><span>${esc(lat.label)}</span>` : `<span style="color:#94A3B8">Belum isi</span>`}
-            </td>
-            <td style="text-align:center">
-              <select class="sel-status ${statusClass(st.status)}" onchange="onStatus('${d.id}', this)">
-                ${["TBD","On Track","At Risk","Off Track"].map((o) => `<option value="${o}" ${st.status === o ? "selected" : ""}>${o}</option>`).join("")}
-              </select>
-            </td>
-          </tr>`;
-      }).join("");
+      const funnels = [...new Set(rows.map((r) => r.funnel))];
+      let html = "";
+      funnels.forEach((fn) => {
+        const sub = rows.filter((r) => r.funnel === fn);
+        const okC = sub.filter((r) => getState(r.id).status === "On Track").length;
+        const offC = sub.filter((r) => getState(r.id).status === "Off Track").length;
+        html += `<tr class="grp-row ${funnelKeyCls(fn)}"><td colspan="${totalColSpan}">${esc(fn)} (${sub.length} metrik) <span class="grp-stat">✓ ${okC} Hijau${offC ? ` · ✕ ${offC} Merah` : ""}</span></td></tr>`;
 
-      $("cardsBody").innerHTML = rows.map((d) => {
-        const st = getState(d.id);
-        return `
-          <div class="m-card ${cardClass(d.funnel)}">
-            <div class="m-top">
-              <span class="chip ${funnelClass(d.funnel)}">${esc(d.funnel)}</span>
-              <span class="chip ${ritmeClass(d.ritme)}">${esc(d.ritme)}</span>
-              <span class="chip b-pill">${esc(d.bisnis)}</span>
-            </div>
-            <div class="m-title">${esc(d.metrik)}</div>
-            <div class="m-meta">
-              <strong>${esc(d.channel)}</strong> · ${esc(d.role)}<br/>
-              PIC: <strong>${esc(d.pic)}</strong> (${esc(d.posisi)})
-            </div>
-            <div class="m-head-row">
-              <div class="m-target">Target (${esc(d.arah)}): <strong>${esc(d.target)}</strong></div>
-              <select class="sel-status ${statusClass(st.status)}" onchange="onStatus('${d.id}', this)">
-                ${["TBD","On Track","At Risk","Off Track"].map((o) => `<option value="${o}" ${st.status === o ? "selected" : ""}>${o}</option>`).join("")}
-              </select>
-            </div>
-            <div class="m-dates-strip" aria-label="Kolom tanggal ${esc(d.metrik)}">
+        sub.forEach((d) => {
+          const st = getState(d.id);
+          const ev = computeEval(d, cols);
+          html += `
+            <tr class="data-row" id="row_${d.id}">
+              <td class="st-l">
+                <div class="m-title">${esc(d.metrik)}</div>
+                <div class="m-sub">
+                  <span class="b-tag b-bis">${esc(d.bisnis.split(" ")[0])}</span>
+                  <span class="b-tag ${ritmeBadge(d.ritme)}">${esc(d.ritme)}</span>
+                  ${esc(d.pic)} · ${esc(d.posisi)}
+                </div>
+              </td>
+              <td style="font-size:10.6px;color:var(--muted)"><strong>${esc(d.channel)}</strong></td>
+              <td style="text-align:center;font-weight:700;font-size:10.8px">${esc(d.target)}<div style="font-size:9px;font-weight:500;color:var(--muted)">${d.arah === "Naik" ? "▲ Naik" : "▼ Turun"}</div></td>
               ${cols.map((c) => {
                 const v = st.values[c.key] || "";
-                return `
-                  <div class="m-date-box ${c.isToday ? "today" : ""}">
-                    <span class="m-date-lbl">${esc(c.sub)}<br/>${esc(c.label)}</span>
-                    <input
-                      class="inp-date-val ${v ? "filled" : ""}"
-                      type="text"
-                      placeholder="-"
-                      value="${esc(v)}"
-                      oninput="onCellInput('${d.id}', '${c.key}', this)"
-                    />
-                  </div>
-                `;
+                const ec = evalCell(d, v);
+                return `<td class="dcell ${c.isToday ? "today" : ""} ${ec}"><input class="cell-inp" type="text" placeholder="·" value="${esc(v)}" oninput="onCellInput('${d.id}','${c.key}',this)" /></td>`;
               }).join("")}
-            </div>
-          </div>`;
-      }).join("");
+              <td class="ev-cell" id="ev_tr_${d.id}">${ev.spark}${ev.deltaHtml}</td>
+              <td class="ev-cell" id="ev_hr_${d.id}">${ev.capHtml}</td>
+              <td style="text-align:center">
+                <select class="sel-st ${statusClass(st.status)}" id="st_${d.id}" onchange="onStatus('${d.id}',this)">
+                  ${["TBD","On Track","At Risk","Off Track"].map((o) => `<option value="${o}" ${st.status === o ? "selected" : ""}>${o}</option>`).join("")}
+                </select>
+              </td>
+            </tr>
+          `;
+        });
+      });
+
+      $("tableBody").innerHTML = html;
     }
 
     window.onCellInput = (id, colKey, el) => {
-      el.classList.toggle("filled", el.value.trim() !== "");
-      setCellValue(id, colKey, el.value);
-      const latEl = document.getElementById("last_" + id);
-      if (latEl) {
-        const lat = latestInPeriod(id, buildDateColumns());
-        latEl.innerHTML = lat ? `<strong>${esc(lat.val)}</strong><span>${esc(lat.label)}</span>` : `<span style="color:#94A3B8">Belum isi</span>`;
+      const d = DATA.find((x) => x.id === id);
+      const cur = getState(id);
+      const nextVals = { ...cur.values };
+      if (el.value.trim() === "") delete nextVals[colKey];
+      else nextVals[colKey] = el.value;
+
+      // Auto-suggest status from latest filled numeric value if target is numeric & status was TBD
+      const td = el.parentElement;
+      const ec = evalCell(d, el.value);
+      td.classList.remove("eval-ok", "eval-warn", "eval-bad");
+      if (ec) td.classList.add(ec);
+
+      let nextStatus = cur.status;
+      if (ec && (cur.status === "TBD" || d.numTarget != null)) {
+        nextStatus = ec === "eval-ok" ? "On Track" : ec === "eval-warn" ? "At Risk" : "Off Track";
+        const sel = $("st_" + id);
+        if (sel) { sel.value = nextStatus; sel.className = "sel-st " + statusClass(nextStatus); }
       }
+
+      saved[id] = { status: nextStatus, values: nextVals };
+      persist();
+
+      const cols = buildDateColumns();
+      const ev = computeEval(d, cols);
+      if ($("ev_tr_" + id)) $("ev_tr_" + id).innerHTML = ev.spark + ev.deltaHtml;
+      if ($("ev_hr_" + id)) $("ev_hr_" + id).innerHTML = ev.capHtml;
+      renderSummary(getFiltered(), cols);
     };
 
     window.onStatus = (id, el) => {
-      el.className = "sel-status " + statusClass(el.value);
-      setStatusValue(id, el.value);
+      el.className = "sel-st " + statusClass(el.value);
+      const cur = getState(id);
+      saved[id] = { status: el.value, values: cur.values };
+      persist();
+      renderSummary(getFiltered(), buildDateColumns());
     };
 
     function syncDateModeButtons() {
-      document.querySelectorAll("#dateModePills .pill").forEach((b) => {
-        b.classList.toggle("date-on", b.dataset.dmode === dateMode);
-      });
+      document.querySelectorAll("#dateModePills .pill").forEach((b) => b.classList.toggle("don", b.dataset.dmode === dateMode));
     }
-
     window.geserPeriode = (dir) => {
       const cur = parseIso(anchorIso);
       let next = cur;
       if (dateMode === "D7") next = addDays(cur, dir * 7);
       else if (dateMode === "D14") next = addDays(cur, dir * 14);
       else if (dateMode === "W8") next = addDays(cur, dir * 28);
-      else if (dateMode === "M6") next = new Date(cur.getFullYear(), cur.getMonth() + dir * 3, 1);
-      anchorIso = toIso(next);
-      $("fAnchorDate").value = anchorIso;
-      render();
+      else next = new Date(cur.getFullYear(), cur.getMonth() + dir * 3, 1);
+      anchorIso = toIso(next); $("fAnchorDate").value = anchorIso; render();
     };
+    window.keHariIni = () => { anchorIso = TODAY_ISO; $("fAnchorDate").value = anchorIso; render(); };
 
-    window.keHariIni = () => {
-      anchorIso = TODAY_ISO;
-      $("fAnchorDate").value = anchorIso;
-      render();
-    };
-
-    function toast(msg) {
-      const t = $("toast");
-      t.textContent = msg;
-      t.style.display = "block";
-      setTimeout(() => (t.style.display = "none"), 2400);
-    }
-
+    function toast(msg) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => (t.style.display = "none"), 2200); }
     window.resetFilter = () => {
       activeRitme = "ALL";
       document.querySelectorAll("#ritmePills .pill").forEach((b) => b.classList.toggle("on", b.dataset.ritme === "ALL"));
-      ["fBisnis", "fFunnel", "fChannel", "fPic", "fPosisi"].forEach((id) => ($(id).value = "ALL"));
-      $("fCari").value = "";
-      render();
+      ["fBisnis", "fFunnel", "fChannel", "fPic", "fPosisi", "fStatus"].forEach((id) => ($(id).value = "ALL"));
+      $("fCari").value = ""; render();
     };
-
     window.resetIsian = () => {
-      if (!confirm("Kosongkan semua isian angka tanggal & Status di perangkat ini?")) return;
+      if (!confirm("Kosongkan semua angka & Status di perangkat ini?")) return;
       saved = {};
       try { localStorage.removeItem(STORAGE_KEY_V2); localStorage.removeItem(STORAGE_KEY_V1); } catch {}
-      render();
-      toast("Semua isian dikosongkan.");
+      render(); toast("Isian dikosongkan.");
     };
-
     window.salinRingkasan = async () => {
-      const cols = buildDateColumns();
-      const rows = getFiltered();
+      const cols = buildDateColumns(), rows = getFiltered();
       const lines = [
-        `REKAP KARTU SKOR STAF MAZARIN (${cols[0].label} s/d ${cols[cols.length - 1].label} · ${rows.length} metrik)`,
+        `*REKAP KARTU SKOR STAF MAZARIN (${cols[0].label}–${cols[cols.length - 1].label} · ${rows.length} metrik)*`,
         ...rows.map((d) => {
           const st = getState(d.id);
-          const lat = latestInPeriod(d.id, cols);
-          const isi = lat ? `${lat.val} (${lat.label})` : "TBD";
-          return `- [${d.bisnis} | ${d.ritme} | ${d.channel}] ${d.metrik}: Aktual=${isi} (Target: ${d.target}) -> ${st.status}`;
+          let lat = "TBD";
+          for (let i = cols.length - 1; i >= 0; i--) { if (st.values[cols[i].key]) { lat = `${st.values[cols[i].key]} (${cols[i].label})`; break; } }
+          return `- [${d.bisnis.split(" ")[0]}|${d.ritme}] ${d.metrik}: ${lat} (Tgt: ${d.target}) -> ${st.status}`;
         })
       ];
-      try {
-        await navigator.clipboard.writeText(lines.join("\n"));
-        toast("Rekap periode tanggal berhasil disalin untuk WA!");
-      } catch {
-        toast("Gagal salin otomatis. Gunakan Export CSV.");
-      }
+      try { await navigator.clipboard.writeText(lines.join("\n")); toast("Rekap disalin untuk WA!"); }
+      catch { toast("Gagal salin otomatis. Gunakan Export CSV."); }
     };
-
     window.unduhCsv = () => {
-      const cols = buildDateColumns();
-      const rows = getFiltered();
-      const head = [
-        "Bisnis","Level Funnel","Channel","Fungsi","PIC","Posisi Mazarin","Ritme","Metrik","Arah","Target",
-        ...cols.map((c) => c.csvLabel),
-        "Status"
-      ];
+      const cols = buildDateColumns(), rows = getFiltered();
+      const head = ["Bisnis","Level Funnel","Channel","Fungsi","PIC","Posisi Mazarin","Ritme","Metrik","Arah","Target", ...cols.map((c) => c.csvLabel), "Status"];
       const csv = [head, ...rows.map((d) => {
         const st = getState(d.id);
-        return [
-          d.bisnis, d.funnel, d.channel, d.role, d.pic, d.posisi, d.ritme, d.metrik, d.arah, d.target,
-          ...cols.map((c) => st.values[c.key] || ""),
-          st.status
-        ];
+        return [d.bisnis, d.funnel, d.channel, d.role, d.pic, d.posisi, d.ritme, d.metrik, d.arah, d.target, ...cols.map((c) => st.values[c.key] || ""), st.status];
       })].map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
       const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Master_Kartu_Skor_Staf_${anchorIso}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      toast("CSV lengkap dengan kolom tanggal berhasil diunduh.");
+      const url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = `Master_Kartu_Skor_Spreadsheet_${anchorIso}.csv`; a.click(); URL.revokeObjectURL(url);
+      toast("CSV spreadsheet diunduh.");
     };
 
-    // Init controls
     $("fAnchorDate").value = anchorIso;
-    $("fAnchorDate").addEventListener("change", (e) => {
-      if (e.target.value) {
-        anchorIso = e.target.value;
-        render();
-      }
-    });
-
-    isiSelect("fBisnis", "Semua Bisnis / Klien", unik("bisnis").filter((x) => x !== "SEMUA"));
-    isiSelect("fFunnel", "Semua Level Funnel", unik("funnel"));
-    isiSelect("fChannel", "Semua Channel / Kategori", unik("channel"));
-    isiSelect("fPic", "Semua Pemegang (PIC)", unik("pic"));
-    isiSelect("fPosisi", "Semua Posisi Mazarin", unik("posisi"));
+    $("fAnchorDate").addEventListener("change", (e) => { if (e.target.value) { anchorIso = e.target.value; render(); } });
+    isiSelect("fBisnis", "Semua Bisnis", unik("bisnis").filter((x) => x !== "SEMUA"));
+    isiSelect("fFunnel", "Semua Funnel", unik("funnel"));
+    isiSelect("fChannel", "Semua Channel", unik("channel"));
+    isiSelect("fPic", "Semua PIC", unik("pic"));
+    isiSelect("fPosisi", "Semua Posisi", unik("posisi"));
+    $("fStatus").addEventListener("change", render);
     $("fCari").addEventListener("input", render);
 
     document.querySelectorAll("#ritmePills .pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeRitme = btn.dataset.ritme;
         document.querySelectorAll("#ritmePills .pill").forEach((b) => b.classList.toggle("on", b === btn));
-        // Auto-sesuaikan mode kolom tanggal agar langsung pas dengan ritme
         if (activeRitme === "Harian") dateMode = "D7";
         else if (activeRitme === "Mingguan") dateMode = "W8";
         else if (activeRitme === "Bulanan") dateMode = "M6";
-        syncDateModeButtons();
-        render();
+        syncDateModeButtons(); render();
       });
     });
-
     document.querySelectorAll("#dateModePills .pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        dateMode = btn.dataset.dmode;
-        syncDateModeButtons();
-        render();
-      });
+      btn.addEventListener("click", () => { dateMode = btn.dataset.dmode; syncDateModeButtons(); render(); });
     });
 
     render();

@@ -231,7 +231,7 @@ export default function FrameworkClient() {
       kode: "LAPIS 1 · WHO / WHERE / WHEN",
       judul: "AUDIENCE & MOMENTUM",
       warna: "teal",
-      isi: "WHO (pembeli utama) · WHERE (Channel & Location) · WHEN (Saklar Isi Kolam vs Panen).",
+      isi: "WHO (pembeli utama) · WHERE (tempat audiens berkumpul & berada — online/offline) · WHEN (Saklar Isi Kolam vs Panen).",
       tujuanTab: "klien" as MainTab,
       tujuanLabel: "Lihat Contoh Audience Klien",
     },
@@ -636,8 +636,8 @@ export default function FrameworkClient() {
               <h2>WHO · WHERE · WHEN</h2>
               <div className="fw-kv">
                 <div><strong>WHO:</strong> {klien.audience.who}</div>
-                <div><strong>WHERE (Channel):</strong> {klien.audience.whereChannel}</div>
-                <div><strong>WHERE (Location):</strong> {klien.audience.whereLocation}</div>
+                <div><strong>WHERE (Ruang Online — tempat audiens aktif):</strong> {klien.audience.whereChannel}</div>
+                <div><strong>WHERE (Ruang Offline — tempat audiens berkumpul):</strong> {klien.audience.whereLocation}</div>
                 <div><strong>WHEN (Momentum):</strong> {klien.audience.whenMomentum}</div>
               </div>
             </section>

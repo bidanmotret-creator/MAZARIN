@@ -269,8 +269,8 @@ export const KLIEN_NYATA: KlienFramework[] = [
     warna: "emerald",
     audience: {
       who: "Bunda sibuk (ibu bekerja / rumah tangga) dengan anak usia sekolah/balita + calon mitra (Reseller/Agen/Affiliate).",
-      whereChannel: "Instagram (@bento.forkids), Threads, WhatsApp CS, rujukan sesama orang tua.",
-      whereLocation: "Ritel: Bandar Lampung (kirim lokal); Kemitraan: Lampung & sekitarnya.",
+      whereChannel: "Online: Instagram (@bento.forkids), Threads, grup WA wali murid & komunitas parenting, rujukan sesama orang tua.",
+      whereLocation: "Offline: Lingkungan sekolah TK/PAUD/SD, komite kelas, pengajian/arisan ibu muda, & komunitas reseller/usaha rumahan di Bandar Lampung.",
       whenMomentum: "Hari sekolah aktif, awal bulan, masa masuk sekolah (Juli & Januari), dan malam hari saat Bunda bingung menu besok.",
     },
     product: {
@@ -312,8 +312,8 @@ export const KLIEN_NYATA: KlienFramework[] = [
     warna: "amber",
     audience: {
       who: "Bunda hamil, ibu menyusui, dan ibu dengan bayi baru lahir/balita yang butuh kenyamanan & keamanan.",
-      whereChannel: "Instagram, Threads, WhatsApp CS, Google Maps (outlet Rajabasa & homecare).",
-      whereLocation: "Outlet Rajabasa & jangkauan Homecare Bandar Lampung.",
+      whereChannel: "Online: Instagram, Threads, grup WA ibu hamil/newborn, pencarian Google Maps seputar perawatan ibu & bayi.",
+      whereLocation: "Offline: RSIA & klinik bersalin, praktik bidan & dokter anak, posyandu, kelas senam hamil/laktasi, & perumahan keluarga muda.",
       whenMomentum: "Masa kehamilan trimester akhir, pasca-melahirkan (newborn), saat bayi rewel/susah tidur, atau ASI seret.",
     },
     product: {
@@ -351,8 +351,8 @@ export const KLIEN_NYATA: KlienFramework[] = [
     warna: "navy",
     audience: {
       who: "Ayah/Bunda yang sedang menanti kelahiran (HPL ≤ 45 hari) atau baru memiliki bayi dan ingin aqiqah syari tanpa ribet.",
-      whereChannel: "Instagram, Threads, Website Quiz & Undangan Digital, WhatsApp CS (sapaan wajib: Ayah/Bunda).",
-      whereLocation: "Kandang & dapur sendiri di Sukarame, melayani Bandar Lampung & sekitar.",
+      whereChannel: "Online: Instagram, Threads, Website Quiz & Undangan Digital, grup WA persiapan lahiran/parenting Islami.",
+      whereLocation: "Offline: RSIA/klinik kandungan & bidan (ibu hamil trimester 3), majelis taklim keluarga muda, perumahan Muslim, & lingkungan keluarga besar.",
       whenMomentum: "Menjelang HPL (Tabungan & Tester), pasca-kelahiran (H+7 s/d H+40), dan momen aqiqah keluarga.",
     },
     product: {
@@ -394,8 +394,8 @@ export const KLIEN_NYATA: KlienFramework[] = [
     warna: "purple",
     audience: {
       who: "Keluarga, pasangan suami-istri (halal), ibu-anak, sahabat/bestie sesama jenis, ibu hamil (maternity), & grup komunitas/sekolah.",
-      whereChannel: "Instagram (@arutarastudio & @selfphotostudio.lpg), TikTok, Threads, Google Maps, WhatsApp CS.",
-      whereLocation: "Jl. Soekarno Hatta / Jl. Penghijauan, Way Dadi, Sukarame, Bandar Lampung (samping SMA 5 & SMP 29).",
+      whereChannel: "Online: Instagram (@arutarastudio & @selfphotostudio.lpg), TikTok, Threads, grup WA kelas/angkatan/komunitas, Google Maps.",
+      whereLocation: "Offline: Sekolah SMA/SMP & kampus, komunitas geng sahabat/ekskul, klinik kandungan (maternity), pengajian & perumahan keluarga muda.",
       whenMomentum: "Liburan sekolah, akhir pekan, momen keluarga/maternity, dan slot hari kerja (Senin–Kamis) yang perlu diisi.",
     },
     product: {

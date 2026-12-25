@@ -623,7 +623,7 @@ export function FrameworkOnePageDiagram({
             <strong>Audience &amp; Saklar Momentum</strong>
             <div className="fw-op-mini">
               <span><b>WHO:</b> Pembeli utama &amp; daya beli</span>
-              <span><b>WHERE:</b> Channel &amp; radius lokasi</span>
+              <span><b>WHERE:</b> Tempat audiens berkumpul (online &amp; offline)</span>
             </div>
             <div className="fw-op-pair">
               <div className="fw-op-pill kolam">

@@ -6,21 +6,33 @@ import { currentUser } from "@/lib/auth";
 const DOKUMEN_INTERNAL = [
   {
     judul: "Flowchart 1 Lembar (PDF Siap Cetak A4 Landscape) — Master Framework Mazarin",
-    desk: "Berkas PDF 1 halaman penuh A4 Landscape siap langsung cetak atau kirim ke WhatsApp.",
+    desk: "Berkas PDF 1 halaman penuh A4 Landscape siap langsung cetak atau kirim ke WhatsApp (sudah diperbarui definisi WHERE = tempat audiens berkumpul).",
     href: "/api/dokumen-internal/flowchart-framework-1lembar.pdf",
     tag: "PDF Siap Cetak",
+  },
+  {
+    judul: "Workbook Framework Isi Bersama (PDF 8 Hal. A4 Portrait) — Bahasa Bisnis Baku + Indonesia",
+    desk: "Buku kerja siap cetak per bagian (1 bagian = 1 halaman) untuk diisi bersama pemilik bisnis saat onboarding/rapat strategi.",
+    href: "/api/dokumen-internal/workbook-framework-isi-bersama.pdf",
+    tag: "PDF Siap Cetak Baru",
+  },
+  {
+    judul: "Pitch Deck Aljannah Tour (@aljannahtour) — PDF 11 Slide Siap Cetak A4 Landscape",
+    desk: "Audit mendalam IG + Threads (@aljannahtour) lengkap ilustrasi SVG, strategi Master Framework 5W+1H, 6 utas Threads, & roadmap 90 hari.",
+    href: "/api/dokumen-internal/pitch-deck-aljannah-tour.pdf",
+    tag: "PDF Pitch Deck Baru",
+  },
+  {
+    judul: "Master Kartu Skor Staf — Spreadsheet Evaluatif Padat (Kolom Tanggal + Sparkline + Hit Rate)",
+    desk: "43 metrik TOFU → FONDASI dalam format tabel spreadsheet padat, pewarnaan sel otomatis, mini grafik tren, hit rate, & filter status merah/kuning/hijau.",
+    href: "/api/dokumen-internal/master-scorecard-staf.html",
+    tag: "Spreadsheet Evaluatif",
   },
   {
     judul: "Flowchart 1 Lembar (Versi HTML Web) — Master Framework Winning Marketing Mazarin",
     desk: "Diagram alur visual utuh dalam 1 lembar (siap cetak PDF A4 Landscape): 5W+1H, Gerbang Margin, Matriks 2×2, Customer Journey, 3 Posisi Mazarin, Kartu Skor, & Loop Jika → Maka.",
     href: "/api/dokumen-internal/flowchart-framework-1lembar.html",
     tag: "Diagram 1 Lembar",
-  },
-  {
-    judul: "Master Kartu Skor Staf — Kolom Tanggal di Tiap Baris Metrik (Harian · Mingguan · Bulanan)",
-    desk: "43 metrik dari TOFU sampai Fondasi dengan deretan kolom tanggal (7/14 Tanggal, 8 Minggu, 6 Bulan): filter per Bisnis, Channel, PIC, & Ritme. Bisa isi angka per tanggal langsung dari HP.",
-    href: "/api/dokumen-internal/master-scorecard-staf.html",
-    tag: "HTML Interaktif Diperbarui",
   },
   {
     judul: "People, Data & Kartu Skor Mazarin (22 Des)",
