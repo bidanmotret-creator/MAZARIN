@@ -94,16 +94,25 @@
     .th-d { display: block; font-size: 9px; opacity: .82; text-transform: uppercase; font-weight: 600; }
     .th-n { display: block; font-size: 10.8px; font-weight: 800; }
 
-    /* Group Divider Row */
+    /* Group Divider Row (Kategori Besar + Sub-Kategori Aktivitas) */
     tr.grp-row td {
-      background: #EBF1F6 !important; color: var(--navy); font-weight: 800; font-size: 10.8px;
-      padding: 4px 8px; border: 1px solid #B8C7D6; letter-spacing: .02em;
+      background: #EBF1F6 !important; color: var(--navy); font-weight: 800; font-size: 11px;
+      padding: 5px 8px; border: 1px solid #B8C7D6; letter-spacing: .02em;
     }
     tr.grp-row.f1 td { background: #E0F2FE !important; color: #075985; }
     tr.grp-row.f2 td { background: #DBEAFE !important; color: #1E40AF; }
     tr.grp-row.f3 td { background: #F3E8FF !important; color: #5B21B6; }
     tr.grp-row.f4 td { background: #DCFCE7 !important; color: #065F46; }
     tr.grp-row.f5 td { background: #E2E8F0 !important; color: #1E293B; }
+    tr.sub-row td {
+      background: #F8FAFC !important; color: #334155; font-weight: 700; font-size: 10px;
+      padding: 3px 8px 3px 18px; border: 1px solid #CBD5E1; border-left: 4px solid #64748B;
+    }
+    tr.sub-row.f1 td { border-left-color: #0284C7; }
+    tr.sub-row.f2 td { border-left-color: #2563EB; }
+    tr.sub-row.f3 td { border-left-color: #7C3AED; }
+    tr.sub-row.f4 td { border-left-color: #059669; }
+    tr.sub-row.f5 td { border-left-color: #475569; }
     .grp-stat { float: right; font-weight: 700; font-size: 10px; opacity: .9; }
 
     table.sheet tbody td {
@@ -124,19 +133,24 @@
     .b-mg { background: #E0F2FE; color: #075985; }
     .b-bl { background: #EDE9FE; color: #5B21B6; }
 
-    /* Spreadsheet Cell Input */
-    td.dcell { padding: 0 !important; text-align: center; width: 62px; }
+    /* Spreadsheet Cell Input + Per-Cell Delta */
+    td.dcell { padding: 2px 2px !important; text-align: center; min-width: 66px; }
     td.dcell.today { background: #F0FDF7 !important; }
     td.dcell.eval-ok { background: #E3F9EC !important; }
     td.dcell.eval-warn { background: #FEF7DC !important; }
     td.dcell.eval-bad { background: #FDE8E8 !important; }
     .cell-inp {
-      width: 100%; height: 28px; border: 0; background: transparent;
+      width: 100%; height: 22px; border: 0; background: transparent;
       font: inherit; font-size: 11.2px; font-weight: 600; color: var(--ink);
-      text-align: center; padding: 2px 3px; outline: none;
+      text-align: center; padding: 1px 3px; outline: none;
     }
     .cell-inp:focus { background: #fff; box-shadow: inset 0 0 0 2px var(--emerald); }
     .cell-inp::placeholder { color: #CBD5E1; font-weight: 400; }
+    .cdlt { display: block; font-size: 8.8px; font-weight: 800; line-height: 1.15; margin-top: 1px; white-space: nowrap; }
+    .cdlt.up { color: var(--ok); }
+    .cdlt.dn { color: var(--bad); }
+    .cdlt.fl { color: var(--muted); font-weight: 600; }
+    .cdlt.em { color: transparent; }
 
     /* Evaluative Columns */
     .ev-cell { text-align: center; white-space: nowrap; font-size: 10.6px; }
@@ -274,58 +288,58 @@
     const BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
     const DATA = [
-      // 1. TOFU
-      { id: "r01", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Cek stok konten terjadwal H+1 s/d H+3 (anti kosong)", arah: "Naik", target: "100% siap", numTarget: 100 },
-      { id: "r02", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah konten tayang (IG/FB/TikTok) berbasis bahan mentah", arah: "Naik", target: "15–20 konten", numTarget: 15 },
-      { id: "r03", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Pertumbuhan jangkauan non-followers & profil visit 30 hari", arah: "Naik", target: "Naik >= 20%", numTarget: 20 },
-      { id: "r04", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Threads", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Jumlah utas Threads tayang (post utama value, link balasan 2/2)", arah: "Naik", target: "3–5 utas/hr", numTarget: 3 },
-      { id: "r05", bisnis: "SEMUA", funnel: "1. TOFU (Kenalkan)", channel: "Threads", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah balasan radar kata kunci & interaksi diskusi", arah: "Naik", target: ">= 15 interaksi", numTarget: 15 },
-      { id: "r06", bisnis: "ELF (Elfatih Farm)", funnel: "1. TOFU (Kenalkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Klaim Lead Magnet Undangan Aqiqah Digital (kode UNDANGAN)", arah: "Naik", target: "TBD" },
-      { id: "r07", bisnis: "NAAMA (naama.id)", funnel: "1. TOFU (Kenalkan)", channel: "Shopee Ads", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Harian", metrik: "Impresi & Klik iklan Shopee (cek produk utama & saldo iklan)", arah: "Naik", target: "Stabil / Naik" },
-      { id: "r08", bisnis: "NAAMA (naama.id)", funnel: "1. TOFU (Kenalkan)", channel: "Meta Ads (CPAS)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Jangkauan katalog & biaya per kunjungan produk (CPV)", arah: "Turun", target: "TBD" },
+      // 1. TOFU — TAU (Kenalkan)
+      { id: "r01", bisnis: "SEMUA", funnel: "1. TOFU — TAU (Kenalkan)", channel: "Konten Organik (IG/FB/TikTok)", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Cek stok konten terjadwal H+1 s/d H+3 (anti kosong)", arah: "Naik", target: "100% siap", numTarget: 100 },
+      { id: "r02", bisnis: "SEMUA", funnel: "1. TOFU — TAU (Kenalkan)", channel: "Konten Organik (IG/FB/TikTok)", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah konten tayang (IG/FB/TikTok) berbasis bahan mentah", arah: "Naik", target: "15–20 konten", numTarget: 15 },
+      { id: "r03", bisnis: "SEMUA", funnel: "1. TOFU — TAU (Kenalkan)", channel: "Konten Organik (IG/FB/TikTok)", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Pertumbuhan jangkauan non-followers & profil visit 30 hari", arah: "Naik", target: "Naik >= 20%", numTarget: 20 },
+      { id: "r06", bisnis: "ELF (Elfatih Farm)", funnel: "1. TOFU — TAU (Kenalkan)", channel: "Konten Organik (IG/FB/TikTok)", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Klaim Lead Magnet Undangan Aqiqah Digital (kode UNDANGAN)", arah: "Naik", target: "TBD" },
+      { id: "r04", bisnis: "SEMUA", funnel: "1. TOFU — TAU (Kenalkan)", channel: "Threads (Utas & Radar)", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Jumlah utas Threads tayang (post utama value, link balasan 2/2)", arah: "Naik", target: "3–5 utas/hr", numTarget: 3 },
+      { id: "r05", bisnis: "SEMUA", funnel: "1. TOFU — TAU (Kenalkan)", channel: "Threads (Utas & Radar)", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah balasan radar kata kunci & interaksi diskusi", arah: "Naik", target: ">= 15 interaksi", numTarget: 15 },
+      { id: "r07", bisnis: "NAAMA (naama.id)", funnel: "1. TOFU — TAU (Kenalkan)", channel: "Shopee Ads", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Harian", metrik: "Impresi & Klik iklan Shopee (cek produk utama & saldo iklan)", arah: "Naik", target: "Stabil / Naik" },
+      { id: "r08", bisnis: "NAAMA (naama.id)", funnel: "1. TOFU — TAU (Kenalkan)", channel: "Meta Ads (CPAS)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Jangkauan katalog & biaya per kunjungan produk (CPV)", arah: "Turun", target: "TBD" },
 
-      // 2. MOFU
-      { id: "r09", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Chat masuk dari Comment-to-DM kata pemicu (berkode sumber)", arah: "Naik", target: "Bertumbuh" },
-      { id: "r10", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Harian", metrik: "Monitor spend harian & biaya per chat (cut-loss 24–72 jam)", arah: "Turun", target: "Sesuai batas" },
-      { id: "r11", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Total chat masuk dari iklan per minggu (Titik Aman akun stabil)", arah: "Naik", target: ">= 100 chat", numTarget: 100 },
-      { id: "r12", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Biaya per chat berkualitas (CPQL) lintas eksperimen sudut pesan", arah: "Turun", target: "Sesuai target" },
-      { id: "r13", bisnis: "SEMUA", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Bulanan", metrik: "Jumlah materi iklan pemenang baru hasil uji 1 variabel", arah: "Naik", target: ">= 2 pemenang", numTarget: 2 },
-      { id: "r14", bisnis: "NAAMA (naama.id)", funnel: "2. MOFU (Yakinkan)", channel: "Shopee Ads", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "CTR & biaya per klik (CPC) + Add to Cart per SKU unggulan", arah: "Turun", target: "TBD" },
-      { id: "r15", bisnis: "NAAMA (naama.id)", funnel: "2. MOFU (Yakinkan)", channel: "Meta Ads (CPAS)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Rasio klik ke tambah keranjang (ATC) katalog CPAS", arah: "Naik", target: "TBD" },
-      { id: "r16", bisnis: "ELF (Elfatih Farm)", funnel: "2. MOFU (Yakinkan)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien (Mimin)", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Pendaftar Free Test Food (maks 5/mgg) & simulasi Tabungan Aqiqah", arah: "Naik", target: "5 slot terisi", numTarget: 5 },
-      { id: "r17", bisnis: "ARU (Arutara Studio)", funnel: "2. MOFU (Yakinkan)", channel: "Organik IG/FB/TikTok", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Chat masuk & simpan konten per segmen Syariah (Self Photo/Family)", arah: "Naik", target: "TBD" },
+      // 2. MOFU — MAU (Yakinkan)
+      { id: "r09", bisnis: "SEMUA", funnel: "2. MOFU — MAU (Yakinkan)", channel: "Konten Organik (IG/FB/TikTok)", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Chat masuk dari Comment-to-DM kata pemicu (berkode sumber)", arah: "Naik", target: "Bertumbuh" },
+      { id: "r17", bisnis: "ARU (Arutara Studio)", funnel: "2. MOFU — MAU (Yakinkan)", channel: "Konten Organik (IG/FB/TikTok)", role: "Marketing - Content", pic: "Tim Konten / Seat 3", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Chat masuk & simpan konten per segmen Syariah (Self Photo/Family)", arah: "Naik", target: "TBD" },
+      { id: "r10", bisnis: "SEMUA", funnel: "2. MOFU — MAU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Harian", metrik: "Monitor spend harian & biaya per chat (cut-loss 24–72 jam)", arah: "Turun", target: "Sesuai batas" },
+      { id: "r11", bisnis: "SEMUA", funnel: "2. MOFU — MAU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Total chat masuk dari iklan per minggu (Titik Aman akun stabil)", arah: "Naik", target: ">= 100 chat", numTarget: 100 },
+      { id: "r12", bisnis: "SEMUA", funnel: "2. MOFU — MAU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Biaya per chat berkualitas (CPQL) lintas eksperimen sudut pesan", arah: "Turun", target: "Sesuai target" },
+      { id: "r13", bisnis: "SEMUA", funnel: "2. MOFU — MAU (Yakinkan)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Bulanan", metrik: "Jumlah materi iklan pemenang baru hasil uji 1 variabel", arah: "Naik", target: ">= 2 pemenang", numTarget: 2 },
+      { id: "r14", bisnis: "NAAMA (naama.id)", funnel: "2. MOFU — MAU (Yakinkan)", channel: "Shopee Ads", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "CTR & biaya per klik (CPC) + Add to Cart per SKU unggulan", arah: "Turun", target: "TBD" },
+      { id: "r15", bisnis: "NAAMA (naama.id)", funnel: "2. MOFU — MAU (Yakinkan)", channel: "Meta Ads (CPAS)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Rasio klik ke tambah keranjang (ATC) katalog CPAS", arah: "Naik", target: "TBD" },
+      { id: "r16", bisnis: "ELF (Elfatih Farm)", funnel: "2. MOFU — MAU (Yakinkan)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien (Mimin)", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Pendaftar Free Test Food (maks 5/mgg) & simulasi Tabungan Aqiqah", arah: "Naik", target: "5 slot terisi", numTarget: 5 },
 
-      // 3. BOFU
-      { id: "r18", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Median kecepatan balas chat pertama (SLA jam kerja, menit)", arah: "Turun", target: "<= 10 mnt", numTarget: 10 },
-      { id: "r19", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Jumlah chat belum dibalas & follow-up terlambat (unreplied)", arah: "Turun", target: "0 chat", numTarget: 0 },
-      { id: "r20", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Rasio chat berkualitas (HQL / lolos pertanyaan kualifikasi)", arah: "Naik", target: ">= 40%", numTarget: 40 },
-      { id: "r21", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Eksekusi follow-up lead menggantung (H+1 & H+4 sesuai skrip)", arah: "Naik", target: "100% jadwal", numTarget: 100 },
-      { id: "r22", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Kasir Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah transaksi closing (order lunas) & tingkat closing (%)", arah: "Naik", target: "Sesuai target" },
-      { id: "r23", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Kasir Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Total omzet lunas terlacak & nilai rata-rata pesanan (AOV)", arah: "Naik", target: "Sesuai target" },
-      { id: "r24", bisnis: "SEMUA", funnel: "3. BOFU (Tuai / Closing)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Bulanan", metrik: "ROAS aktual berdasarkan rekonsiliasi kasir (bukan hanya dashboard)", arah: "Naik", target: "Margin positif" },
-      { id: "r25", bisnis: "NAAMA (naama.id)", funnel: "3. BOFU (Tuai / Closing)", channel: "Shopee Ads", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "GMV, ROAS Shopee Ads, & % biaya iklan terhadap omzet (ACOS)", arah: "Naik", target: "Sesuai margin" },
-      { id: "r26", bisnis: "NAAMA (naama.id)", funnel: "3. BOFU (Tuai / Closing)", channel: "Meta Ads (CPAS)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Bulanan", metrik: "ROAS bersih CPAS setelah potong HPP 5 SKU & biaya platform", arah: "Naik", target: "Profit positif" },
-      { id: "r27", bisnis: "ASY (Asiyah)", funnel: "3. BOFU (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "Admin Outlet / WA", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Keterisian slot hari kerja (Senin–Kamis) & Paket Newborn 3 Hari", arah: "Naik", target: ">= 70% slot", numTarget: 70 },
-      { id: "r28", bisnis: "ARU (Arutara Studio)", funnel: "3. BOFU (Tuai / Closing)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Studio", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Omzet BARU di luar wisuda (Self Photo, Family, Grup, Maternity)", arah: "Naik", target: "Rp 20.000.000", numTarget: 20000000 },
+      // 3. BOFU — BELI (Tuai / Closing)
+      { id: "r18", bisnis: "SEMUA", funnel: "3. BOFU — BELI (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Median kecepatan balas chat pertama (SLA jam kerja, menit)", arah: "Turun", target: "<= 10 mnt", numTarget: 10 },
+      { id: "r19", bisnis: "SEMUA", funnel: "3. BOFU — BELI (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Jumlah chat belum dibalas & follow-up terlambat (unreplied)", arah: "Turun", target: "0 chat", numTarget: 0 },
+      { id: "r20", bisnis: "SEMUA", funnel: "3. BOFU — BELI (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "CS Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Rasio chat berkualitas (HQL / lolos pertanyaan kualifikasi)", arah: "Naik", target: ">= 40%", numTarget: 40 },
+      { id: "r21", bisnis: "SEMUA", funnel: "3. BOFU — BELI (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Harian", metrik: "Eksekusi follow-up lead menggantung (H+1 & H+4 sesuai skrip)", arah: "Naik", target: "100% jadwal", numTarget: 100 },
+      { id: "r27", bisnis: "ASY (Asiyah)", funnel: "3. BOFU — BELI (Tuai / Closing)", channel: "WhatsApp CS & CRM", role: "Sales - CS", pic: "Admin Outlet / WA", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Keterisian slot hari kerja (Senin–Kamis) & Paket Newborn 3 Hari", arah: "Naik", target: ">= 70% slot", numTarget: 70 },
+      { id: "r22", bisnis: "SEMUA", funnel: "3. BOFU — BELI (Tuai / Closing)", channel: "Kasir / POS & Keuangan", role: "Sales - Data/Kasir", pic: "Admin Kasir Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah transaksi closing (order lunas) & tingkat closing (%)", arah: "Naik", target: "Sesuai target" },
+      { id: "r23", bisnis: "SEMUA", funnel: "3. BOFU — BELI (Tuai / Closing)", channel: "Kasir / POS & Keuangan", role: "Sales - Data/Kasir", pic: "Admin Kasir Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Total omzet lunas terlacak & nilai rata-rata pesanan (AOV)", arah: "Naik", target: "Sesuai target" },
+      { id: "r28", bisnis: "ARU (Arutara Studio)", funnel: "3. BOFU — BELI (Tuai / Closing)", channel: "Kasir / POS & Keuangan", role: "Sales - Data/Kasir", pic: "Admin Studio", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Omzet BARU di luar wisuda (Self Photo, Family, Grup, Maternity)", arah: "Naik", target: "Rp 20.000.000", numTarget: 20000000 },
+      { id: "r24", bisnis: "SEMUA", funnel: "3. BOFU — BELI (Tuai / Closing)", channel: "Meta Ads (CTWA)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Bulanan", metrik: "ROAS aktual berdasarkan rekonsiliasi kasir (bukan hanya dashboard)", arah: "Naik", target: "Margin positif" },
+      { id: "r25", bisnis: "NAAMA (naama.id)", funnel: "3. BOFU — BELI (Tuai / Closing)", channel: "Shopee Ads", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "GMV, ROAS Shopee Ads, & % biaya iklan terhadap omzet (ACOS)", arah: "Naik", target: "Sesuai margin" },
+      { id: "r26", bisnis: "NAAMA (naama.id)", funnel: "3. BOFU — BELI (Tuai / Closing)", channel: "Meta Ads (CPAS)", role: "Marketing - Ads", pic: "Ads Specialist / Seat 2", posisi: "Eksekutor Spesialis", ritme: "Bulanan", metrik: "ROAS bersih CPAS setelah potong HPP 5 SKU & biaya platform", arah: "Naik", target: "Profit positif" },
 
-      // 4. REPEAT
-      { id: "r29", bisnis: "SEMUA", funnel: "4. REPEAT (Beli Ulang)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Kontak database pelanggan lama (H+20 / H+30) untuk repeat order", arah: "Naik", target: "100% jadwal", numTarget: 100 },
-      { id: "r30", bisnis: "SEMUA", funnel: "4. REPEAT (Beli Ulang)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah ulasan asli pelanggan baru terkumpul (dengan izin)", arah: "Naik", target: ">= 3 ulasan", numTarget: 3 },
-      { id: "r31", bisnis: "SEMUA", funnel: "4. REPEAT (Beli Ulang)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Kasir / CRM", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Jumlah & persentase Repeat Order (biaya iklan Rp 0)", arah: "Naik", target: "Naik tiap bln" },
-      { id: "r32", bisnis: "BFK (Bento for Kids)", funnel: "4. REPEAT (Beli Ulang)", channel: "Kemitraan & Affiliate", role: "Sales - Kemitraan", pic: "Admin Mitra / Owner", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Lead calon mitra masuk (kode AGEN: Reseller/Agen/Maklon/Affiliate)", arah: "Naik", target: "TBD" },
-      { id: "r33", bisnis: "BFK (Bento for Kids)", funnel: "4. REPEAT (Beli Ulang)", channel: "Kemitraan & Affiliate", role: "Sales - Kemitraan", pic: "Admin Mitra / Owner", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Jumlah mitra aktif bertransaksi ulang & omzet jalur kemitraan", arah: "Naik", target: "TBD" },
-      { id: "r34", bisnis: "SEMUA", funnel: "4. REPEAT (Beli Ulang)", channel: "Kemitraan & Affiliate", role: "Marketing - Collab", pic: "Koordinator / Seat 2", posisi: "Arsitek & Manager", ritme: "Bulanan", metrik: "Order lunas dari Kolaborasi Voucher (?src=collab_*) & Rujukan", arah: "Naik", target: "Bertumbuh" },
+      // 4. REPEAT — BELI ULANG
+      { id: "r29", bisnis: "SEMUA", funnel: "4. REPEAT — BELI ULANG", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Kontak database pelanggan lama (H+20 / H+30) untuk repeat order", arah: "Naik", target: "100% jadwal", numTarget: 100 },
+      { id: "r30", bisnis: "SEMUA", funnel: "4. REPEAT — BELI ULANG", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Jumlah ulasan asli pelanggan baru terkumpul (dengan izin)", arah: "Naik", target: ">= 3 ulasan", numTarget: 3 },
+      { id: "r31", bisnis: "SEMUA", funnel: "4. REPEAT — BELI ULANG", channel: "Kasir / POS & Keuangan", role: "Sales - Data/Kasir", pic: "Admin Kasir / CRM", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Jumlah & persentase Repeat Order (biaya iklan Rp 0)", arah: "Naik", target: "Naik tiap bln" },
+      { id: "r32", bisnis: "BFK (Bento for Kids)", funnel: "4. REPEAT — BELI ULANG", channel: "Kemitraan & Affiliate", role: "Sales - Kemitraan", pic: "Admin Mitra / Owner", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Lead calon mitra masuk (kode AGEN: Reseller/Agen/Maklon/Affiliate)", arah: "Naik", target: "TBD" },
+      { id: "r33", bisnis: "BFK (Bento for Kids)", funnel: "4. REPEAT — BELI ULANG", channel: "Kemitraan & Affiliate", role: "Sales - Kemitraan", pic: "Admin Mitra / Owner", posisi: "Supervisor & Mentor", ritme: "Bulanan", metrik: "Jumlah mitra aktif bertransaksi ulang & omzet jalur kemitraan", arah: "Naik", target: "TBD" },
+      { id: "r34", bisnis: "SEMUA", funnel: "4. REPEAT — BELI ULANG", channel: "Kemitraan & Affiliate", role: "Marketing - Collab", pic: "Koordinator / Seat 2", posisi: "Arsitek & Manager", ritme: "Bulanan", metrik: "Order lunas dari Kolaborasi Voucher (?src=collab_*) & Rujukan", arah: "Naik", target: "Bertumbuh" },
 
-      // 5. FONDASI
-      { id: "r35", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "AI, Tracking & Sistem", role: "AI & IT", pic: "System Builder / Owner", posisi: "Eksekutor Spesialis", ritme: "Harian", metrik: "Cek status webhook Kirimdev/Repliz & log otomasi (0 error)", arah: "Turun", target: "0 error", numTarget: 0 },
-      { id: "r36", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "AI, Tracking & Sistem", role: "AI & IT", pic: "System Builder / Owner", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Persentase chat & order yang punya Kode Sumber valid sampai kasir", arah: "Naik", target: ">= 85%", numTarget: 85 },
-      { id: "r37", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "Kasir / POS & Finance", role: "Sales - Data/Kasir", pic: "Admin Kasir Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Ketepatan waktu unggah ekspor kasir / Lag POS (hari)", arah: "Turun", target: "0 hari lag", numTarget: 0 },
-      { id: "r38", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Kelengkapan data profil CRM (kecamatan, kebutuhan, tanggal acara)", arah: "Naik", target: ">= 85%", numTarget: 85 },
-      { id: "r39", bisnis: "SEMUA", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Product Dev", pic: "Pemilik Bisnis + Mazarin", posisi: "Arsitek & Manager", ritme: "Bulanan", metrik: "Audit HPP, margin kotor aktual/pesanan, & pembaruan paket penawaran", arah: "Naik", target: "Margin sehat" },
-      { id: "r40", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Performance Owner / Seat 2", posisi: "Arsitek & Manager", ritme: "Harian", metrik: "Laporan Harian 1 Layar terkirim ke pemilik klien sebelum 09.00 WIB", arah: "Naik", target: "100% tepat", numTarget: 100 },
-      { id: "r41", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Performance Owner / Seat 2", posisi: "Arsitek & Manager", ritme: "Mingguan", metrik: "Rapat Mingguan terlaksana & Tugas 7 Hari selesai tepat waktu (%)", arah: "Naik", target: ">= 80%", numTarget: 80 },
-      { id: "r42", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Owner / Seat 1", posisi: "Arsitek & Manager", ritme: "Mingguan", metrik: "Jam kerja operasi harian Owner (untuk kesiapan delegasi tim)", arah: "Turun", target: "Tercatat nyata" },
-      { id: "r43", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI (Sistem & Data)", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Owner / Seat 1", posisi: "Arsitek & Manager", ritme: "Bulanan", metrik: "Persentase klien aktif berstatus Hijau & 0 insiden pagar aturan", arah: "Naik", target: "Naik / 0 insiden" }
+      // 5. FONDASI — SISTEM & DATA
+      { id: "r35", bisnis: "SEMUA", funnel: "5. FONDASI — SISTEM & DATA", channel: "AI, Tracking & Sistem", role: "AI & IT", pic: "System Builder / Owner", posisi: "Eksekutor Spesialis", ritme: "Harian", metrik: "Cek status webhook Kirimdev/Repliz & log otomasi (0 error)", arah: "Turun", target: "0 error", numTarget: 0 },
+      { id: "r36", bisnis: "SEMUA", funnel: "5. FONDASI — SISTEM & DATA", channel: "AI, Tracking & Sistem", role: "AI & IT", pic: "System Builder / Owner", posisi: "Eksekutor Spesialis", ritme: "Mingguan", metrik: "Persentase chat & order yang punya Kode Sumber valid sampai kasir", arah: "Naik", target: ">= 85%", numTarget: 85 },
+      { id: "r37", bisnis: "SEMUA", funnel: "5. FONDASI — SISTEM & DATA", channel: "Kasir / POS & Keuangan", role: "Sales - Data/Kasir", pic: "Admin Kasir Klien", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Ketepatan waktu unggah ekspor kasir / Lag POS (hari)", arah: "Turun", target: "0 hari lag", numTarget: 0 },
+      { id: "r38", bisnis: "SEMUA", funnel: "5. FONDASI — SISTEM & DATA", channel: "WhatsApp CS & CRM", role: "Sales - CRM", pic: "CS / Admin CRM", posisi: "Supervisor & Mentor", ritme: "Mingguan", metrik: "Kelengkapan data profil CRM (kecamatan, kebutuhan, tanggal acara)", arah: "Naik", target: ">= 85%", numTarget: 85 },
+      { id: "r39", bisnis: "SEMUA", funnel: "5. FONDASI — SISTEM & DATA", channel: "Produk & Manajemen", role: "Product Dev", pic: "Pemilik Bisnis + Mazarin", posisi: "Arsitek & Manager", ritme: "Bulanan", metrik: "Audit HPP, margin kotor aktual/pesanan, & pembaruan paket penawaran", arah: "Naik", target: "Margin sehat" },
+      { id: "r40", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI — SISTEM & DATA", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Performance Owner / Seat 2", posisi: "Arsitek & Manager", ritme: "Harian", metrik: "Laporan Harian 1 Layar terkirim ke pemilik klien sebelum 09.00 WIB", arah: "Naik", target: "100% tepat", numTarget: 100 },
+      { id: "r41", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI — SISTEM & DATA", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Performance Owner / Seat 2", posisi: "Arsitek & Manager", ritme: "Mingguan", metrik: "Rapat Mingguan terlaksana & Tugas 7 Hari selesai tepat waktu (%)", arah: "Naik", target: ">= 80%", numTarget: 80 },
+      { id: "r42", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI — SISTEM & DATA", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Owner / Seat 1", posisi: "Arsitek & Manager", ritme: "Mingguan", metrik: "Jam kerja operasi harian Owner (untuk kesiapan delegasi tim)", arah: "Turun", target: "Tercatat nyata" },
+      { id: "r43", bisnis: "INTERNAL (Mazarin)", funnel: "5. FONDASI — SISTEM & DATA", channel: "Produk & Manajemen", role: "Koordinator / Owner", pic: "Owner / Seat 1", posisi: "Arsitek & Manager", ritme: "Bulanan", metrik: "Persentase klien aktif berstatus Hijau & 0 insiden pagar aturan", arah: "Naik", target: "Naik / 0 insiden" }
     ];
 
     function pad(n) { return String(n).padStart(2, "0"); }
@@ -552,16 +566,40 @@
       $("filterInfo").textContent = `Menampilkan ${tot}/${DATA.length} metrik · Rentang ${cols[0].label} s/d ${cols[cols.length - 1].label} (${cols.length} kolom tanggal).`;
     }
 
+    function aktIcon(ch) {
+      const s = String(ch || "").toLowerCase();
+      if (s.includes("meta ads")) return "📣 ";
+      if (s.includes("shopee")) return "🛒 ";
+      if (s.includes("threads")) return "🧵 ";
+      if (s.includes("konten") || s.includes("organik")) return "📱 ";
+      if (s.includes("whatsapp") || s.includes("crm")) return "💬 ";
+      if (s.includes("kasir") || s.includes("pos")) return "🧾 ";
+      if (s.includes("kemitraan") || s.includes("affiliate")) return "🤝 ";
+      if (s.includes("ai") || s.includes("sistem")) return "⚙️ ";
+      if (s.includes("produk") || s.includes("manajemen")) return "🧭 ";
+      return "📌 ";
+    }
+    function cellDeltaHtml(curRaw, prevRaw, goodUp, spanId) {
+      const idAttr = spanId ? ` id="${spanId}"` : "";
+      const c = parseNum(curRaw), p = parseNum(prevRaw);
+      if (c === null || p === null) return `<span class="cdlt em"${idAttr}>·</span>`;
+      if (p === 0 && c === 0) return `<span class="cdlt fl"${idAttr}>→0%</span>`;
+      if (p === 0) return `<span class="cdlt ${goodUp ? "up" : "dn"}"${idAttr}>▲baru</span>`;
+      const pct = Math.round(((c - p) / Math.abs(p)) * 100);
+      if (pct === 0) return `<span class="cdlt fl"${idAttr}>→0%</span>`;
+      const up = pct > 0, cls = (up === goodUp) ? "up" : "dn";
+      return `<span class="cdlt ${cls}"${idAttr}>${up ? "▲+" : "▼"}${pct}%</span>`;
+    }
+
     function render() {
       const cols = buildDateColumns();
       const rows = getFiltered();
       renderSummary(rows, cols);
 
-      const totalColSpan = 7 + cols.length;
+      const totalColSpan = 5 + cols.length;
       $("tableHead").innerHTML = `
         <tr>
-          <th class="st-l">Metrik Kartu Skor (Bisnis · Ritme · PIC)</th>
-          <th style="min-width:118px">Channel</th>
+          <th class="st-l">Metrik (Bisnis · Ritme · PIC)</th>
           <th class="c-tgt">Target</th>
           ${cols.map((c) => `
             <th class="c-dt ${c.isToday ? "today" : ""}">
@@ -583,54 +621,61 @@
       const funnels = [...new Set(rows.map((r) => r.funnel))];
       let html = "";
       funnels.forEach((fn) => {
-        const sub = rows.filter((r) => r.funnel === fn);
-        const okC = sub.filter((r) => getState(r.id).status === "On Track").length;
-        const offC = sub.filter((r) => getState(r.id).status === "Off Track").length;
-        html += `<tr class="grp-row ${funnelKeyCls(fn)}"><td colspan="${totalColSpan}">${esc(fn)} (${sub.length} metrik) <span class="grp-stat">✓ ${okC} Hijau${offC ? ` · ✕ ${offC} Merah` : ""}</span></td></tr>`;
+        const subF = rows.filter((r) => r.funnel === fn);
+        const fCls = funnelKeyCls(fn);
+        const okC = subF.filter((r) => getState(r.id).status === "On Track").length;
+        const offC = subF.filter((r) => getState(r.id).status === "Off Track").length;
+        html += `<tr class="grp-row ${fCls}"><td colspan="${totalColSpan}">${esc(fn)} (${subF.length} metrik) <span class="grp-stat">✓ ${okC} Hijau${offC ? ` · ✕ ${offC} Merah` : ""}</span></td></tr>`;
 
-        sub.forEach((d) => {
-          const st = getState(d.id);
-          const ev = computeEval(d, cols);
-          html += `
-            <tr class="data-row" id="row_${d.id}">
-              <td class="st-l">
-                <div class="m-title">${esc(d.metrik)}</div>
-                <div class="m-sub">
-                  <span class="b-tag b-bis">${esc(d.bisnis.split(" ")[0])}</span>
-                  <span class="b-tag ${ritmeBadge(d.ritme)}">${esc(d.ritme)}</span>
-                  ${esc(d.pic)} · ${esc(d.posisi)}
-                </div>
-              </td>
-              <td style="font-size:10.6px;color:var(--muted)"><strong>${esc(d.channel)}</strong></td>
-              <td style="text-align:center;font-weight:700;font-size:10.8px">${esc(d.target)}<div style="font-size:9px;font-weight:500;color:var(--muted)">${d.arah === "Naik" ? "▲ Naik" : "▼ Turun"}</div></td>
-              ${cols.map((c) => {
-                const v = st.values[c.key] || "";
-                const ec = evalCell(d, v);
-                return `<td class="dcell ${c.isToday ? "today" : ""} ${ec}"><input class="cell-inp" type="text" placeholder="·" value="${esc(v)}" oninput="onCellInput('${d.id}','${c.key}',this)" /></td>`;
-              }).join("")}
-              <td class="ev-cell" id="ev_tr_${d.id}">${ev.spark}${ev.deltaHtml}</td>
-              <td class="ev-cell" id="ev_hr_${d.id}">${ev.capHtml}</td>
-              <td style="text-align:center">
-                <select class="sel-st ${statusClass(st.status)}" id="st_${d.id}" onchange="onStatus('${d.id}',this)">
-                  ${["TBD","On Track","At Risk","Off Track"].map((o) => `<option value="${o}" ${st.status === o ? "selected" : ""}>${o}</option>`).join("")}
-                </select>
-              </td>
-            </tr>
-          `;
+        const subAktList = [...new Set(subF.map((r) => r.channel))];
+        subAktList.forEach((akt) => {
+          const sub = subF.filter((r) => r.channel === akt);
+          html += `<tr class="sub-row ${fCls}"><td colspan="${totalColSpan}">↳ ${aktIcon(akt)}${esc(akt)} <span style="font-weight:500;color:var(--muted)">(${sub.length})</span></td></tr>`;
+
+          sub.forEach((d) => {
+            const st = getState(d.id);
+            const ev = computeEval(d, cols);
+            const goodUp = d.arah === "Naik";
+            html += `
+              <tr class="data-row" id="row_${d.id}">
+                <td class="st-l">
+                  <div class="m-title">${esc(d.metrik)}</div>
+                  <div class="m-sub">
+                    <span class="b-tag b-bis">${esc(d.bisnis.split(" ")[0])}</span>
+                    <span class="b-tag ${ritmeBadge(d.ritme)}">${esc(d.ritme)}</span>
+                    ${esc(d.pic)} · ${esc(d.posisi)}
+                  </div>
+                </td>
+                <td style="text-align:center;font-weight:700;font-size:10.8px">${esc(d.target)}<div style="font-size:9px;font-weight:500;color:var(--muted)">${goodUp ? "▲ Naik" : "▼ Turun"}</div></td>
+                ${cols.map((c, idx) => {
+                  const v = st.values[c.key] || "";
+                  const pv = idx > 0 ? (st.values[cols[idx - 1].key] || "") : "";
+                  const ec = evalCell(d, v);
+                  return `<td class="dcell ${c.isToday ? "today" : ""} ${ec}"><input class="cell-inp" type="text" placeholder="·" value="${esc(v)}" oninput="onCellInput('${d.id}','${c.key}',${idx},this)" />${cellDeltaHtml(v, pv, goodUp, `cd_${d.id}_${idx}`)}</td>`;
+                }).join("")}
+                <td class="ev-cell" id="ev_tr_${d.id}">${ev.spark}${ev.deltaHtml}</td>
+                <td class="ev-cell" id="ev_hr_${d.id}">${ev.capHtml}</td>
+                <td style="text-align:center">
+                  <select class="sel-st ${statusClass(st.status)}" id="st_${d.id}" onchange="onStatus('${d.id}',this)">
+                    ${["TBD","On Track","At Risk","Off Track"].map((o) => `<option value="${o}" ${st.status === o ? "selected" : ""}>${o}</option>`).join("")}
+                  </select>
+                </td>
+              </tr>
+            `;
+          });
         });
       });
 
       $("tableBody").innerHTML = html;
     }
 
-    window.onCellInput = (id, colKey, el) => {
+    window.onCellInput = (id, colKey, colIdx, el) => {
       const d = DATA.find((x) => x.id === id);
       const cur = getState(id);
       const nextVals = { ...cur.values };
       if (el.value.trim() === "") delete nextVals[colKey];
       else nextVals[colKey] = el.value;
 
-      // Auto-suggest status from latest filled numeric value if target is numeric & status was TBD
       const td = el.parentElement;
       const ec = evalCell(d, el.value);
       td.classList.remove("eval-ok", "eval-warn", "eval-bad");
@@ -647,6 +692,13 @@
       persist();
 
       const cols = buildDateColumns();
+      const goodUp = d.arah === "Naik";
+      [colIdx, colIdx + 1].forEach((i) => {
+        if (i <= 0 || i >= cols.length) return;
+        const sp = $("cd_" + id + "_" + i);
+        if (sp) sp.outerHTML = cellDeltaHtml(nextVals[cols[i].key] || "", nextVals[cols[i - 1].key] || "", goodUp, `cd_${id}_${i}`);
+      });
+
       const ev = computeEval(d, cols);
       if ($("ev_tr_" + id)) $("ev_tr_" + id).innerHTML = ev.spark + ev.deltaHtml;
       if ($("ev_hr_" + id)) $("ev_hr_" + id).innerHTML = ev.capHtml;
@@ -718,8 +770,8 @@
     $("fAnchorDate").value = anchorIso;
     $("fAnchorDate").addEventListener("change", (e) => { if (e.target.value) { anchorIso = e.target.value; render(); } });
     isiSelect("fBisnis", "Semua Bisnis", unik("bisnis").filter((x) => x !== "SEMUA"));
-    isiSelect("fFunnel", "Semua Funnel", unik("funnel"));
-    isiSelect("fChannel", "Semua Channel", unik("channel"));
+    isiSelect("fFunnel", "Semua Kategori (TAU/MAU/BELI)", unik("funnel"));
+    isiSelect("fChannel", "Semua Aktivitas (Meta Ads/Konten/CS...)", unik("channel"));
     isiSelect("fPic", "Semua PIC", unik("pic"));
     isiSelect("fPosisi", "Semua Posisi", unik("posisi"));
     $("fStatus").addEventListener("change", render);
