@@ -217,7 +217,7 @@
         <div class="pills" id="dateModePills">
           <button type="button" class="pill don" data-dmode="D7">7 Tgl</button>
           <button type="button" class="pill" data-dmode="D14">14 Tgl</button>
-          <button type="button" class="pill" data-dmode="W8">8 Mgg</button>
+          <button type="button" class="pill" data-dmode="W4">Mingguan (W1–W4)</button>
           <button type="button" class="pill" data-dmode="M6">6 Bln</button>
         </div>
 
@@ -454,11 +454,26 @@
           const d = addDays(anchor, -i), iso = toIso(d);
           cols.push({ key: iso, sub: HARI[d.getDay()], label: `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`, csvLabel: iso, isToday: iso === TODAY_ISO });
         }
-      } else if (dateMode === "W8") {
-        for (let i = 7; i >= 0; i--) {
-          const endD = addDays(anchor, -i * 7), startD = addDays(endD, -6);
-          cols.push({ key: `W_${toIso(endD)}`, sub: i === 0 ? "Mgg Ini" : `M-${i}`, label: `${pad(startD.getDate())}-${pad(endD.getDate())}/${pad(endD.getMonth() + 1)}`, csvLabel: `${toIso(startD)}..${toIso(endD)}`, isToday: i === 0 && anchorIso === TODAY_ISO });
-        }
+      } else if (dateMode === "W4") {
+        // Mingguan kalender bulan mulai tanggal 1: Week 1 (1-7), Week 2 (8-14), Week 3 (15-21), Week 4 (22-akhir bulan)
+        const y = anchor.getFullYear(), mIdx = anchor.getMonth();
+        const ym = `${y}-${pad(mIdx + 1)}`;
+        const lastDay = new Date(y, mIdx + 1, 0).getDate();
+        const blnNm = BULAN[mIdx];
+        const ranges = [[1, 7], [8, 14], [15, 21], [22, lastDay]];
+        const todayD = parseIso(TODAY_ISO);
+        const sameMonth = todayD.getFullYear() === y && todayD.getMonth() === mIdx;
+        ranges.forEach(([s, e], idx) => {
+          const wNo = idx + 1;
+          const isCurWeek = sameMonth && todayD.getDate() >= s && todayD.getDate() <= e;
+          cols.push({
+            key: `W_${ym}_${wNo}`,
+            sub: `Week ${wNo}`,
+            label: `${s}–${e} ${blnNm}`,
+            csvLabel: `${ym} W${wNo} (${pad(s)}-${pad(e)})`,
+            isToday: isCurWeek
+          });
+        });
       } else {
         const now = new Date();
         for (let i = 5; i >= 0; i--) {
@@ -654,7 +669,7 @@
       let next = cur;
       if (dateMode === "D7") next = addDays(cur, dir * 7);
       else if (dateMode === "D14") next = addDays(cur, dir * 14);
-      else if (dateMode === "W8") next = addDays(cur, dir * 28);
+      else if (dateMode === "W4") next = new Date(cur.getFullYear(), cur.getMonth() + dir, 1);
       else next = new Date(cur.getFullYear(), cur.getMonth() + dir * 3, 1);
       anchorIso = toIso(next); $("fAnchorDate").value = anchorIso; render();
     };
@@ -715,7 +730,7 @@
         activeRitme = btn.dataset.ritme;
         document.querySelectorAll("#ritmePills .pill").forEach((b) => b.classList.toggle("on", b === btn));
         if (activeRitme === "Harian") dateMode = "D7";
-        else if (activeRitme === "Mingguan") dateMode = "W8";
+        else if (activeRitme === "Mingguan") dateMode = "W4";
         else if (activeRitme === "Bulanan") dateMode = "M6";
         syncDateModeButtons(); render();
       });
