@@ -354,22 +354,58 @@ li.bn:first-child::before, li.bn:last-child::after { border: 0 none; }
 li.bn:last-child::before { border-right: 2px solid #B9B3A3; border-radius: 0 8px 0 0; }
 li.bn:first-child::after { border-radius: 8px 0 0 0; }
 
-.kursi { width: 222px; text-align: left; background: #fff; border: 1px solid var(--line); border-top: 5px solid var(--emerald); border-radius: 10px; padding: 10px 12px 10px; display: grid; gap: 4px; position: relative; }
+.kursi { width: 204px; text-align: left; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--emerald); border-radius: 9px; padding: 8px 10px; display: grid; gap: 3px; position: relative; }
+.kursi.padat { width: 168px; padding: 6px 8px; gap: 2px; }
+.kursi.grid-card { width: auto; }
 .kursi.warn { border-top-color: var(--amber); border-style: dashed; border-top-style: solid; background: #FFFCF5; }
 .kursi.bad { border-top-color: #C0392B; }
-.kursi-nama { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; font-weight: 800; color: var(--navy); line-height: 1.25; }
-.kursi-pemilik { font-weight: 700; font-size: .92rem; color: var(--ink); }
+.kursi-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; }
+.kursi-nama { font-family: "Bricolage Grotesque", "DM Sans", sans-serif; font-weight: 800; font-size: .84rem; color: var(--navy); line-height: 1.2; }
+.kursi-dept-pill { font-size: .62rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #44586A; background: #F1EFE8; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+.kursi-pemilik { font-weight: 700; font-size: .8rem; color: var(--ink); }
 .kursi-pemilik.kosong { color: #8A5A10; font-weight: 600; font-style: italic; }
-.kursi-dept { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #44586A; }
-.kursi-peran { margin: 4px 0 2px; padding-left: 18px; font-size: .8rem; color: #2F4354; display: grid; gap: 2px; }
+.kursi-dept { font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #44586A; }
+.kursi-peran { margin: 3px 0 1px; padding-left: 16px; font-size: .74rem; color: #2F4354; display: grid; gap: 1.5px; line-height: 1.28; }
 .kursi-peran li::marker { color: var(--emerald); font-weight: 800; }
-.kursi-kaki { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); }
-.kursi-kaki .btn { padding: 3px 12px; font-size: .8rem; }
+.kursi-kaki { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 4px; padding-top: 5px; border-top: 1px solid var(--line); }
+.kursi-kaki .btn, .kursi-mini-btn { padding: 2px 7px !important; font-size: .7rem !important; border-radius: 5px; }
+.bagan.padat ul.bt { padding-top: 14px; }
+.bagan.padat ul.bt ul.bt::before { height: 14px; }
+.bagan.padat li.bn { padding: 14px 5px 0; }
+.bagan.padat li.bn::before, .bagan.padat li.bn::after { height: 14px; }
+.bagan.padat ul.akar > li.bn { padding-top: 0; }
+
+/* Peta Peran: Ringkasan eksekutif padat, Pohon Samping, & Grid Departemen */
+.role-exec-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: #fff; border: 1px solid var(--line); border-left: 5px solid var(--emerald); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; }
+.role-kpis { display: flex; flex-wrap: wrap; gap: 6px; }
+.role-kpis .rk { border: 1px solid var(--line); background: #FAF9F4; border-radius: 8px; padding: 4px 10px; display: inline-flex; align-items: baseline; gap: 6px; cursor: pointer; font: inherit; color: var(--navy); }
+.role-kpis .rk b { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.05rem; }
+.role-kpis .rk span { font-size: .74rem; font-weight: 700; color: #526776; }
+.role-kpis .rk.ok b { color: var(--ok); }
+.role-kpis .rk.warn b { color: var(--amber); }
+.role-kpis .rk.bad b { color: var(--bad); }
+.role-kpis .rk.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.role-kpis .rk.on b, .role-kpis .rk.on span { color: #fff; }
+.role-exec-note { font-size: .78rem; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+.ht-wrap { padding: 12px; }
+.ht-root, .ht-children { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ht-node { display: flex; align-items: center; gap: 14px; position: relative; }
+.ht-card { width: 205px !important; flex: none; }
+.ht-roles { font-size: .71rem; color: #475569; line-height: 1.25; }
+.ht-children { position: relative; padding-left: 16px; border-left: 2px solid #B9B3A3; }
+.ht-children > .ht-node::before { content: ""; position: absolute; left: -16px; top: 50%; width: 14px; border-top: 2px solid #B9B3A3; }
+
+.role-dept-stack { display: grid; gap: 10px; }
+.role-dept-grp { background: #FAF9F4; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 8px; }
+.role-dept-head { display: flex; justify-content: space-between; align-items: center; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--navy); }
+.role-dept-head span { font-weight: 700; color: #526776; }
+.role-card-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
 
 .tabel-peta { padding: 0; overflow-x: auto; }
-.tabel-peta table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-.tabel-peta th { text-align: left; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: #44586A; background: #FAF9F4; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.tabel-peta td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tabel-peta table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+.tabel-peta th { text-align: left; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: #44586A; background: #FAF9F4; padding: 7px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tabel-peta td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
 .tabel-peta tr:last-child td { border-bottom: 0; }
 @media print { .bagan { border: 0; overflow: visible; } }
 .tabel-peta .chip { white-space: nowrap; }
@@ -782,6 +818,88 @@ li.bn:first-child::after { border-radius: 8px 0 0 0; }
 .fw-op-loop-grid .l2 { color: #FCD34D; }
 .fw-op-loop-grid .l3 { color: #FCA5A5; }
 .fw-op-loop-grid .l4 { color: #6EE7B7; }
+
+/* Flowchart Formula Padat + Pilihan Tampilan (Pipa / Pohon / Tabel) */
+.fw-op-compact-wrap { padding: 12px 14px !important; }
+.fw-op-modes button { padding: 4px 10px !important; font-size: .76rem !important; }
+.fw-op-sheet.fw-op-dense { gap: 6px; padding: 8px; border-radius: 10px; }
+.fw-op-dense .fw-op-row { gap: 5px; }
+.fw-op-dense .fw-op-node { padding: 6px 8px; gap: 3px; border-radius: 8px; border-top-width: 3px; }
+.fw-op-dense .fw-op-node > strong { font-size: .82rem; }
+.fw-op-dense .fw-op-head { font-size: .6rem; }
+.fw-op-dense .fw-op-mini { font-size: .69rem; }
+.fw-op-dense .fw-op-mini span { padding: 2px 5px; }
+.fw-op-dense .fw-op-pill { padding: 3px 5px; font-size: .65rem; }
+.fw-op-dense .fw-op-bdm { padding: 4px 6px; font-size: .67rem; }
+.fw-op-dense .fw-op-quad div { padding: 3px 5px; font-size: .66rem; }
+.fw-op-dense .fw-op-triple div { padding: 4px 5px; font-size: .66rem; }
+.fw-op-dense .fw-op-loop { padding: 7px 10px; gap: 5px; border-radius: 8px; }
+.fw-op-dense .fw-op-loop-grid div { padding: 4px 6px; font-size: .67rem; }
+.fw-op-chain4 { display: grid; grid-template-columns: 1fr 12px 1fr 12px 1fr 12px 1fr; gap: 2px; align-items: center; }
+.fw-op-chain4 i { font-style: normal; text-align: center; font-weight: 800; color: var(--emerald); font-size: .75rem; }
+.fw-op-chain4 div { border-radius: 6px; padding: 4px 5px; font-size: .65rem; display: grid; border: 1px solid var(--line); }
+.fw-op-chain4 .c-leads { border-left: 3px solid #D97706; background: #FFFDF7; }
+.fw-op-chain4 .c-cust { border-left: 3px solid #1D9E75; background: #F5FCF9; }
+
+/* Mode 2: Alur Lurus Horizontal */
+.fw-pipe-rail { display: grid; grid-template-columns: 1fr 16px 1fr 16px 1fr 16px 1fr 16px 1fr; gap: 4px; align-items: stretch; }
+.fw-pipe-arr { display: flex; align-items: center; justify-content: center; font-weight: 900; color: var(--emerald); font-size: 1rem; }
+.fw-pipe-step { text-align: left; font: inherit; cursor: pointer; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 8px; padding: 7px 8px; display: grid; gap: 4px; align-content: start; transition: transform .12s, border-color .12s; }
+.fw-pipe-step:hover { transform: translateY(-2px); border-color: var(--emerald); }
+.fw-pipe-step.teal { border-top-color: #0E7490; }
+.fw-pipe-step.amber { border-top-color: #D97706; }
+.fw-pipe-step.navy { border-top-color: #0F2A3D; }
+.fw-pipe-step.purple { border-top-color: #7C3AED; }
+.fw-pipe-step.emerald { border-top-color: #1D9E75; }
+.fw-pipe-tag { font-size: .6rem; font-weight: 800; letter-spacing: .07em; color: var(--muted); }
+.fw-pipe-step strong { font-size: .82rem; color: var(--navy); font-family: "Bricolage Grotesque", sans-serif; }
+.fw-pipe-step ul { margin: 0; padding-left: 14px; font-size: .69rem; color: #334155; display: grid; gap: 2px; line-height: 1.25; }
+.fw-pipe-foot { background: var(--navy); color: #F1EFE8; border-radius: 7px; padding: 6px 10px; font-size: .72rem; cursor: pointer; }
+.fw-pipe-foot b { color: #F2A33A; }
+
+/* Mode 3: Pohon Rumus */
+.fw-tree-wrap { justify-items: center; gap: 0 !important; }
+.fw-tree-root { background: var(--navy); color: #F1EFE8; border-radius: 9px; padding: 7px 14px; text-align: center; display: grid; gap: 2px; border-bottom: 3px solid var(--emerald); }
+.fw-tree-root span { font-size: .62rem; font-weight: 800; letter-spacing: .1em; color: #F2A33A; }
+.fw-tree-root strong { font-size: .86rem; font-family: "Bricolage Grotesque", sans-serif; }
+.fw-tree-stem { width: 2px; height: 12px; background: #94A3B8; }
+.fw-tree-lvl { width: 100%; display: grid; gap: 6px; border-top: 2px solid #94A3B8; padding-top: 8px; }
+.fw-tree-lvl.l3 { grid-template-columns: repeat(3, 1fr); }
+.fw-tree-lvl.l4 { grid-template-columns: repeat(4, 1fr); }
+.fw-tree-box { text-align: left; font: inherit; cursor: pointer; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 8px; padding: 7px 9px; display: grid; gap: 3px; font-size: .71rem; color: #334155; }
+.fw-tree-box:hover { border-color: var(--emerald); }
+.fw-tree-box b { font-size: .76rem; color: var(--navy); }
+.fw-tree-box.teal { border-top-color: #0E7490; }
+.fw-tree-box.purple { border-top-color: #7C3AED; }
+.fw-tree-box.emerald { border-top-color: #1D9E75; }
+.fw-tree-leaf { border-radius: 7px; padding: 6px 8px; font-size: .69rem; display: grid; gap: 2px; border: 1px solid var(--line); background: #fff; }
+.fw-tree-leaf.f1 { background: #E0F2FE; border-color: #BAE6FD; color: #075985; }
+.fw-tree-leaf.f2 { background: #DBEAFE; border-color: #BFDBFE; color: #1E40AF; }
+.fw-tree-leaf.f3 { background: #F3E8FF; border-color: #DDD6FE; color: #5B21B6; }
+.fw-tree-leaf.f4 { background: #DCFCE7; border-color: #BBF7D0; color: #065F46; }
+
+/* Mode 4: Ringkasan Tabel Formula */
+.fw-op-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+.fw-op-table { width: 100%; border-collapse: collapse; font-size: .78rem; }
+.fw-op-table th { background: var(--navy); color: #fff; text-align: left; padding: 6px 8px; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.fw-op-table td { padding: 6px 8px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; color: #1E293B; }
+.fw-op-table tr:last-child td { border-bottom: 0; }
+.fw-tb-tag { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: .68rem; font-weight: 800; color: #fff; white-space: nowrap; }
+.fw-tb-tag.teal { background: #0E7490; }
+.fw-tb-tag.amber { background: #D97706; }
+.fw-tb-tag.navy { background: #0F2A3D; }
+.fw-tb-tag.purple { background: #7C3AED; }
+.fw-tb-tag.emerald { background: #1D9E75; }
+.fw-tb-tag.dark { background: #334155; }
+.fw-tb-btn { padding: 3px 8px !important; font-size: .72rem !important; }
+
+@media (max-width: 960px) {
+  .fw-pipe-rail { grid-template-columns: 1fr; }
+  .fw-pipe-arr { transform: rotate(90deg); height: 14px; }
+  .fw-tree-lvl.l3, .fw-tree-lvl.l4 { grid-template-columns: 1fr; }
+  .fw-op-chain4 { grid-template-columns: 1fr 1fr; gap: 4px; }
+  .fw-op-chain4 i { display: none; }
+}
 
 @media (max-width: 960px) {
   .fw-op-row.r1, .fw-op-row.r2, .fw-op-row.r3 { grid-template-columns: 1fr; }

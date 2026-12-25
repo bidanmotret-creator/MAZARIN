@@ -573,237 +573,342 @@ export function JikaMakaLab() {
   );
 }
 
+type FwDiagramMode = "padat" | "pipa" | "pohon" | "tabel";
+const FW_DIAG_MODES: { id: FwDiagramMode; label: string; tip: string }[] = [
+  { id: "padat", label: "Flowchart Padat", tip: "Diagram 1 layar ringkas (kiri ke kanan, atas ke bawah)" },
+  { id: "pipa", label: "Alur Lurus", tip: "Alur horizontal 6 tahap berurutan kiri ke kanan" },
+  { id: "pohon", label: "Pohon Rumus", tip: "Struktur pohon atas-ke-bawah dari hulu sampai evaluasi" },
+  { id: "tabel", label: "Ringkasan Tabel", tip: "Tabel padat 6 lapis formula untuk audit cepat" },
+];
+const FW_DIAG_KEY = "mos_fw_diagram_mode_v1";
+
 export function FrameworkOnePageDiagram({
   onJump,
 }: {
   onJump: (tab: "flowchart" | "klien" | "matriks" | "role" | "diagnosa", targetId?: string) => void;
 }) {
+  const [mode, setMode] = useState<FwDiagramMode>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const v = localStorage.getItem(FW_DIAG_KEY);
+        if (v === "padat" || v === "pipa" || v === "pohon" || v === "tabel") return v;
+      } catch {}
+    }
+    return "padat";
+  });
+
+  const pilihMode = (m: FwDiagramMode) => {
+    setMode(m);
+    try { localStorage.setItem(FW_DIAG_KEY, m); } catch {}
+  };
+
   return (
-    <section id="fw-sec-onepage" className="card kit-card fw-onepage-card fw-scroll-target">
-      <div className="fw-row-head">
+    <section id="fw-sec-onepage" className="card kit-card fw-onepage-card fw-scroll-target fw-op-compact-wrap">
+      <div className="fw-row-head" style={{ marginBottom: 6 }}>
         <div>
-          <div className="kit-step-kicker">Visualisasi Utuh 1 Lembar · Baca Kiri → Kanan, Atas → Bawah</div>
-          <h2>Diagram Flowchart Master Framework Mazarin (1 Lembar)</h2>
-          <p className="muted kit-desc">
-            Seluruh alur 5W+1H, Gerbang Kelayakan Margin, Matriks Campaign 2×2, Customer Journey, 3 Posisi Mazarin, Kartu Skor Berkolom Tanggal, dan Loop Jika → Maka terlihat sekaligus. Klik kotak mana pun untuk membuka detailnya.
-          </p>
+          <div className="kit-step-kicker">Formula Utuh 1 Layar · Klik Kotak untuk Buka Detail</div>
+          <h2 style={{ margin: "2px 0 0", fontSize: "1.12rem" }}>Diagram Flowchart Formula Master Mazarin</h2>
         </div>
-        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }} className="no-print">
+        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }} className="no-print">
+          <div className="mode-pilih fw-op-modes" role="radiogroup" aria-label="Pilihan tampilan diagram formula">
+            {FW_DIAG_MODES.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                role="radio"
+                aria-checked={mode === m.id}
+                className={mode === m.id ? "on" : ""}
+                title={m.tip}
+                onClick={() => pilihMode(m.id)}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
           <a
             className="btn"
-            href="/api/dokumen-internal/flowchart-framework-1lembar.html"
+            style={{ padding: "5px 10px", fontSize: ".76rem" }}
+            href="/api/dokumen-internal/flowchart-framework-1lembar.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Buka Poster 1 Lembar (Siap Cetak PDF) ↗
+            Poster PDF ↗
           </a>
           <a
             className="btn ghost"
+            style={{ padding: "5px 10px", fontSize: ".76rem" }}
             href="/api/dokumen-internal/master-scorecard-staf.html"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Kartu Skor Kolom Tanggal ↗
+            Kartu Skor ↗
           </a>
         </div>
       </div>
 
-      <div className="fw-op-sheet fw-mt">
-        {/* BARIS 1: HULU STRATEGI + GERBANG KELAYAKAN */}
-        <div className="fw-op-row r1">
-          <button
-            type="button"
-            className="fw-op-node teal"
-            onClick={() => onJump("klien", "fw-sec-bdm")}
-          >
-            <div className="fw-op-head">
-              <span>LAPIS 1 · WHO / WHERE / WHEN</span>
-              <i className="fw-op-num">1</i>
-            </div>
-            <strong>Audience &amp; Saklar Momentum</strong>
-            <div className="fw-op-mini">
-              <span><b>WHO:</b> Pembeli utama &amp; daya beli</span>
-              <span><b>WHERE:</b> Tempat audiens berkumpul (online &amp; offline)</span>
-            </div>
-            <div className="fw-op-pair">
-              <div className="fw-op-pill kolam">
-                <b>ISI KOLAM</b>
-                <span>80% Traffic · 20% Profit</span>
+      {/* MODE 1: FLOWCHART PADAT (1 LAYAR) */}
+      {mode === "padat" && (
+        <div className="fw-op-sheet fw-op-dense">
+          <div className="fw-op-row r1">
+            <button type="button" className="fw-op-node teal" onClick={() => onJump("klien", "fw-sec-bdm")}>
+              <div className="fw-op-head"><span>1 · WHO / WHERE / WHEN</span><i className="fw-op-num">1</i></div>
+              <strong>Audience &amp; Momentum</strong>
+              <div className="fw-op-mini">
+                <span><b>WHO:</b> Pembeli &amp; daya beli · <b>WHERE:</b> Tempat audiens berkumpul</span>
               </div>
-              <div className="fw-op-pill panen">
-                <b>PANEN</b>
-                <span>35% Traffic · 65% Profit</span>
+              <div className="fw-op-pair">
+                <div className="fw-op-pill kolam"><b>ISI KOLAM</b><span>80% Traffic · 20% Profit</span></div>
+                <div className="fw-op-pill panen"><b>PANEN</b><span>35% Traffic · 65% Profit</span></div>
               </div>
-            </div>
-          </button>
+            </button>
 
-          <div className="fw-op-arr-h" aria-hidden="true">→</div>
+            <div className="fw-op-arr-h" aria-hidden="true">→</div>
 
-          <button
-            type="button"
-            className="fw-op-node amber"
-            onClick={() => onJump("klien", "fw-sec-bdm")}
-          >
-            <div className="fw-op-head">
-              <span>LAPIS 2 · OFFER &amp; POSITIONING</span>
-              <i className="fw-op-num">2</i>
-            </div>
-            <strong>Product + Rumus Pesan Tajam</strong>
-            <div className="fw-op-mini">
-              <span><b>4 Unsur:</b> Benefit · Fitur · Value · Price + cek HPP</span>
-            </div>
-            <div className="fw-op-bdm">
-              <span><b>BAGI</b> [pembeli spesifik],</span>
-              <span><b>DARIPADA</b> [masalah lama],</span>
-              <span><b>MENDINGAN</b> [solusi + bukti nyata].</span>
-            </div>
-          </button>
-
-          <div className="fw-op-arr-h" aria-hidden="true">→</div>
-
-          <button
-            type="button"
-            className="fw-op-node gate"
-            onClick={() => onJump("diagnosa", "fw-sec-diagnosa")}
-          >
-            <div className="fw-op-head">
-              <span>GERBANG KELAYAKAN AWAL</span>
-              <i className="fw-op-num">◆</i>
-            </div>
-            <strong>Cek Margin &amp; Bukti Produk</strong>
-            <div className="fw-op-gate-q">Margin kotor &gt; 0 &amp; bukti nyata ada?</div>
-            <div className="fw-op-pair">
-              <div className="fw-op-pill stop">
-                <b>✕ TIDAK</b>
-                <span>Tahan iklan · Rapikan HPP</span>
+            <button type="button" className="fw-op-node amber" onClick={() => onJump("klien", "fw-sec-bdm")}>
+              <div className="fw-op-head"><span>2 · OFFER &amp; PESAN</span><i className="fw-op-num">2</i></div>
+              <strong>Product + Rumus BDM</strong>
+              <div className="fw-op-mini"><span><b>4 Unsur:</b> Benefit · Fitur · Value · Price (cek HPP)</span></div>
+              <div className="fw-op-bdm">
+                <span><b>BAGI</b> [pembeli], <b>DARIPADA</b> [masalah], <b>MENDINGAN</b> [solusi+bukti].</span>
               </div>
-              <div className="fw-op-pill panen">
-                <b>✓ YA</b>
-                <span>Lanjut ke Lapis 3 ↓</span>
+            </button>
+
+            <div className="fw-op-arr-h" aria-hidden="true">→</div>
+
+            <button type="button" className="fw-op-node gate" onClick={() => onJump("diagnosa", "fw-sec-diagnosa")}>
+              <div className="fw-op-head"><span>◆ GERBANG MARGIN</span><i className="fw-op-num">◆</i></div>
+              <strong>Margin &gt; 0 &amp; Bukti Ada?</strong>
+              <div className="fw-op-pair">
+                <div className="fw-op-pill stop"><b>✕ TIDAK</b><span>Tahan ads · Cek HPP</span></div>
+                <div className="fw-op-pill panen"><b>✓ YA</b><span>Lanjut Lapis 3 ↓</span></div>
               </div>
-            </div>
-          </button>
-        </div>
-
-        <div className="fw-op-vbar" aria-hidden="true">
-          <span>↓ Lulus Gerbang Margin · Masuk Mesin Campaign &amp; Customer Journey</span>
-        </div>
-
-        {/* BARIS 2: CAMPAIGN 2x2 -> CUSTOMER JOURNEY */}
-        <div className="fw-op-row r2">
-          <button
-            type="button"
-            className="fw-op-node navy"
-            onClick={() => onJump("matriks", "fw-sec-kuadran")}
-          >
-            <div className="fw-op-head">
-              <span>LAPIS 3 · WHAT (COST/EFFORT × VALUE)</span>
-              <i className="fw-op-num">3</i>
-            </div>
-            <strong>Matriks Campaign 4 Kuadran</strong>
-            <div className="fw-op-quad">
-              <div className="q1"><b>1. Quick Wins ★</b><span>Jalan dulu</span></div>
-              <div className="q2"><b>2. Big Bets</b><span>Bertahap</span></div>
-              <div className="q3"><b>3. Fill-Ins</b><span>Opsional</span></div>
-              <div className="q4"><b>4. Money Pits ✕</b><span>Matikan</span></div>
-            </div>
-            <div className="fw-op-tags">
-              <span className="t-trf">TRAFFIC: TOFU + MOFU</span>
-              <span className="t-prf">PROFIT: BOFU + REPEAT</span>
-            </div>
-          </button>
-
-          <div className="fw-op-arr-h" aria-hidden="true">→</div>
-
-          <button
-            type="button"
-            className="fw-op-node purple"
-            onClick={() => onJump("klien", "fw-sec-bdm")}
-          >
-            <div className="fw-op-head">
-              <span>LAPIS 4 · WHICH (LEADS → CUST)</span>
-              <i className="fw-op-num">4</i>
-            </div>
-            <strong>Customer Journey End-to-End</strong>
-            <div className="fw-op-chain">
-              <div className="c-leads"><b>COLD</b><span>Konten &amp; Ads</span></div>
-              <i>→</i>
-              <div className="c-leads"><b>WARM</b><span>DM / CTWA / CPAS</span></div>
-              <i>→</i>
-              <div className="c-leads"><b>HOT</b><span>CS ≤ 10 mnt · HQL</span></div>
-            </div>
-            <div className="fw-op-bridge">↓ CLOSING LUNAS DI KASIR / POS (Kode Sumber · Lag 0 Hari) ↓</div>
-            <div className="fw-op-chain">
-              <div className="c-cust"><b>NEW ORDER</b><span>Profil CRM</span></div>
-              <i>→</i>
-              <div className="c-cust"><b>REPEAT</b><span>FU H+20/30 (Rp 0)</span></div>
-              <i>→</i>
-              <div className="c-cust"><b>RECOMMENDED</b><span>Ulasan &amp; Mitra</span></div>
-            </div>
-          </button>
-        </div>
-
-        <div className="fw-op-vbar" aria-hidden="true">
-          <span>↓ Dijalankan 3 Posisi Mazarin · Dipantau lewat Kartu Skor Berkolom Tanggal</span>
-        </div>
-
-        {/* BARIS 3: 3 POSISI MAZARIN -> KARTU SKOR */}
-        <div className="fw-op-row r3">
-          <button
-            type="button"
-            className="fw-op-node emerald"
-            onClick={() => onJump("flowchart", "fw-sec-posisi")}
-          >
-            <div className="fw-op-head">
-              <span>LAPIS 5 · HOW (4 PILAR &amp; 3 POSISI MAZARIN)</span>
-              <i className="fw-op-num">5</i>
-            </div>
-            <strong>Pembagian Tugas (Anti Admin Serabutan)</strong>
-            <div className="fw-op-triple">
-              <div className="p1"><b>1. Arsitek &amp; Manager</b><span>Strategi, Matriks, Rapat Mingguan, Margin</span></div>
-              <div className="p2"><b>2. Supervisor &amp; Mentor</b><span>Kawal &amp; latih CS WA, CRM, Konten, Kasir</span></div>
-              <div className="p3"><b>3. Eksekutor Spesialis</b><span>Meta Ads, Shopee Ads, AI/IT &amp; Tracking</span></div>
-            </div>
-          </button>
-
-          <div className="fw-op-arr-h" aria-hidden="true">→</div>
-
-          <button
-            type="button"
-            className="fw-op-node emerald"
-            onClick={() => onJump("role", "fw-sec-role")}
-          >
-            <div className="fw-op-head">
-              <span>LAPIS 6 · KONTROL ANGKA (43 METRIK)</span>
-              <i className="fw-op-num">6</i>
-            </div>
-            <strong>Kartu Skor Berkolom Tanggal</strong>
-            <div className="fw-op-triple">
-              <div className="k-hr"><b>Harian (9)</b><span>Stok konten, Spend, SLA CS, Webhook</span></div>
-              <div className="k-mg"><b>Mingguan (24)</b><span>Chat ≥ 100, HQL, Closing, Lag POS 0</span></div>
-              <div className="k-bl"><b>Bulanan (10)</b><span>ROAS Kasir, Repeat Rp 0, Margin</span></div>
-            </div>
-          </button>
-        </div>
-
-        {/* BARIS 4: LOOP UMPAN BALIK JIKA -> MAKA */}
-        <button
-          type="button"
-          className="fw-op-loop"
-          onClick={() => onJump("diagnosa", "fw-sec-diagnosa")}
-        >
-          <div className="fw-op-loop-head">
-            <strong>↺ LOOP EVALUASI JIKA → MAKA (Umpan Balik Kembali ke Lapis #1–#4)</strong>
-            <span>Klik untuk buka Simulator Interaktif →</span>
+            </button>
           </div>
-          <div className="fw-op-loop-grid">
-            <div><b className="l1">Kolam Kecil</b><span>Aktifkan Isi Kolam (80% TOFU/MOFU)</span></div>
-            <div><b className="l2">Chat Ramai, Closing &lt; 15%</b><span>Audit SLA CS &amp; FU (jangan matikan ads dulu)</span></div>
-            <div><b className="l3">CPL Mahal &gt; 3 Hari</b><span>Cut-Loss &amp; uji ulang 1 variabel</span></div>
-            <div><b className="l4">Tembus Kasir &amp; Margin Sehat</b><span>Scale-Up +15–25% &amp; nyalakan Repeat</span></div>
+
+          <div className="fw-op-vbar" aria-hidden="true"><span>↓ Lulus Margin · Masuk Mesin Campaign &amp; Pipa TAU → MAU → BELI → REPEAT</span></div>
+
+          <div className="fw-op-row r2">
+            <button type="button" className="fw-op-node navy" onClick={() => onJump("matriks", "fw-sec-kuadran")}>
+              <div className="fw-op-head"><span>3 · WHAT (COST × VALUE)</span><i className="fw-op-num">3</i></div>
+              <strong>Matriks Campaign 2×2</strong>
+              <div className="fw-op-quad">
+                <div className="q1"><b>1. Quick Wins ★</b><span>Jalan dulu</span></div>
+                <div className="q2"><b>2. Big Bets</b><span>Bertahap</span></div>
+                <div className="q3"><b>3. Fill-Ins</b><span>Opsional</span></div>
+                <div className="q4"><b>4. Money Pits ✕</b><span>Matikan</span></div>
+              </div>
+            </button>
+
+            <div className="fw-op-arr-h" aria-hidden="true">→</div>
+
+            <button type="button" className="fw-op-node purple" onClick={() => onJump("klien", "fw-sec-bdm")}>
+              <div className="fw-op-head"><span>4 · WHICH (PIPA TAU → MAU → BELI → REPEAT)</span><i className="fw-op-num">4</i></div>
+              <strong>Customer Journey End-to-End</strong>
+              <div className="fw-op-chain4">
+                <div className="c-leads"><b>TOFU · TAU</b><span>Konten, Threads, Ads</span></div>
+                <i>→</i>
+                <div className="c-leads"><b>MOFU · MAU</b><span>DM, CTWA, CPAS</span></div>
+                <i>→</i>
+                <div className="c-cust"><b>BOFU · BELI</b><span>CS ≤10m · Kasir</span></div>
+                <i>→</i>
+                <div className="c-cust"><b>REPEAT</b><span>FU H+20 · Rp 0</span></div>
+              </div>
+              <div className="fw-op-bridge">Kasir / POS = Sumber Kebenaran (Kode Sumber ≥ 85% · Lag 0 Hari)</div>
+            </button>
           </div>
-        </button>
-      </div>
+
+          <div className="fw-op-row r3">
+            <button type="button" className="fw-op-node emerald" onClick={() => onJump("flowchart", "fw-sec-posisi")}>
+              <div className="fw-op-head"><span>5 · HOW (PETA PERAN &amp; 3 POSISI)</span><i className="fw-op-num">5</i></div>
+              <div className="fw-op-triple">
+                <div className="p1"><b>1. Arsitek &amp; Manager</b><span>Strategi · Margin · Rapat</span></div>
+                <div className="p2"><b>2. Supervisor &amp; Mentor</b><span>CS WA · Konten · Kasir</span></div>
+                <div className="p3"><b>3. Eksekutor Spesialis</b><span>Meta/Shopee Ads · AI/IT</span></div>
+              </div>
+            </button>
+
+            <div className="fw-op-arr-h" aria-hidden="true">→</div>
+
+            <button type="button" className="fw-op-node emerald" onClick={() => onJump("role", "fw-sec-role")}>
+              <div className="fw-op-head"><span>6 · KARTU SKOR (43 METRIK · W1–W4)</span><i className="fw-op-num">6</i></div>
+              <div className="fw-op-triple">
+                <div className="k-hr"><b>Harian (9)</b><span>Stok · Spend · SLA</span></div>
+                <div className="k-mg"><b>Mingguan W1–4 (24)</b><span>Chat ≥100 · Closing</span></div>
+                <div className="k-bl"><b>Bulanan (10)</b><span>ROAS · Repeat · HPP</span></div>
+              </div>
+            </button>
+          </div>
+
+          <button type="button" className="fw-op-loop" onClick={() => onJump("diagnosa", "fw-sec-diagnosa")}>
+            <div className="fw-op-loop-head">
+              <strong>↺ LOOP JIKA → MAKA (Umpan Balik ke Lapis #1–#4)</strong>
+              <span>Buka Simulator →</span>
+            </div>
+            <div className="fw-op-loop-grid">
+              <div><b className="l1">Kolam Kecil</b><span>80% Isi Kolam (TAU/MAU)</span></div>
+              <div><b className="l2">Chat Ramai, Closing &lt;15%</b><span>Audit SLA CS &amp; FU</span></div>
+              <div><b className="l3">CPL Mahal &gt;3 Hari</b><span>Cut-Loss · Uji 1 variabel</span></div>
+              <div><b className="l4">Kasir &amp; Margin Sehat</b><span>Scale +15–25% · Repeat</span></div>
+            </div>
+          </button>
+        </div>
+      )}
+
+      {/* MODE 2: ALUR LURUS (PIPELINE 1 BARIS HORIZONTAL) */}
+      {mode === "pipa" && (
+        <div className="fw-op-sheet fw-op-dense">
+          <div className="fw-pipe-rail">
+            <button type="button" className="fw-pipe-step teal" onClick={() => onJump("klien", "fw-sec-bdm")}>
+              <span className="fw-pipe-tag">1 · HULU</span>
+              <strong>WHO · WHERE · WHEN</strong>
+              <ul>
+                <li>Pembeli &amp; daya beli</li>
+                <li>Tempat audiens berkumpul</li>
+                <li>Isi Kolam (80/20) vs Panen (35/65)</li>
+              </ul>
+            </button>
+            <div className="fw-pipe-arr">→</div>
+            <button type="button" className="fw-pipe-step amber" onClick={() => onJump("klien", "fw-sec-bdm")}>
+              <span className="fw-pipe-tag">2 · OFFER</span>
+              <strong>Produk + BDM</strong>
+              <ul>
+                <li>Benefit · Fitur · Value · Price</li>
+                <li><b>BAGI / DARIPADA / MENDINGAN</b></li>
+                <li>◆ Cek Margin &gt; 0 &amp; Bukti</li>
+              </ul>
+            </button>
+            <div className="fw-pipe-arr">→</div>
+            <button type="button" className="fw-pipe-step navy" onClick={() => onJump("matriks", "fw-sec-kuadran")}>
+              <span className="fw-pipe-tag">3 · PILIH</span>
+              <strong>Matriks 2×2</strong>
+              <ul>
+                <li>★ Quick Wins jalan dulu</li>
+                <li>Big Bets bertahap</li>
+                <li>✕ Matikan Money Pits</li>
+              </ul>
+            </button>
+            <div className="fw-pipe-arr">→</div>
+            <button type="button" className="fw-pipe-step purple" onClick={() => onJump("klien", "fw-sec-bdm")}>
+              <span className="fw-pipe-tag">4 · PIPA</span>
+              <strong>TAU → MAU → BELI</strong>
+              <ul>
+                <li>TAU: Konten, Threads, Ads</li>
+                <li>MAU: DM, CTWA, CPAS</li>
+                <li>BELI: CS ≤10m · Kasir · Repeat</li>
+              </ul>
+            </button>
+            <div className="fw-pipe-arr">→</div>
+            <button type="button" className="fw-pipe-step emerald" onClick={() => onJump("role", "fw-sec-role")}>
+              <span className="fw-pipe-tag">5–6 · KONTROL</span>
+              <strong>Peran &amp; Kartu Skor</strong>
+              <ul>
+                <li>3 Posisi (Arsitek/Spv/Eksekutor)</li>
+                <li>Harian · Mingguan W1–4 · Bln</li>
+                <li>↺ Loop Jika → Maka</li>
+              </ul>
+            </button>
+          </div>
+          <div className="fw-pipe-foot" onClick={() => onJump("diagnosa", "fw-sec-diagnosa")} role="button" tabIndex={0}>
+            <b>↺ Kaidah Umpan Balik:</b> Kolam kecil → 80% TAU/MAU · Chat ramai tapi closing &lt;15% → Audit CS · CPL mahal &gt;3 hr → Cut-loss · Margin sehat → Scale +15–25% &amp; Repeat Rp 0.
+          </div>
+        </div>
+      )}
+
+      {/* MODE 3: POHON RUMUS (TOP-DOWN TREE) */}
+      {mode === "pohon" && (
+        <div className="fw-op-sheet fw-op-dense fw-tree-wrap">
+          <div className="fw-tree-root">
+            <span>MASTER FORMULA MAZARIN</span>
+            <strong>Produk Layak × Pesan Tajam × Pipa TAU-MAU-BELI × Kontrol Kartu Skor</strong>
+          </div>
+          <div className="fw-tree-stem" />
+          <div className="fw-tree-lvl l3">
+            <button type="button" className="fw-tree-box teal" onClick={() => onJump("klien", "fw-sec-bdm")}>
+              <b>A. FONDASI HULU (#1–#2)</b>
+              <span>WHO (pembeli) · WHERE (tempat kumpul) · WHEN (Isi Kolam vs Panen)</span>
+              <span>Offer 4 unsur + Rumus BDM → <b>◆ Gerbang Margin &gt; 0</b></span>
+            </button>
+            <button type="button" className="fw-tree-box purple" onClick={() => onJump("matriks", "fw-sec-kuadran")}>
+              <b>B. MESIN CAMPAIGN &amp; PIPA (#3–#4)</b>
+              <span>Matriks 2×2 (Quick Wins dulu, buang Money Pits)</span>
+              <span>TOFU (TAU) → MOFU (MAU) → BOFU (BELI) → REPEAT (Rp 0)</span>
+            </button>
+            <button type="button" className="fw-tree-box emerald" onClick={() => onJump("role", "fw-sec-role")}>
+              <b>C. EKSEKUSI &amp; KONTROL (#5–#6)</b>
+              <span>3 Posisi Mazarin (Arsitek · Supervisor · Eksekutor)</span>
+              <span>Kartu Skor Harian / Mingguan W1–4 / Bulanan + ↺ Loop Jika → Maka</span>
+            </button>
+          </div>
+          <div className="fw-tree-stem" />
+          <div className="fw-tree-lvl l4">
+            <div className="fw-tree-leaf f1"><b>TOFU · TAU</b><span>Konten Organik · Threads · Shopee/CPAS</span></div>
+            <div className="fw-tree-leaf f2"><b>MOFU · MAU</b><span>Meta Ads CTWA · DM Pemicu · Lead CRM</span></div>
+            <div className="fw-tree-leaf f3"><b>BOFU · BELI</b><span>CS WA ≤10m · HQL · Kasir/POS · ROAS</span></div>
+            <div className="fw-tree-leaf f4"><b>REPEAT &amp; FONDASI</b><span>FU H+20/30 · Ulasan · Webhook · Lag POS 0</span></div>
+          </div>
+        </div>
+      )}
+
+      {/* MODE 4: RINGKASAN TABEL FORMULA PADAT */}
+      {mode === "tabel" && (
+        <div className="fw-op-table-wrap">
+          <table className="fw-op-table">
+            <thead>
+              <tr>
+                <th>Lapis</th>
+                <th>Fokus Formula</th>
+                <th>Isi &amp; Aktivitas Inti</th>
+                <th>Ambang / Keluaran Wajib</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span className="fw-tb-tag teal">Lapis 1</span></td>
+                <td><b>WHO · WHERE · WHEN</b></td>
+                <td>Target pembeli &amp; daya beli, tempat audiens berkumpul (online/offline), saklar Isi Kolam (80/20) vs Panen (35/65).</td>
+                <td>Peta audiens &amp; porsi fokus fase jelas.</td>
+                <td><button type="button" className="btn ghost fw-tb-btn" onClick={() => onJump("klien", "fw-sec-bdm")}>Buka</button></td>
+              </tr>
+              <tr>
+                <td><span className="fw-tb-tag amber">Lapis 2</span></td>
+                <td><b>Offer &amp; BDM + ◆ Margin</b></td>
+                <td>Benefit, Fitur, Value, Price + rumus <b>BAGI / DARIPADA / MENDINGAN</b> + cek HPP &amp; bukti nyata.</td>
+                <td>Margin kotor &gt; 0 (jika tidak, tahan iklan).</td>
+                <td><button type="button" className="btn ghost fw-tb-btn" onClick={() => onJump("klien", "fw-sec-bdm")}>Buka</button></td>
+              </tr>
+              <tr>
+                <td><span className="fw-tb-tag navy">Lapis 3</span></td>
+                <td><b>Matriks Campaign 2×2</b></td>
+                <td>Skor Effort/Cost × Value: Quick Wins, Big Bets, Fill-Ins, Money Pits.</td>
+                <td>Quick Wins jalan dulu; Money Pits dimatikan.</td>
+                <td><button type="button" className="btn ghost fw-tb-btn" onClick={() => onJump("matriks", "fw-sec-kuadran")}>Buka</button></td>
+              </tr>
+              <tr>
+                <td><span className="fw-tb-tag purple">Lapis 4</span></td>
+                <td><b>Pipa TAU → MAU → BELI → REPEAT</b></td>
+                <td>TAU (Konten/Threads) → MAU (Meta Ads/DM) → BELI (CS WA &amp; Kasir) → REPEAT (FU H+20/30 &amp; Mitra).</td>
+                <td>Kode sumber ≥ 85% · Lag POS 0 hari · SLA CS ≤ 10 mnt.</td>
+                <td><button type="button" className="btn ghost fw-tb-btn" onClick={() => onJump("klien", "fw-sec-bdm")}>Buka</button></td>
+              </tr>
+              <tr>
+                <td><span className="fw-tb-tag emerald">Lapis 5</span></td>
+                <td><b>Peta Peran &amp; 3 Posisi</b></td>
+                <td>Arsitek &amp; Manager · Supervisor &amp; Mentor · Eksekutor Spesialis (anti admin serabutan).</td>
+                <td>1 kursi 1 PIC · Paham, Mau, Mampu.</td>
+                <td><button type="button" className="btn ghost fw-tb-btn" onClick={() => onJump("flowchart", "fw-sec-posisi")}>Buka</button></td>
+              </tr>
+              <tr>
+                <td><span className="fw-tb-tag dark">Lapis 6</span></td>
+                <td><b>Kartu Skor &amp; ↺ Loop Jika → Maka</b></td>
+                <td>43 metrik (Harian, Mingguan W1–4 tgl 1, Bulanan) + delta naik/turun per periode + keputusan cut-loss / scale-up.</td>
+                <td>Chat ≥ 100/mgg · ROAS kasir sehat · Scale +15–25%.</td>
+                <td><button type="button" className="btn ghost fw-tb-btn" onClick={() => onJump("diagnosa", "fw-sec-diagnosa")}>Simulator</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      )}
     </section>
   );
 }

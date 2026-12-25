@@ -4,13 +4,16 @@ import { useRouter } from "next/navigation";
 import type { RolesData, SeatNode } from "@/lib/types";
 import Istilah from "./Istilah";
 
-type Mode = "bagan" | "daftar" | "tabel";
+type Mode = "bagan_padat" | "bagan" | "samping" | "grid" | "tabel";
 const MODE: { id: Mode; label: string; tip: string }[] = [
-  { id: "bagan", label: "Bagan", tip: "Pohon kursi peran seperti bagan organisasi" },
-  { id: "daftar", label: "Daftar", tip: "Kartu per kursi dengan rincian lengkap" },
-  { id: "tabel", label: "Tabel", tip: "Ringkasan padat satu baris per kursi" },
+  { id: "bagan_padat", label: "Bagan Padat", tip: "Pohon organisasi ringkas muat 1 layar (klik kursi untuk ubah/lihat tugas)" },
+  { id: "bagan", label: "Bagan Detail", tip: "Pohon organisasi lengkap dengan seluruh butir tanggung jawab" },
+  { id: "samping", label: "Pohon Samping", tip: "Bagan menyamping kiri ke kanan — cocok bila cabang banyak" },
+  { id: "grid", label: "Kartu Grid", tip: "Grid multi-kolom padat dikelompokkan per departemen" },
+  { id: "tabel", label: "Tabel Padat", tip: "Ringkasan spreadsheet satu baris per kursi" },
 ];
-const KUNCI_MODE = "mos_peta_peran_mode";
+const KUNCI_MODE = "mos_peta_peran_mode_v2";
+type StatusFilter = "ALL" | "ok" | "warn" | "bad";
 
 const statusKursi = (s: SeatNode): "warn" | "bad" | "ok" => (s.isVacant ? "warn" : s.hasIssue ? "bad" : "ok");
 const labelStatus = (s: SeatNode) => (s.isVacant ? "Kursi belum terisi" : s.hasIssue ? "Perlu tinjau kecocokan" : "Kecocokan peran lengkap");
@@ -32,23 +35,64 @@ function Penanda({ s }: { s: SeatNode }) {
   );
 }
 
-function Cabang({ s, onUbah }: { s: SeatNode; onUbah: (s: SeatNode) => void }) {
+function Cabang({ s, onUbah, padat }: { s: SeatNode; onUbah: (s: SeatNode) => void; padat?: boolean }) {
+  const [buka, setBuka] = useState(false);
   return (
     <li className="bn">
-      <div className={`kursi ${statusKursi(s)}`}>
-        <div className="kursi-nama">{s.name}</div>
-        <div className={`kursi-pemilik${s.isVacant ? " kosong" : ""}`}>{s.isVacant ? "Belum ada penanggung jawab" : s.owner}</div>
-        {s.department && <div className="kursi-dept">{s.department}</div>}
-        {s.roles.length > 0 && (
+      <div className={`kursi ${statusKursi(s)}${padat ? " padat" : ""}`}>
+        <div className="kursi-top">
+          <div className="kursi-nama">{s.name}</div>
+          {s.department && <span className="kursi-dept-pill">{s.department}</span>}
+        </div>
+        <div className={`kursi-pemilik${s.isVacant ? " kosong" : ""}`}>{s.isVacant ? "Belum terisi" : s.owner}</div>
+        {s.roles.length > 0 && (!padat || buka) && (
           <ol className="kursi-peran">{s.roles.map((r, i) => <li key={i}>{r}</li>)}</ol>
         )}
         <div className="kursi-kaki">
           <Penanda s={s} />
-          <button type="button" className="btn ghost" onClick={() => onUbah(s)} aria-label={`Ubah kursi ${s.name}`}>Ubah</button>
+          <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
+            {padat && s.roles.length > 0 && (
+              <button
+                type="button"
+                className="btn ghost kursi-mini-btn"
+                onClick={() => setBuka((v) => !v)}
+                title="Lihat rincian tugas"
+              >
+                {buka ? "Tutup" : `${s.roles.length} tugas`}
+              </button>
+            )}
+            <button type="button" className="btn ghost kursi-mini-btn" onClick={() => onUbah(s)} aria-label={`Ubah kursi ${s.name}`}>Ubah</button>
+          </div>
         </div>
       </div>
       {s.children && s.children.length > 0 && (
-        <ul className="bt">{s.children.map((c) => <Cabang key={c.id} s={c} onUbah={onUbah} />)}</ul>
+        <ul className="bt">{s.children.map((c) => <Cabang key={c.id} s={c} onUbah={onUbah} padat={padat} />)}</ul>
+      )}
+    </li>
+  );
+}
+
+function CabangSamping({ s, onUbah }: { s: SeatNode; onUbah: (s: SeatNode) => void }) {
+  return (
+    <li className="ht-node">
+      <div className={`kursi padat ht-card ${statusKursi(s)}`}>
+        <div className="kursi-top">
+          <div className="kursi-nama">{s.name}</div>
+          {s.department && <span className="kursi-dept-pill">{s.department}</span>}
+        </div>
+        <div className={`kursi-pemilik${s.isVacant ? " kosong" : ""}`}>{s.isVacant ? "Belum terisi" : s.owner}</div>
+        {s.roles.length > 0 && (
+          <div className="ht-roles" title={s.roles.join(" • ")}>
+            {s.roles.slice(0, 2).join(" · ")}{s.roles.length > 2 ? ` (+${s.roles.length - 2})` : ""}
+          </div>
+        )}
+        <div className="kursi-kaki">
+          <Penanda s={s} />
+          <button type="button" className="btn ghost kursi-mini-btn" onClick={() => onUbah(s)}>Ubah</button>
+        </div>
+      </div>
+      {s.children && s.children.length > 0 && (
+        <ul className="ht-children">{s.children.map((c) => <CabangSamping key={c.id} s={c} onUbah={onUbah} />)}</ul>
       )}
     </li>
   );
@@ -86,14 +130,15 @@ export default function RolesBoard({ data }: { data: RolesData }) {
   const [edit, setEdit] = useState<EditForm | null>(null);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const [mode, setMode] = useState<Mode>("bagan");
+  const [mode, setMode] = useState<Mode>("bagan_padat");
+  const [stFilter, setStFilter] = useState<StatusFilter>("ALL");
   const formRef = useRef<HTMLFormElement>(null);
 
   // Ingat pilihan mode di browser ini.
   useEffect(() => {
     try {
       const v = localStorage.getItem(KUNCI_MODE);
-      if (v === "bagan" || v === "daftar" || v === "tabel") setMode(v);
+      if (v === "bagan_padat" || v === "bagan" || v === "samping" || v === "grid" || v === "tabel") setMode(v);
     } catch {}
   }, []);
   const pilihMode = (m: Mode) => {
@@ -109,7 +154,17 @@ export default function RolesBoard({ data }: { data: RolesData }) {
   }, [edit?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const chart = data.chart;
-  const baris = flattenSeats(chart.tree || []);
+  const barisSemua = flattenSeats(chart.tree || []);
+  const baris = stFilter === "ALL" ? barisSemua : barisSemua.filter(({ node }) => statusKursi(node) === stFilter);
+  const deptGroups = Array.from(
+    baris.reduce((acc, item) => {
+      const key = item.node.department || "Pimpinan & Umum";
+      const arr = acc.get(key) || [];
+      arr.push(item);
+      acc.set(key, arr);
+      return acc;
+    }, new Map<string, { node: SeatNode; level: number }[]>())
+  );
 
   function mulaiUbah(s: SeatNode) {
     setMsg(null);
@@ -153,42 +208,33 @@ export default function RolesBoard({ data }: { data: RolesData }) {
 
   return (
     <>
-      <div className="grid tiles">
-        <div className="card tile">
-          <div className="n">{chart.stats.total}</div>
-          <div className="l">Total Kursi Peran</div>
+      <div className="role-exec-bar">
+        <div className="role-kpis">
+          <button type="button" className={`rk${stFilter === "ALL" ? " on" : ""}`} onClick={() => setStFilter("ALL")}>
+            <b>{chart.stats.total}</b><span>Total Kursi</span>
+          </button>
+          <button type="button" className={`rk ok${stFilter === "ok" ? " on" : ""}`} onClick={() => setStFilter(stFilter === "ok" ? "ALL" : "ok")}>
+            <b>{Math.max(0, chart.stats.total - chart.stats.vacant)}</b><span>Terisi</span>
+          </button>
+          <button type="button" className={`rk warn${stFilter === "warn" ? " on" : ""}`} onClick={() => setStFilter(stFilter === "warn" ? "ALL" : "warn")}>
+            <b>{chart.stats.vacant}</b><span>Kosong</span>
+          </button>
+          <button type="button" className={`rk bad${stFilter === "bad" ? " on" : ""}`} onClick={() => setStFilter(stFilter === "bad" ? "ALL" : "bad")}>
+            <b>{chart.stats.gwcIssue}</b><span>Perlu Tinjau</span>
+          </button>
         </div>
-        <div className="card tile">
-          <div className="n" style={{ color: "var(--ok)" }}>{Math.max(0, chart.stats.total - chart.stats.vacant)}</div>
-          <div className="l">Sudah Terisi</div>
-        </div>
-        <div className="card tile">
-          <div className="n" style={{ color: chart.stats.vacant > 0 ? "var(--warn)" : "var(--ok)" }}>{chart.stats.vacant}</div>
-          <div className="l">Kursi Kosong (Celah)</div>
-        </div>
-        <div className="card tile">
-          <div className="n" style={{ color: chart.stats.gwcIssue > 0 ? "var(--bad)" : "var(--ok)" }}>{chart.stats.gwcIssue}</div>
-          <div className="l">Perlu Tinjau Kecocokan</div>
+        <div className="role-exec-note muted">
+          1 kursi = 1 PIC · <Istilah id="gwc" ringkas />: <span className="gwc ok">P</span> Paham · <span className="gwc ok">M</span> Mau · <span className="gwc ok">K</span> Mampu
+          {chart.empty && (
+            <button type="button" className="btn" style={{ marginLeft: 10, padding: "4px 10px", fontSize: ".78rem" }} disabled={busy} onClick={() => kirim({ action: "seed" }, "Kerangka awal Peta Peran berhasil dibuat.")}>
+              {busy ? "Membuat..." : "Buat Kerangka Awal"}
+            </button>
+          )}
         </div>
       </div>
 
-      <section className="card block">
-        <h2>Prinsip <Istilah id="accountabilityChart" ringkas /> &amp; <Istilah id="delegateElevate" ringkas /></h2>
-        <p className="muted">
-          Satu kursi peran dipegang oleh satu penanggung jawab. Setiap kursi dinilai dengan <Istilah id="gwc" ringkas />:
-          <b> Paham Perannya</b>, <b>Mau Menjalaninya</b>, dan <b>Mampu &amp; Punya Waktu</b>.
-        </p>
-        {chart.empty && (
-          <div style={{ marginTop: 12 }}>
-            <button type="button" className="btn" disabled={busy} onClick={() => kirim({ action: "seed" }, "Kerangka awal Peta Peran berhasil dibuat.")}>
-              {busy ? "Membuat..." : "Buat Kerangka Awal Peta Peran"}
-            </button>
-          </div>
-        )}
-      </section>
-
       <div className="mode-bar no-print">
-        <div className="mode-judul" id="mode-peta-label">Tampilan</div>
+        <div className="mode-judul" id="mode-peta-label">Pilihan Tampilan</div>
         <div className="mode-pilih" role="radiogroup" aria-labelledby="mode-peta-label">
           {MODE.map((m) => (
             <button
@@ -204,9 +250,11 @@ export default function RolesBoard({ data }: { data: RolesData }) {
             </button>
           ))}
         </div>
-        <div className="mode-legenda muted">
-          Kecocokan peran: <span className="gwc ok">P</span> Paham · <span className="gwc ok">M</span> Mau · <span className="gwc ok">K</span> Mampu &amp; punya waktu
-        </div>
+        {stFilter !== "ALL" && (
+          <button type="button" className="btn ghost" style={{ padding: "4px 10px", fontSize: ".76rem" }} onClick={() => setStFilter("ALL")}>
+            Reset Filter ({baris.length}/{barisSemua.length})
+          </button>
+        )}
       </div>
 
       {edit && (
@@ -288,33 +336,80 @@ export default function RolesBoard({ data }: { data: RolesData }) {
         </form>
       )}
 
-      {mode === "bagan" && (
+      {(mode === "bagan_padat" || mode === "bagan") && (
         chart.tree && chart.tree.length > 0 ? (
-          <div className="bagan" tabIndex={0} aria-label="Bagan kursi peran, geser ke samping bila lebar">
-            <ul className="bt akar">{chart.tree.map((s) => <Cabang key={s.id} s={s} onUbah={mulaiUbah} />)}</ul>
+          <div className={`bagan${mode === "bagan_padat" ? " padat" : ""}`} tabIndex={0} aria-label="Bagan kursi peran, geser ke samping bila lebar">
+            <ul className="bt akar">{chart.tree.map((s) => <Cabang key={s.id} s={s} onUbah={mulaiUbah} padat={mode === "bagan_padat"} />)}</ul>
           </div>
         ) : (
           <div className="empty">Belum ada kursi peran.</div>
         )
       )}
 
+      {mode === "samping" && (
+        chart.tree && chart.tree.length > 0 ? (
+          <div className="bagan ht-wrap" tabIndex={0} aria-label="Bagan menyamping kiri ke kanan">
+            <ul className="ht-root">{chart.tree.map((s) => <CabangSamping key={s.id} s={s} onUbah={mulaiUbah} />)}</ul>
+          </div>
+        ) : (
+          <div className="empty">Belum ada kursi peran.</div>
+        )
+      )}
+
+      {mode === "grid" && (
+        deptGroups.length > 0 ? (
+          <div className="role-dept-stack">
+            {deptGroups.map(([dept, items]) => (
+              <section key={dept} className="role-dept-grp">
+                <div className="role-dept-head">
+                  <strong>{dept}</strong>
+                  <span>{items.length} kursi</span>
+                </div>
+                <div className="role-card-grid">
+                  {items.map(({ node: s }) => (
+                    <article className={`kursi padat grid-card ${statusKursi(s)}`} key={s.id}>
+                      <div className="kursi-top">
+                        <div className="kursi-nama">{s.name}</div>
+                        <span className={`chip ${statusKursi(s)}`} style={{ fontSize: ".68rem", padding: "1px 6px" }}>
+                          {s.isVacant ? "Kosong" : s.hasIssue ? "Tinjau" : "Cocok"}
+                        </span>
+                      </div>
+                      <div className={`kursi-pemilik${s.isVacant ? " kosong" : ""}`}>{s.isVacant ? "Belum ada penanggung jawab" : s.owner}</div>
+                      {s.roles.length > 0 && (
+                        <ol className="kursi-peran">{s.roles.map((r, i) => <li key={i}>{r}</li>)}</ol>
+                      )}
+                      <div className="kursi-kaki">
+                        <Penanda s={s} />
+                        <button type="button" className="btn ghost kursi-mini-btn" onClick={() => mulaiUbah(s)}>Ubah</button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div className="empty">Tidak ada kursi peran pada filter ini.</div>
+        )
+      )}
+
       {mode === "tabel" && (
         baris.length > 0 ? (
-          <div className="card tabel-peta">
+          <div className="card tabel-peta padat">
             <table>
               <thead>
-                <tr><th>Kursi peran</th><th>Penanggung jawab</th><th>Departemen</th><th>Tanggung jawab utama</th><th>Kecocokan</th><th>Status</th><th><span className="sr-only">Aksi</span></th></tr>
+                <tr><th>Kursi peran</th><th>Penanggung jawab</th><th>Departemen</th><th>Tanggung jawab utama</th><th>P·M·K</th><th>Status</th><th><span className="sr-only">Aksi</span></th></tr>
               </thead>
               <tbody>
                 {baris.map(({ node: s, level }) => (
                   <tr key={s.id}>
-                    <td style={{ paddingLeft: 12 + Math.min(level, 3) * 16 }}><b>{level > 0 ? "└ " : ""}{s.name}</b></td>
+                    <td style={{ paddingLeft: 10 + Math.min(level, 3) * 14 }}><b>{level > 0 ? "└ " : ""}{s.name}</b></td>
                     <td>{s.isVacant ? <span className="muted">Belum ada</span> : s.owner}</td>
                     <td>{s.department || <span className="muted">-</span>}</td>
                     <td className="muted">{s.roles.length ? s.roles.join(" · ") : "-"}</td>
                     <td><Penanda s={s} /></td>
-                    <td><span className={`chip ${statusKursi(s)}`}>{labelStatus(s)}</span></td>
-                    <td><button type="button" className="btn ghost" onClick={() => mulaiUbah(s)} aria-label={`Ubah kursi ${s.name}`}>Ubah</button></td>
+                    <td><span className={`chip ${statusKursi(s)}`}>{s.isVacant ? "Kosong" : s.hasIssue ? "Tinjau" : "Lengkap"}</span></td>
+                    <td><button type="button" className="btn ghost kursi-mini-btn" onClick={() => mulaiUbah(s)} aria-label={`Ubah kursi ${s.name}`}>Ubah</button></td>
                   </tr>
                 ))}
               </tbody>
@@ -324,37 +419,6 @@ export default function RolesBoard({ data }: { data: RolesData }) {
           <div className="empty">Belum ada kursi peran.</div>
         )
       )}
-
-      {mode === "daftar" && baris.map(({ node: s, level }) => (
-        <article className="card rock" key={s.id} style={{ marginLeft: Math.min(level * 20, 60) }}>
-          <div className="top">
-            <div>
-              <div className="judul">{s.name}</div>
-              <div className="muted meta">
-                <b>{s.owner}</b>
-                {s.department ? ` · ${s.department}` : ""}
-                {s.notes ? ` · ${s.notes}` : ""}
-              </div>
-            </div>
-            <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-              <span className={`chip ${s.isVacant ? "warn" : s.hasIssue ? "bad" : "ok"}`}>
-                {s.isVacant ? "Kursi belum terisi" : s.hasIssue ? "Perlu tinjau kecocokan" : "Kecocokan peran lengkap"}
-              </span>
-              <button type="button" className="btn ghost" onClick={() => mulaiUbah(s)}>Ubah</button>
-            </div>
-          </div>
-          {s.roles.length > 0 && (
-            <ul style={{ margin: "10px 0 0 18px", padding: 0 }}>
-              {s.roles.map((r, idx) => (
-                <li key={idx} className="muted" style={{ marginBottom: 4 }}>{r}</li>
-              ))}
-            </ul>
-          )}
-          <div className="muted meta" style={{ marginTop: 10 }}>
-            Cek Kecocokan Peran: Paham ({s.gwc.getSet ? (s.gwc.get ? "Ya" : "Belum") : "-"}) · Mau ({s.gwc.wantSet ? (s.gwc.want ? "Ya" : "Belum") : "-"}) · Kapasitas ({s.gwc.capacitySet ? (s.gwc.capacity ? "Ya" : "Belum") : "-"})
-          </div>
-        </article>
-      ))}
 
       {msg && <div className={`toast ${msg.ok ? "ok" : "err"}`} role="status">{msg.text}</div>}
     </>
