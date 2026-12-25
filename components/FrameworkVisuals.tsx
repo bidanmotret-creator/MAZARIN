@@ -654,7 +654,7 @@ export function FrameworkOnePageDiagram({
               <div className="fw-op-head"><span>1 · WHO / WHERE / WHEN</span><i className="fw-op-num">1</i></div>
               <strong>Audience &amp; Momentum</strong>
               <div className="fw-op-mini">
-                <span><b>WHO:</b> Pembeli &amp; daya beli · <b>WHERE:</b> Tempat audiens berkumpul</span>
+                <span><b>WHO:</b> Pembeli · <b>WHERE:</b> Tempat berkumpul · <b>WHEN:</b> Kalender + fase ideal CRM (HPL, Newborn 4–15 hr, usia layanan, anak ≥ 1 th)</span>
               </div>
               <div className="fw-op-pair">
                 <div className="fw-op-pill kolam"><b>ISI KOLAM</b><span>80% Traffic · 20% Profit</span></div>
@@ -762,8 +762,8 @@ export function FrameworkOnePageDiagram({
               <span className="fw-pipe-tag">1 · HULU</span>
               <strong>WHO · WHERE · WHEN</strong>
               <ul>
-                <li>Pembeli &amp; daya beli</li>
-                <li>Tempat audiens berkumpul</li>
+                <li>Pembeli &amp; tempat berkumpul</li>
+                <li>Kalender + fase ideal CRM (HPL, 4–15 hr, usia ≥ 1 th)</li>
                 <li>Isi Kolam (80/20) vs Panen (35/65)</li>
               </ul>
             </button>
@@ -825,7 +825,7 @@ export function FrameworkOnePageDiagram({
           <div className="fw-tree-lvl l3">
             <button type="button" className="fw-tree-box teal" onClick={() => onJump("klien", "fw-sec-bdm")}>
               <b>A. FONDASI HULU (#1–#2)</b>
-              <span>WHO (pembeli) · WHERE (tempat kumpul) · WHEN (Isi Kolam vs Panen)</span>
+              <span>WHO (pembeli) · WHERE (tempat kumpul) · WHEN (Kalender + fase ideal CRM: HPL, 4–15 hr, usia layanan, anak ≥ 1 th)</span>
               <span>Offer 4 unsur + Rumus BDM → <b>◆ Gerbang Margin &gt; 0</b></span>
             </button>
             <button type="button" className="fw-tree-box purple" onClick={() => onJump("matriks", "fw-sec-kuadran")}>
@@ -866,7 +866,7 @@ export function FrameworkOnePageDiagram({
               <tr>
                 <td><span className="fw-tb-tag teal">Lapis 1</span></td>
                 <td><b>WHO · WHERE · WHEN</b></td>
-                <td>Target pembeli &amp; daya beli, tempat audiens berkumpul (online/offline), saklar Isi Kolam (80/20) vs Panen (35/65).</td>
+                <td>Target pembeli &amp; daya beli, tempat audiens berkumpul (online/offline), &amp; momentum 2 dimensi: kalender/event + kondisi ideal pelanggan di CRM (HPL dekat, Newborn 4–15 hr, fase umur layanan, anak ≥ 1 th).</td>
                 <td>Peta audiens &amp; porsi fokus fase jelas.</td>
                 <td><button type="button" className="btn ghost fw-tb-btn" onClick={() => onJump("klien", "fw-sec-bdm")}>Buka</button></td>
               </tr>

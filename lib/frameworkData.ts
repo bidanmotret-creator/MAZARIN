@@ -129,10 +129,10 @@ export const MENTOR_TOUR_STEPS: MentorTourStep[] = [
   },
   {
     no: 4,
-    judul: "Saklar Momentum: Isi Kolam vs Panen",
+    judul: "Saklar Momentum: Kalender Event + Kondisi Ideal Pelanggan",
     pesanMentor:
-      "Jangan menuntut omzet besar saat kolam masih kering! Sebelum menyusun campaign, putuskan dulu periode minggu ini fokus Isi Kolam (TOFU+MOFU = Traffic) atau Panen (BOFU+Repeat = Profit).",
-    aksi: "Coba ubah Saklar Momentum di tab Matriks Campaign.",
+      "Fase momentum bukan hanya soal tanggal kalender atau event musiman, tetapi juga kondisi ideal dari info pelanggan tervalidasi di CRM — mis. Aqiqah yang mendekati HPL lebih prioritas Panen, Newborn usia 4–15 hari, tiap layanan Baby Spa sesuai fase umurnya, hingga Bento for Kids mulai usia 1 tahun. Yang belum masuk fase idealnya dirawat di Isi Kolam (TOFU+MOFU), yang sudah masuk fase ideal langsung diprioritaskan Panen (BOFU+Repeat).",
+    aksi: "Coba ubah Saklar Momentum & cek tabel kondisi ideal pelanggan di tab Matriks Campaign.",
     targetTab: "matriks",
     targetId: "fw-sec-momentum",
     tombolLabel: "Buka Saklar Momentum ↓",
@@ -196,10 +196,10 @@ export const PERBAIKAN_CORETAN: PerbaikanItem[] = [
   },
   {
     no: 3,
-    temuan: "WHEN (waktu/momentum) di Audience belum tersambung langsung ke porsi TOFU–MOFU–BOFU–Repeat.",
+    temuan: "WHEN (waktu/momentum) di Audience belum tersambung ke porsi TOFU–MOFU–BOFU–Repeat dan baru dilihat dari sisi kalender.",
     perbaikan:
-      "Ditambahkan Saklar Momentum ('Fase Isi Kolam' vs 'Fase Panen') yang langsung menghubungkan WHEN dengan prioritas Traffic vs Profit.",
-    dampak: "Ekspektasi pemilik bisnis terjaga—tahu kapan waktunya isi kolam dan kapan waktunya panen omzet.",
+      "Ditambahkan Saklar Momentum 2 Dimensi ('Fase Isi Kolam' vs 'Fase Panen') berbasis (a) Kalender/Event eksternal DAN (b) Kondisi Ideal Pelanggan Tervalidasi di CRM (HPL, usia bayi 4–15 hr, fase umur layanan, anak ≥ 1 th).",
+    dampak: "Tim tahu kapan mengisi kolam dan kapan memprioritaskan follow-up/panen pada prospek yang sedang berada di jendela kebutuhan paling siap beli.",
   },
   {
     no: 4,
@@ -271,7 +271,7 @@ export const KLIEN_NYATA: KlienFramework[] = [
       who: "Bunda sibuk (ibu bekerja / rumah tangga) dengan anak usia sekolah/balita + calon mitra (Reseller/Agen/Affiliate).",
       whereChannel: "Online: Instagram (@bento.forkids), Threads, grup WA wali murid & komunitas parenting, rujukan sesama orang tua.",
       whereLocation: "Offline: Lingkungan sekolah TK/PAUD/SD, komite kelas, pengajian/arisan ibu muda, & komunitas reseller/usaha rumahan di Bandar Lampung.",
-      whenMomentum: "Hari sekolah aktif, awal bulan, masa masuk sekolah (Juli & Januari), dan malam hari saat Bunda bingung menu besok.",
+      whenMomentum: "Kondisi ideal pelanggan: anak mulai usia 1 tahun (transisi makanan keluarga, PAUD–TK–SD, fase GTM). Kalender/event: hari sekolah aktif, awal bulan, masuk sekolah (Juli & Januari), & malam hari saat Bunda bingung menu besok.",
     },
     product: {
       benefit: "Anak lahap makan tanpa drama GTM, Bunda hemat waktu masak pagi di bawah 10 menit.",
@@ -314,7 +314,7 @@ export const KLIEN_NYATA: KlienFramework[] = [
       who: "Bunda hamil, ibu menyusui, dan ibu dengan bayi baru lahir/balita yang butuh kenyamanan & keamanan.",
       whereChannel: "Online: Instagram, Threads, grup WA ibu hamil/newborn, pencarian Google Maps seputar perawatan ibu & bayi.",
       whereLocation: "Offline: RSIA & klinik bersalin, praktik bidan & dokter anak, posyandu, kelas senam hamil/laktasi, & perumahan keluarga muda.",
-      whenMomentum: "Masa kehamilan trimester akhir, pasca-melahirkan (newborn), saat bayi rewel/susah tidur, atau ASI seret.",
+      whenMomentum: "Kondisi ideal per fase layanan: ibu hamil trimester 2–3 (prenatal/kelas persalinan), bayi newborn usia 4–15 hari (prioritas Paket Newborn 3 Hari), ibu nifas/awal menyusui (laktasi), bayi 1–12 bln (pijat/baby spa), anak > 1 th (kids spa/bapil). Kalender: isi slot Sen–Kam & awal bulan.",
     },
     product: {
       benefit: "Ibu lebih rileks, tubuh lega, bayi tidur lebih nyenyak tanpa repot antre lama.",
@@ -353,7 +353,7 @@ export const KLIEN_NYATA: KlienFramework[] = [
       who: "Ayah/Bunda yang sedang menanti kelahiran (HPL ≤ 45 hari) atau baru memiliki bayi dan ingin aqiqah syari tanpa ribet.",
       whereChannel: "Online: Instagram, Threads, Website Quiz & Undangan Digital, grup WA persiapan lahiran/parenting Islami.",
       whereLocation: "Offline: RSIA/klinik kandungan & bidan (ibu hamil trimester 3), majelis taklim keluarga muda, perumahan Muslim, & lingkungan keluarga besar.",
-      whenMomentum: "Menjelang HPL (Tabungan & Tester), pasca-kelahiran (H+7 s/d H+40), dan momen aqiqah keluarga.",
+      whenMomentum: "Kondisi ideal pelanggan: prioritas Panen saat HPL makin dekat (H-45 s/d H+7 lahiran → Free Test Food & booking) dan pasca-lahiran H+7 s/d H+40; hamil muda / HPL jauh → Isi Kolam (Undangan Digital & Tabungan Aqiqah).",
     },
     product: {
       benefit: "Ibadah aqiqah tenang & syari, masakan gurih tidak bau prengus, seluruh urusan beres sampai nasi kotak siap bagi.",
@@ -396,7 +396,7 @@ export const KLIEN_NYATA: KlienFramework[] = [
       who: "Keluarga, pasangan suami-istri (halal), ibu-anak, sahabat/bestie sesama jenis, ibu hamil (maternity), & grup komunitas/sekolah.",
       whereChannel: "Online: Instagram (@arutarastudio & @selfphotostudio.lpg), TikTok, Threads, grup WA kelas/angkatan/komunitas, Google Maps.",
       whereLocation: "Offline: Sekolah SMA/SMP & kampus, komunitas geng sahabat/ekskul, klinik kandungan (maternity), pengajian & perumahan keluarga muda.",
-      whenMomentum: "Liburan sekolah, akhir pekan, momen keluarga/maternity, dan slot hari kerja (Senin–Kamis) yang perlu diisi.",
+      whenMomentum: "Kondisi ideal pelanggan: ibu hamil trimester 3 (maternity), ulang tahun anak, kumpul keluarga/sahabat, & wisuda. Kalender: liburan sekolah, akhir pekan, serta pengisian slot hari kerja (Senin–Kamis).",
     },
     product: {
       benefit: "Abadikan momen hangat keluarga/sahabat secara privat, nyaman, bebas canggung, dan hasil foto rapi.",

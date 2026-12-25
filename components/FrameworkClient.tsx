@@ -231,7 +231,7 @@ export default function FrameworkClient() {
       kode: "LAPIS 1 · WHO / WHERE / WHEN",
       judul: "AUDIENCE & MOMENTUM",
       warna: "teal",
-      isi: "WHO (pembeli utama) · WHERE (tempat audiens berkumpul & berada — online/offline) · WHEN (Saklar Isi Kolam vs Panen).",
+      isi: "WHO (pembeli utama) · WHERE (tempat audiens berkumpul & berada — online/offline) · WHEN (momentum 2 dimensi: kalender/event + kondisi ideal pelanggan di CRM seperti HPL, Newborn 4–15 hr, fase umur layanan, anak ≥ 1 th).",
       tujuanTab: "klien" as MainTab,
       tujuanLabel: "Lihat Contoh Audience Klien",
     },
@@ -726,8 +726,11 @@ export default function FrameworkClient() {
       {tab === "matriks" && (
         <div className="kit-stack">
           <section id="fw-sec-momentum" className="card kit-card fw-scroll-target">
-            <div className="kit-step-kicker">Saklar Momentum · Periode Ini Kolamnya Perlu Diisi atau Dipanen?</div>
+            <div className="kit-step-kicker">Saklar Momentum 2 Dimensi · Kalender Event + Kondisi Ideal Pelanggan Tervalidasi (CRM)</div>
             <h2>Pilih Fase Momentum Saat Ini</h2>
+            <p className="muted kit-desc" style={{ marginTop: 4 }}>
+              Fase momentum ditentukan dari <strong>dua sinyal</strong>: (1) <strong>Kalender &amp; Event</strong> (gajian, libur, musim belanja), dan (2) <strong>Kondisi Ideal / Fase Hidup Pelanggan di CRM</strong> — sehingga CS &amp; iklan memprioritaskan prospek yang jendela kebutuhannya paling dekat.
+            </p>
             <div className="fw-momentum-grid fw-mt no-print">
               <button
                 type="button"
@@ -739,7 +742,7 @@ export default function FrameworkClient() {
                 }}
               >
                 <strong>Fase Isi Kolam (Fokus TRAFFIC)</strong>
-                <span>Jelang musim belanja / akun baru — perbesar TOFU &amp; MOFU.</span>
+                <span>Belum masuk fase ideal (mis. hamil muda/HPL jauh, anak &lt; 1 th, akun baru) — perbesar TOFU &amp; MOFU + rawat data CRM.</span>
               </button>
               <button
                 type="button"
@@ -751,11 +754,50 @@ export default function FrameworkClient() {
                 }}
               >
                 <strong>Fase Panen (Fokus PROFIT)</strong>
-                <span>Gajian / momen ramai / kolam hangat penuh — perbesar BOFU &amp; REPEAT.</span>
+                <span>Masuk kondisi ideal (HPL dekat, Newborn 4–15 hr, anak ≥ 1 th, usia layanan pas) atau momen gajian/event — perbesar BOFU &amp; REPEAT.</span>
               </button>
             </div>
 
             <FunnelMomentumChart mode={momentum} />
+
+            <div className="fw-op-table-wrap fw-mt">
+              <table className="fw-op-table">
+                <thead>
+                  <tr>
+                    <th>Bisnis / Layanan</th>
+                    <th>Data Wajib di CRM (Kualifikasi CS)</th>
+                    <th>Masih Isi Kolam (Rawat &amp; Edukasi)</th>
+                    <th>Kondisi Ideal → Prioritas Panen</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>Elfatih Farm (Aqiqah)</b></td>
+                    <td>HPL / tanggal lahir bayi</td>
+                    <td>Hamil muda (HPL &gt; 45 hari) → Undangan Digital &amp; Tabungan</td>
+                    <td><b>Mendekati HPL (≤ 45 hr) s/d H+40 lahiran</b> → Free Test Food &amp; booking</td>
+                  </tr>
+                  <tr>
+                    <td><b>Asiyah (Newborn &amp; Baby Spa)</b></td>
+                    <td>Usia kehamilan / tanggal lahir bayi–anak</td>
+                    <td>Hamil awal / baru tanya-tanya → Edukasi &amp; katalog</td>
+                    <td><b>Newborn lahir 4–15 hari</b> (Paket 3 Hari); tiap layanan sesuai fase umur (bumil TM 2–3, laktasi nifas, bayi 1–12 bln, anak &gt; 1 th)</td>
+                  </tr>
+                  <tr>
+                    <td><b>Bento for Kids</b></td>
+                    <td>Usia anak &amp; jenjang sekolah</td>
+                    <td>Bayi &lt; 1 tahun → Edukasi nutrisi &amp; persiapan makan</td>
+                    <td><b>Anak mulai 1 tahun</b> (makan keluarga, PAUD/TK/SD, fase GTM) → paket lauk rutin</td>
+                  </tr>
+                  <tr>
+                    <td><b>Arutara Studio &amp; Lainnya</b></td>
+                    <td>Tanggal momen / usia kehamilan / rencana acara</td>
+                    <td>Belum ada tanggal acara → Simpan ide &amp; inspirasi gaya</td>
+                    <td><b>Hamil TM 3 (maternity), jelang ultah/kumpul keluarga/wisuda</b> → kunci slot</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             <div className="fw-filter-row fw-mt no-print">
               <div className="fw-filter-group">
