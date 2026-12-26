@@ -2,7 +2,7 @@ import type { IdIstilah } from "@/lib/glossary";
 
 export type MenuKey =
   | "home" | "scorecard" | "input" | "daily" | "meeting" | "rocks"
-  | "vto" | "issues" | "todo" | "roles" | "framework" | "kit" | "dokumen" | "account";
+  | "vto" | "issues" | "todo" | "roles" | "framework" | "teori" | "kit" | "dokumen" | "account";
 
 export type MenuItem = {
   key: MenuKey;
@@ -28,6 +28,7 @@ export const MENU: MenuItem[] = [
   { key: "todo", href: "/to-do", label: "Tugas 7 Hari", istilah: "todo", emoji: "\u2705", text: "Tugas 7 hari, lengkap dengan penanggung jawab dan tenggat.", kartu: true },
   { key: "roles", href: "/accountability-chart", label: "Peta Peran", istilah: "accountabilityChart", emoji: "\u{1F465}", text: "Siapa memegang peran apa, satu peran satu penanggung jawab.", kartu: true },
   { key: "framework", href: "/framework", label: "Framework", emoji: "\u{1F9E9}", text: "Formula Winning Marketing 5W+1H, 3 Posisi Mazarin, contoh 4 klien, & matriks 2×2.", kartu: true },
+  { key: "teori", href: "/pustaka-teori", label: "Pustaka Teori", emoji: "\u{1F4DA}", text: "33 hukum empiris jurnal marketing, 15 grafik warna, & kisah studi kasus bisnis aktif.", kartu: true },
   { key: "kit", href: "/kit-klien", label: "Kit Klien", emoji: "\u{1F4CB}", text: "4 dokumen fondasi, marketing plan, dan pitch deck (ramah HP).", kartu: true },
   { key: "dokumen", href: "/dokumen-internal", label: "Dokumen", emoji: "\u{1F4C2}", text: "Kumpulan panduan SOP, kartu skor, & alur lead internal (21–22 Des).", kartu: true },
   { key: "account", href: "/akun", label: "Akun" },
