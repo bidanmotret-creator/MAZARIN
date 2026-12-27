@@ -16,6 +16,7 @@ import {
   AGENCY_TIERS,
   AGENCY_UPGRADES,
   AI_POD_ROLES,
+  KISAH_AGENCY_LIST,
   ROADMAP_90_HARI,
 } from "@/lib/agencyBlueprintData";
 
@@ -555,21 +556,78 @@ export default function TeoriClient({
         <section className="pt-agency-wrap">
           <div className="card pt-agency-banner">
             <span className="pt-agency-kicker">
-              🚀 RISET INDUSTRI 2025–2026 · MCKINSEY · GARTNER · FORRESTER · MULTIPLY · GROWTHSPREE
+              🚀 RINGKASAN RISET AGENSI AI TERBAIK (2025–2026) · BAHASA PRAKTIS UNTUK MAZARIN
             </span>
-            <h2>Blueprint AI-Native Performance Marketing Agency untuk Mazarin Digital</h2>
+            <h2>Cara Membangun Agensi AI yang Mahal, Ramping &amp; Susah Ditiru</h2>
             <p className="muted">
-              Peringatan Forrester: 9 dari 10 agensi memakai AI hanya untuk pangkas biaya produksi konten
-              (berujung perang harga). Pemenangnya beralih ke <strong>SaaS-Enabled Agency (SEA)</strong>{" "}
-              dengan sistem operasi sendiri, kecepatan eksperimen (<em>Creative Velocity</em>), dan atribusi
-              sampai kasir.
+              Menurut riset <strong>Forrester, McKinsey, dan Gartner</strong>: 9 dari 10 agensi memakai
+              AI hanya supaya bisa bikin konten lebih murah — akhirnya terjebak perang harga karena
+              klien bisa prompt sendiri. Agensi pemenang tidak lagi menjual &ldquo;tenaga admin&rdquo;,
+              melainkan <strong>menanamkan sistem kerja &amp; mesin penjualan</strong> (seperti MOS) langsung
+              ke bisnis klien.
             </p>
+
+            <div className="pt-compare-grid">
+              <div className="pt-cmp bad">
+                <strong>❌ Cara Agensi Lama (Makin Sulit Untung)</strong>
+                <p>
+                  Jual paket &ldquo;12 desain + kelola iklan&rdquo;, tambah klien harus tambah banyak
+                  karyawan, ukuran sukses cuma klik/chat murah, klien gampang keluar setelah 2 bulan.
+                </p>
+              </div>
+              <div className="pt-cmp ok">
+                <strong>✅ Cara Agensi AI Modern (Arah Mazarin)</strong>
+                <p>
+                  Pasang sistem kerja MOS + sambungkan iklan ke WA &amp; kasir, tim inti cukup 3 orang
+                  dibantu 16 asisten AI, fokus pada kecepatan menemukan iklan pemenang &amp; omzet lunas.
+                </p>
+              </div>
+            </div>
+
             <AgencyPodLoopSvg />
+          </div>
+
+          {/* Cerita Contoh & Studi Kasus Nyata */}
+          <div className="pt-agency-sec">
+            <h3>📖 3 Cerita Contoh &amp; Studi Kasus (Biar Langsung Kebayang Cara Kerjanya)</h3>
+            <div className="pt-upg-list">
+              {KISAH_AGENCY_LIST.map((k) => (
+                <article
+                  key={k.id}
+                  className="pt-story-panel"
+                  style={{
+                    borderLeftColor: k.warna,
+                    background: `linear-gradient(135deg, ${k.warnaSoft} 0%, #FFFFFF 60%)`,
+                  }}
+                >
+                  <div className="pt-story-head">
+                    <span className="pt-story-kicker" style={{ color: k.warna }}>
+                      {k.emoji} {k.nomor} · {k.labelTopik.toUpperCase()}
+                    </span>
+                    <h3>&ldquo;{k.judul}&rdquo;</h3>
+                  </div>
+                  <p className="pt-story-scene">{k.adegan}</p>
+                  <div className="pt-compare-grid">
+                    <div className="pt-cmp bad">
+                      <strong>❌ Jebakan Agensi Lama</strong>
+                      <p>{k.caraLama}</p>
+                    </div>
+                    <div className="pt-cmp ok">
+                      <strong>✅ Cara Agensi AI Mazarin</strong>
+                      <p>{k.caraMazarin}</p>
+                    </div>
+                  </div>
+                  <div className="pt-hipotesis">
+                    <strong>💡 Pelajaran Inti:</strong> {k.pelajaranInti}
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
 
           {/* 4 Lapis Layanan & Harga */}
           <div className="pt-agency-sec">
-            <h3>1. Desain 4 Lapis Layanan &amp; Struktur Harga (Anti-Tergerus Margin)</h3>
+            <h3>1. Cara Menyusun 4 Tahap Layanan &amp; Harga (Supaya Untung Tidak Bocor)</h3>
             <div className="pt-tier-grid">
               {AGENCY_TIERS.map((t) => (
                 <div
@@ -585,13 +643,13 @@ export default function TeoriClient({
                   </span>
                   <h4>{t.nama}</h4>
                   <p>
-                    <strong>Pola Global:</strong> {t.polaGlobal}
+                    <strong>Kenapa penting:</strong> {t.kenapaPenting}
                   </p>
                   <p>
-                    <strong>Model Tagih:</strong> {t.modelTagih}
+                    <strong>Cara menagih:</strong> {t.caraTagih}
                   </p>
                   <div className="pt-tier-maz" style={{ background: t.warnaSoft, borderColor: t.warna }}>
-                    <strong style={{ color: t.warna }}>Adaptasi Mazarin:</strong> {t.adaptasiMazarin}
+                    <strong style={{ color: t.warna }}>Bentuknya di Mazarin:</strong> {t.contohDiMazarin}
                   </div>
                 </div>
               ))}
@@ -600,7 +658,7 @@ export default function TeoriClient({
 
           {/* AI-Native Pod */}
           <div className="pt-agency-sec">
-            <h3>2. Struktur Tim AI-Native Pod (3 Manusia + Swarm Agen MOS = Kapasitas 10–15 Orang)</h3>
+            <h3>2. Bentuk Tim Ramping: 3 Orang Inti + 16 Asisten AI (Setara Tim 10–15 Orang)</h3>
             <div className="pt-pod-grid">
               {AI_POD_ROLES.map((r) => (
                 <div
@@ -612,9 +670,9 @@ export default function TeoriClient({
                     <strong>{r.peran}</strong>
                     <span style={{ background: r.warna }}>{r.badge}</span>
                   </div>
-                  <p>{r.fokusManusia}</p>
+                  <p>{r.tugasHarianManusia}</p>
                   <div className="pt-pod-chips">
-                    {r.dukunganSwarm.map((sk) => (
+                    {r.dibantuOleh.map((sk) => (
                       <code key={sk}>{sk}</code>
                     ))}
                   </div>
@@ -625,7 +683,7 @@ export default function TeoriClient({
 
           {/* 7 Upgrade Prioritas */}
           <div className="pt-agency-sec">
-            <h3>3. Tujuh Upgrade Prioritas Tinggi untuk Diadopsi Mazarin</h3>
+            <h3>3. Tujuh Perbaikan Paling Berdampak untuk Mazarin Sekarang</h3>
             <div className="pt-upg-list">
               {AGENCY_UPGRADES.map((u) => (
                 <div key={u.judul} className="card pt-upg-card">
@@ -637,12 +695,12 @@ export default function TeoriClient({
                   </div>
                   <div className="pt-compare-grid">
                     <div className="pt-cmp bad">
-                      <strong>⚠️ Masalah yang Diselesaikan</strong>
-                      <p>{u.masalahLama}</p>
+                      <strong>⚠️ Masalah yang Terjadi Sekarang</strong>
+                      <p>{u.masalahSekarang}</p>
                     </div>
                     <div className="pt-cmp ok">
-                      <strong>✅ Cara Terapkan di Mazarin</strong>
-                      <p>{u.caraMazarin}</p>
+                      <strong>✅ Langkah Praktis di Mazarin</strong>
+                      <p>{u.langkahDiMazarin}</p>
                     </div>
                   </div>
                 </div>
@@ -652,7 +710,7 @@ export default function TeoriClient({
 
           {/* Roadmap 90 Hari */}
           <div className="pt-agency-sec">
-            <h3>4. Roadmap Adopsi 90 Hari (Realistis dari Kapasitas Saat Ini)</h3>
+            <h3>4. Urutan Kerja 90 Hari (Pelan, Nyata, Tidak Bikin Kewalahan)</h3>
             <div className="pt-road-grid">
               {ROADMAP_90_HARI.map((rm) => (
                 <div

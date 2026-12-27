@@ -501,17 +501,17 @@ export const GALERI_GRAFIK: { key: VisualKey; judul: string; ringkas: string; pi
 
 export function AgencyPodLoopSvg() {
   const nodes = [
-    { n: "1", t: "Unified Data Layer", sub: "Ads + CRM + Kasir + WA", c: "#0284C7", x: 14 },
-    { n: "2", t: "Swarm Agen AI", sub: "16 Skill + 33 Hukum", c: "#7C3AED", x: 184 },
-    { n: "3", t: "Guardrail 0-Token", sub: "Anti-Slop & Kamus", c: "#059669", x: 354 },
-    { n: "4", t: "Human Gate (HITL)", sub: "1-Klik OK · Risiko", c: "#EA580C", x: 524 },
-    { n: "5", t: "Deploy & CAPI Loop", sub: "Sinyal Lunas → Meta", c: "#D97706", x: 694 },
+    { n: "1", t: "Kumpul Data Asli", sub: "Iklan + Chat WA + Kasir", foot: "Bukan tebakan", c: "#0284C7", x: 14 },
+    { n: "2", t: "Asisten AI Bekerja", sub: "16 Skill + 33 Hukum", foot: "Buat draf cepat", c: "#7C3AED", x: 184 },
+    { n: "3", t: "Cek Otomatis", sub: "Cek kata & aturan", foot: "Gratis / 0 token", c: "#059669", x: 354 },
+    { n: "4", t: "Ketuk OK Manusia", sub: "1 layar persetujuan", foot: "Anda tetap kendali", c: "#EA580C", x: 524 },
+    { n: "5", t: "Tayang & Belajar", sub: "Data lunas → Meta", foot: "Makin lama makin tajam", c: "#D97706", x: 694 },
   ];
   return (
-    <svg viewBox="0 0 850 165" className="pt-svg" role="img" aria-label="Alur Closed-Loop Event-Driven AI-Native Agency OS 5 tahap">
+    <svg viewBox="0 0 850 165" className="pt-svg" role="img" aria-label="Cara kerja mesin agensi AI dalam 5 langkah yang berputar otomatis dengan kendali manusia">
       <rect x="0" y="0" width="850" height="165" rx="14" fill="#0F2A3D" />
-      <text x="18" y="25" fontSize="11.5" fontWeight="800" fill="#FDE68A" letterSpacing="0.06em">
-        CLOSED-LOOP EVENT-DRIVEN AGENCY OS (AI-NATIVE POD: 3 MANUSIA + SWARM AGEN MOS)
+      <text x="18" y="25" fontSize="11.5" fontWeight="800" fill="#FDE68A" letterSpacing="0.04em">
+        CARA KERJA MESIN AGENSI AI: 5 LANGKAH BERPUTAR (TIM RAMPING 3 ORANG + 16 ASISTEN AI)
       </text>
       {nodes.map((nd, idx) => (
         <g key={nd.n}>
@@ -526,8 +526,8 @@ export function AgencyPodLoopSvg() {
           <text x={nd.x + 12} y="88" fontSize="9.3" fontWeight="600" fill="rgba(255,255,255,0.92)">
             {nd.sub}
           </text>
-          <text x={nd.x + 12} y="104" fontSize="8.2" fill="rgba(255,255,255,0.78)">
-            {idx === 3 ? "Kendali Manusia Penuh" : idx === 4 ? "Balik ke Tahap #1" : "Event-Driven Otomatis"}
+          <text x={nd.x + 12} y="104" fontSize="8.3" fill="rgba(255,255,255,0.82)">
+            {nd.foot}
           </text>
           {idx < nodes.length - 1 && (
             <text x={nd.x + 156} y="84" textAnchor="middle" fontSize="18" fontWeight="900" fill="#34D399">
@@ -538,9 +538,9 @@ export function AgencyPodLoopSvg() {
       ))}
       <path d="M 765 118 L 765 142 L 85 142 L 85 120" fill="none" stroke="#34D399" strokeWidth="2.5" strokeDasharray="6 4" />
       <polygon points="85,116 79,126 91,126" fill="#34D399" />
-      <rect x="278" y="131" width="294" height="20" rx="10" fill="#065F46" stroke="#34D399" />
+      <rect x="242" y="131" width="366" height="20" rx="10" fill="#065F46" stroke="#34D399" />
       <text x="425" y="144" textAnchor="middle" fontSize="9.3" fontWeight="800" fill="#D1FAE5">
-        TELEMETRI 24–72 JAM &amp; H+30 MENGALIR BALIK OTOMATIS KE DATA LAYER
+        HASIL 24–72 JAM &amp; KASIR BULANAN MASUK BALIK KE LANGKAH #1 OTOMATIS
       </text>
     </svg>
   );

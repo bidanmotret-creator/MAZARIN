@@ -545,7 +545,7 @@ export default function FrameworkClient() {
             </div>
 
             <div className="fw-theory-bar no-print">
-              <span>📚 <strong>Landasan Industri &amp; Model Bisnis:</strong> Lihat bagaimana 3 Posisi ini diterjemahkan menjadi 4 Lapis Harga &amp; Struktur Tim AI-Native Pod.</span>
+              <span>📚 <strong>Model Bisnis &amp; Tim Agensi AI:</strong> Lihat bagaimana 3 Posisi ini diubah jadi 4 Tahap Layanan dan Tim Ramping 3 Orang + Asisten AI.</span>
               <Link className="fw-theory-link purple" href="/pustaka-teori?mode=agency">
                 🏢 Buka Blueprint AI Agency →
               </Link>
@@ -1054,7 +1054,7 @@ export default function FrameworkClient() {
                   Buka Kartu Skor Kolom Tanggal (Harian/Mgg/Bln) ↗
                 </a>
                 <Link className="fw-theory-link purple no-print" href="/pustaka-teori?mode=agency">
-                  🏢 AI-Native Pod (3 Manusia + Swarm) →
+                  🏢 Tim Ramping 3 Orang + 16 Asisten AI →
                 </Link>
                 <div className="fw-prog-pill">
                   <strong>{selesaiChecklist}/{totalChecklist}</strong> ({persenChecklist}%)
