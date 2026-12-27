@@ -1175,3 +1175,37 @@ li.bn:first-child::after { border-radius: 8px 0 0 0; }
 @media (max-width: 860px) {
   .pt-tier-grid, .pt-pod-grid, .pt-road-grid { grid-template-columns: 1fr; }
 }
+
+/* Tautan Silang Framework <-> Pustaka Teori */
+.pt-kicker-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.pt-kicker-row .pt-kicker { margin-bottom: 0; }
+.pt-back-fw {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: .76rem; font-weight: 800; color: #FFFFFF;
+  background: rgba(29, 158, 117, 0.35); border: 1px solid rgba(110, 231, 183, 0.55);
+  padding: 4px 12px; border-radius: 999px; transition: background .15s;
+}
+.pt-back-fw:hover { background: rgba(29, 158, 117, 0.65); }
+
+.fw-theory-hero-btn {
+  background: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%) !important;
+  color: #FFFFFF !important;
+}
+.fw-theory-bar {
+  margin-top: 14px; padding: 11px 14px; border-radius: 11px;
+  background: linear-gradient(90deg, #F5F3FF 0%, #ECFDF5 100%);
+  border: 1px solid #DDD6FE; display: flex; justify-content: space-between;
+  align-items: center; gap: 10px; flex-wrap: wrap; font-size: .83rem; color: #1E293B;
+}
+.fw-theory-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.fw-theory-link {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 999px; font-size: .79rem; font-weight: 800;
+  color: #FFFFFF; white-space: nowrap; transition: filter .15s, transform .12s;
+}
+.fw-theory-link:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.fw-theory-link.purple { background: linear-gradient(135deg, #7C3AED 0%, #9333EA 100%); }
+.fw-theory-link.blue { background: linear-gradient(135deg, #0284C7 0%, #2563EB 100%); }
+.fw-theory-link.emerald { background: linear-gradient(135deg, #059669 0%, #10B981 100%); }
+.fw-theory-link.teal { background: linear-gradient(135deg, #0D9488 0%, #0284C7 100%); }
+.fw-theory-link.amber { background: linear-gradient(135deg, #D97706 0%, #EA580C 100%); }

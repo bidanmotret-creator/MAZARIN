@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   FrameworkOnePageDiagram,
@@ -46,6 +47,14 @@ function quadrantLabel(q: QuadrantKey): { nama: string; aksi: string; cls: strin
   if (q === "FILL_IN")
     return { nama: "3. Fill-Ins", aksi: "Low Cost · Low Value — OPSIONAL / TAMBALAN", cls: "q-fill" };
   return { nama: "4. Money Pits", aksi: "High Cost · Low Value — HINDARI / MATIKAN", cls: "q-pit" };
+}
+
+function bisnisQueryDariKode(kode: string): string {
+  if (kode === "ASY") return "ASIYAH";
+  if (kode === "BFK") return "BENTO";
+  if (kode === "ELF") return "ELFATIH";
+  if (kode === "BM") return "STUDIO";
+  return "MAZARIN";
 }
 
 function posisiBadgeClass(p: PosisiMazarin): string {
@@ -315,6 +324,9 @@ export default function FrameworkClient() {
               >
                 Diagram 1 Lembar ↗
               </a>
+              <Link className="btn fw-theory-hero-btn" href="/pustaka-teori?mode=galeri">
+                📚 Bukti Ilmiah (33 Hukum &amp; 15 Grafik) →
+              </Link>
               <button
                 type="button"
                 className="btn ghost"
@@ -531,6 +543,13 @@ export default function FrameworkClient() {
                 </div>
               ))}
             </div>
+
+            <div className="fw-theory-bar no-print">
+              <span>📚 <strong>Landasan Industri &amp; Model Bisnis:</strong> Lihat bagaimana 3 Posisi ini diterjemahkan menjadi 4 Lapis Harga &amp; Struktur Tim AI-Native Pod.</span>
+              <Link className="fw-theory-link purple" href="/pustaka-teori?mode=agency">
+                🏢 Buka Blueprint AI Agency →
+              </Link>
+            </div>
           </section>
 
           <section className="card kit-card">
@@ -628,6 +647,21 @@ export default function FrameworkClient() {
             <div className="banner rule fw-mt">
               <strong>Pagar Aturan Khusus {klien.kode}:</strong> {klien.pagarKhusus}
             </div>
+
+            <div className="fw-theory-bar no-print">
+              <span>📚 <strong>Bukti Ilmiah Pesan &amp; Kisah:</strong> Perkuat rumus ini dengan hukum copywriting &amp; studi kasus khusus {klien.nama}.</span>
+              <div className="fw-theory-links">
+                <Link className="fw-theory-link purple" href="/pustaka-teori?pilar=KONTEN_ADS">
+                  ✍️ 5 Hukum Copywriting &amp; Video Hook →
+                </Link>
+                <Link
+                  className="fw-theory-link teal"
+                  href={`/pustaka-teori?bisnis=${bisnisQueryDariKode(klien.kode)}`}
+                >
+                  📖 Kisah Teori {klien.nama} →
+                </Link>
+              </div>
+            </div>
           </section>
 
           <div className="fw-two-col">
@@ -675,8 +709,15 @@ export default function FrameworkClient() {
           </section>
 
           <section id="fw-sec-journey" className="card kit-card fw-scroll-target fw-accent purple">
-            <div className="kit-step-kicker">Lapis 4 · WHICH (Customer Journey)</div>
-            <h2>Perjalanan LEADS (Cold → Warm → Hot) ke CUST (New → Repeat → Recommended)</h2>
+            <div className="fw-row-head">
+              <div>
+                <div className="kit-step-kicker">Lapis 4 · WHICH (Customer Journey)</div>
+                <h2>Perjalanan LEADS (Cold → Warm → Hot) ke CUST (New → Repeat → Recommended)</h2>
+              </div>
+              <Link className="fw-theory-link emerald no-print" href="/pustaka-teori?pilar=STRATEGI_LAIN">
+                🧭 7 Strategi Non-Ads, CS &amp; Referral →
+              </Link>
+            </div>
             <div className="fw-journey-grid fw-mt">
               <div className="fw-j-step leads">
                 <span className="fw-j-tag">LEADS · COLD</span>
@@ -759,6 +800,18 @@ export default function FrameworkClient() {
             </div>
 
             <FunnelMomentumChart mode={momentum} />
+
+            <div className="fw-theory-bar no-print">
+              <span>📚 <strong>Bukti Ilmiah Momentum &amp; Corong:</strong> Kenapa 95% pasar perlu Isi Kolam (CEPs) dan kapan Panen pakai Bonus Nilai + Kuota Nyata.</span>
+              <div className="fw-theory-links">
+                <Link className="fw-theory-link blue" href="/pustaka-teori?pilar=ADS">
+                  🎯 7 Hukum Paid Ads &amp; 95-5 →
+                </Link>
+                <Link className="fw-theory-link amber" href="/pustaka-teori?pilar=PROMO_EVENT">
+                  🎁 9 Hukum Promo &amp; Momentum →
+                </Link>
+              </div>
+            </div>
 
             <div className="fw-op-table-wrap fw-mt">
               <table className="fw-op-table">
@@ -1000,6 +1053,9 @@ export default function FrameworkClient() {
                 >
                   Buka Kartu Skor Kolom Tanggal (Harian/Mgg/Bln) ↗
                 </a>
+                <Link className="fw-theory-link purple no-print" href="/pustaka-teori?mode=agency">
+                  🏢 AI-Native Pod (3 Manusia + Swarm) →
+                </Link>
                 <div className="fw-prog-pill">
                   <strong>{selesaiChecklist}/{totalChecklist}</strong> ({persenChecklist}%)
                 </div>

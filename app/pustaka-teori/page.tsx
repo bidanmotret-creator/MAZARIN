@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import Topbar from "@/components/Topbar";
-import TeoriClient from "@/components/TeoriClient";
+import TeoriClient, { type ModeBaca } from "@/components/TeoriClient";
 import { currentUser } from "@/lib/auth";
+import { BISNIS_MAP, PILAR_MAP, type BisnisKey, type PilarKey } from "@/lib/teoriData";
 
 export const metadata: Metadata = {
   title: "Pustaka Teori & Jurnal Marketing — Mazarin",
@@ -11,7 +12,13 @@ export const metadata: Metadata = {
     "33 hukum empiris jurnal peer-reviewed untuk Ads, Konten, Sosmed, Strategi Alternatif Leads, dan Promo/Event lengkap dengan grafik visual dan studi kasus storytelling bisnis aktif.",
 };
 
-export default async function PustakaTeoriPage() {
+const VALID_MODES: ModeBaca[] = ["kartu", "galeri", "ringkas", "agency"];
+
+export default async function PustakaTeoriPage({
+  searchParams,
+}: {
+  searchParams?: { pilar?: string; mode?: string; bisnis?: string };
+}) {
   const user = await currentUser();
   if (!user) redirect("/login");
 
@@ -36,11 +43,27 @@ export default async function PustakaTeoriPage() {
     );
   }
 
+  const rawPilar = String(searchParams?.pilar || "").toUpperCase();
+  const rawMode = String(searchParams?.mode || "").toLowerCase();
+  const rawBisnis = String(searchParams?.bisnis || "").toUpperCase();
+
+  const initialPilar: PilarKey | "ALL" =
+    rawPilar in PILAR_MAP ? (rawPilar as PilarKey) : "ALL";
+  const initialMode: ModeBaca = VALID_MODES.includes(rawMode as ModeBaca)
+    ? (rawMode as ModeBaca)
+    : "kartu";
+  const initialBisnis: BisnisKey | "ALL" =
+    rawBisnis in BISNIS_MAP ? (rawBisnis as BisnisKey) : "ALL";
+
   return (
     <>
       <Topbar user={user} active="teori" />
       <main className="wrap">
-        <TeoriClient />
+        <TeoriClient
+          initialPilar={initialPilar}
+          initialMode={initialMode}
+          initialBisnis={initialBisnis}
+        />
       </main>
     </>
   );

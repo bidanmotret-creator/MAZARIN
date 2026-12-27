@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
   BISNIS_MAP,
@@ -18,14 +19,22 @@ import {
   ROADMAP_90_HARI,
 } from "@/lib/agencyBlueprintData";
 
-type ModeBaca = "kartu" | "galeri" | "ringkas" | "agency";
+export type ModeBaca = "kartu" | "galeri" | "ringkas" | "agency";
 
 const READ_STORAGE_KEY = "mos_pustaka_teori_dibaca_v1";
 
-export default function TeoriClient() {
-  const [pilarAktif, setPilarAktif] = useState<PilarKey | "ALL">("ALL");
-  const [bisnisAktif, setBisnisAktif] = useState<BisnisKey | "ALL">("ALL");
-  const [mode, setMode] = useState<ModeBaca>("kartu");
+export default function TeoriClient({
+  initialPilar = "ALL",
+  initialMode = "kartu",
+  initialBisnis = "ALL",
+}: {
+  initialPilar?: PilarKey | "ALL";
+  initialMode?: ModeBaca;
+  initialBisnis?: BisnisKey | "ALL";
+}) {
+  const [pilarAktif, setPilarAktif] = useState<PilarKey | "ALL">(initialPilar);
+  const [bisnisAktif, setBisnisAktif] = useState<BisnisKey | "ALL">(initialBisnis);
+  const [mode, setMode] = useState<ModeBaca>(initialMode);
   const [cari, setCari] = useState("");
   const [terbukaId, setTerbukaId] = useState<string>(TEORI_LIST[0].id);
   const [dibaca, setDibaca] = useState<Record<string, boolean>>({});
@@ -101,7 +110,12 @@ export default function TeoriClient() {
         <div className="pt-hero-bg" aria-hidden="true" />
         <div className="pt-hero-top">
           <div>
-            <span className="pt-kicker">📚 PUSTAKA ILMIAH &amp; STORYTELLING MAZARIN</span>
+            <div className="pt-kicker-row">
+              <span className="pt-kicker">📚 PUSTAKA ILMIAH &amp; STORYTELLING MAZARIN</span>
+              <Link href="/framework" className="pt-back-fw">
+                🧩 Buka Formula Framework 5W+1H →
+              </Link>
+            </div>
             <h1>33 Hukum Empiris Marketing, Iklan &amp; Lead Generation</h1>
             <p className="pt-hero-sub">
               Kumpulan teori jurnal <em>peer-reviewed</em> terbaik yang sudah diterjemahkan ke
